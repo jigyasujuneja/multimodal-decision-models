@@ -74,7 +74,13 @@ def strip_inline_code_spans(line: str) -> str:
 def check_markdown_links(repo_root: pathlib.Path = REPO_ROOT) -> list[str]:
     """Return human-readable error strings for broken relative paths or missing #fragment anchors."""
     markdown_files: list[pathlib.Path] = []
-    for top_md in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "deploy/terraform/README.md"):
+    for top_md in (
+        "README.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "benchmarks/README.md",
+        "deploy/terraform/README.md",
+    ):
         candidate = repo_root / top_md
         if candidate.exists():
             markdown_files.append(candidate)

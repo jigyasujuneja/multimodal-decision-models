@@ -13,10 +13,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Verify repository sanitization against internal hosts, paths, keys, and codenames."""
+"""Verify repository sanitization, doc hygiene, browser sinks, and Python AST."""
 
 from __future__ import annotations
 
+import ast
 from collections.abc import Sequence
 import hashlib
 from pathlib import Path
@@ -36,6 +37,24 @@ EXCLUDED_DIR_NAMES: frozenset[str] = frozenset(
         "dist",
         "node_modules",
         "venv",
+    }
+)
+
+VECTOR_DOC_SUFFIXES: frozenset[str] = frozenset({".svg", ".drawio"})
+WEB_ASSET_SUFFIXES: frozenset[str] = frozenset({".html", ".js", ".mjs"})
+WEB_ASSET_ROOTS: frozenset[str] = frozenset({"docs", "site"})
+
+ABBREVIATED_STORE_NAMES: frozenset[str] = frozenset(
+    {
+        "res",
+        "resp",
+        "probe_ct",
+        "r1",
+        "r2",
+        "inc_1",
+        "rb_1",
+        "tid",
+        "env",
     }
 )
 
@@ -63,10 +82,18 @@ BANNED_TOKEN_SHA256: frozenset[str] = frozenset(
 
 WORD_SPLIT_RE = re.compile(r"[a-z0-9_]+")
 SUBTOKEN_SPLIT_RE = re.compile(r"[a-z0-9]+")
+FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"`[^`]*`")
+UNICODE_DASH_RE = re.compile("[\u2013\u2014]")
+RAW_HTML_DOC_LINK_RE = re.compile(r"\]\((?:\./)?docs/index\.html(?:#[^)]*)?\)")
 
 
 def _build_blocked_line_regex() -> re.Pattern[str]:
-    """Construct case-insensitive regex for internal hosts, paths, and credentials."""
+    """Construct case-insensitive regex for internal hosts, paths, and secrets.
+
+    Returns:
+        Compiled regular expression matching restricted repository tokens.
+    """
     fragments = [
         "googlers" + r"\.com",
         "uplink" + r"\.goog",
@@ -76,10 +103,14 @@ def _build_blocked_line_regex() -> re.Pattern[str]:
         "google" + "3",
         "resource" + "key=",
         r"(?<![A-Za-z0-9_.:/-])" + "go/" + r"[a-z0-9_-]{2,}",
+        r"(?<![A-Za-z0-9_.:/-])" + "cl/" + r"\d{4,}",
+        r"(?<![A-Za-z0-9_.:/-])" + "b/" + r"\d{5,}",
         "decision" + "-lab",
         "/usr/local/" + "google",
         r"\b" + "EX" + "P-" + r"\d+\b",
         r"\b" + "sso" + r"_client\b",
+        r"\b" + "loa" + r"s2\b",
+        r"\b" + "v4" + r"xs\b",
         "Google" + " corp",
         "saturn" + "-moe",
         "dgemma" + r"\.aaie\.cloud",
@@ -89,6 +120,8 @@ def _build_blocked_line_regex() -> re.Pattern[str]:
         "dgem" + ":vertex",
         "beyond" + "-decision",
         "beyond" + "-api",
+        "gemini 4 " + "hydro" + "gen",
+        "gemini 4 " + "ne" + "on",
         "typesafe" + "_adapter",
         "jev" + ":openjev",
         "mdm" + ":cascade",
@@ -96,6 +129,7 @@ def _build_blocked_line_regex() -> re.Pattern[str]:
         "judgement" + "-doc",
         "golden-eval-" + "judge-audit",
         "anti" + "-slop",
+        "claude" + "isms",
         r"AIza[0-9A-Za-z_-]{35}",
         r"ya29\.[0-9A-Za-z_-]{20,}",
         "BEGIN" + r" (?:RSA |EC )?PRIVATE KEY",
@@ -103,8 +137,206 @@ def _build_blocked_line_regex() -> re.Pattern[str]:
     return re.compile("(" + "|".join(fragments) + ")", re.IGNORECASE)
 
 
+def _build_browser_sink_regex() -> re.Pattern[str]:
+    """Construct regex matching unsafe browser XSS and storage sinks.
+
+    Returns:
+        Compiled regular expression matching blocked DOM and storage APIs.
+    """
+    fragments = [
+        r"\b" + "inner" + r"HTML\b",
+        r"\b" + "outer" + r"HTML\b",
+        r"\b" + "insertAdjacent" + r"HTML\b",
+        r"\b" + "document" + r"\." + r"write\b",
+        r"\b" + "local" + r"Storage\b",
+        r"\b" + "session" + r"Storage\b",
+        r"(?<![A-Za-z0-9_.$])" + "ev" + r"al\s*\(",
+    ]
+    return re.compile("(" + "|".join(fragments) + ")")
+
+
+def _build_plan_leak_regex() -> re.Pattern[str]:
+    """Construct case-insensitive regex for plan, meta-prompt, and promo leaks.
+
+    Returns:
+        Compiled regular expression for curated Markdown and SVG documentation.
+    """
+    fragments = [
+        "User " + "Request:",
+        r"\b" + "Step " + r"\d+\.\d+:",
+        "In this " + "PR we",
+        r"\bL[678]/L[678](?:/L[678])?\b",
+        "gold-" + "standard",
+        "world-" + "class",
+        r"\b" + "PRO" + "P-" + r"\d+\b",
+        "Gev " + "Studio",
+    ]
+    return re.compile("(" + "|".join(fragments) + ")", re.IGNORECASE)
+
+
+def _is_curated_markdown(rel_path: Path) -> bool:
+    """Return True when ``rel_path`` is README, docs Markdown, or benchmarks README.
+
+    Args:
+        rel_path: Repository-relative file path.
+
+    Returns:
+        True if the file is subject to prose dash, HTML-link, and leak gates.
+    """
+    posix_path = rel_path.as_posix()
+    if posix_path in {"README.md", "benchmarks/README.md"}:
+        return True
+    return rel_path.parts[0] == "docs" and rel_path.suffix.lower() == ".md"
+
+
+def _is_curated_vector_doc(rel_path: Path) -> bool:
+    """Return True when ``rel_path`` is an SVG or Draw.io diagram under docs/.
+
+    Args:
+        rel_path: Repository-relative file path.
+
+    Returns:
+        True if the file is a vector diagram under ``docs/``.
+    """
+    return rel_path.parts[0] == "docs" and rel_path.suffix.lower() in VECTOR_DOC_SUFFIXES
+
+
+def _is_web_asset(rel_path: Path) -> bool:
+    """Return True when ``rel_path`` is an HTML or JS file under docs/ or site/.
+
+    Args:
+        rel_path: Repository-relative file path.
+
+    Returns:
+        True if the file should be scanned for browser XSS and storage sinks.
+    """
+    return rel_path.parts[0] in WEB_ASSET_ROOTS and rel_path.suffix.lower() in WEB_ASSET_SUFFIXES
+
+
+def _scan_markdown_hygiene(
+    rel_str: str,
+    lines: Sequence[str],
+    plan_leak_re: re.Pattern[str],
+) -> list[str]:
+    """Check Markdown prose outside fenced code blocks for hygiene violations.
+
+    Args:
+        rel_str: Repository-relative path string used in diagnostic messages.
+        lines: File lines without trailing newlines.
+        plan_leak_re: Compiled regex matching plan and meta-prompt leak strings.
+
+    Returns:
+        List of ``path:line: reason`` violation messages.
+    """
+    violations: list[str] = []
+    in_fence = False
+    for line_no, line in enumerate(lines, start=1):
+        if FENCE_RE.match(line):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        dash_match = UNICODE_DASH_RE.search(line)
+        if dash_match is not None:
+            dash_kind = "em-dash" if dash_match.group(0) == "\u2014" else "en-dash"
+            violations.append(f"{rel_str}:{line_no}: forbidden Unicode {dash_kind} in docs prose")
+        stripped_inline = INLINE_CODE_RE.sub("", line)
+        html_link_match = RAW_HTML_DOC_LINK_RE.search(stripped_inline)
+        if html_link_match is not None:
+            violations.append(
+                f"{rel_str}:{line_no}: raw HTML doc link ({html_link_match.group(0)})"
+            )
+        leak_match = plan_leak_re.search(stripped_inline)
+        if leak_match is not None:
+            violations.append(
+                f"{rel_str}:{line_no}: plan or meta-prompt leak ({leak_match.group(0)})"
+            )
+    return violations
+
+
+def _scan_vector_hygiene(
+    rel_str: str,
+    lines: Sequence[str],
+    plan_leak_re: re.Pattern[str],
+) -> list[str]:
+    """Check SVG and Draw.io files under docs/ for Unicode dashes and leaks.
+
+    Args:
+        rel_str: Repository-relative path string used in diagnostic messages.
+        lines: File lines without trailing newlines.
+        plan_leak_re: Compiled regex matching plan and meta-prompt leak strings.
+
+    Returns:
+        List of ``path:line: reason`` violation messages.
+    """
+    violations: list[str] = []
+    for line_no, line in enumerate(lines, start=1):
+        dash_match = UNICODE_DASH_RE.search(line)
+        if dash_match is not None:
+            dash_kind = "em-dash" if dash_match.group(0) == "\u2014" else "en-dash"
+            violations.append(f"{rel_str}:{line_no}: forbidden Unicode {dash_kind} in vector asset")
+        leak_match = plan_leak_re.search(line)
+        if leak_match is not None:
+            violations.append(
+                f"{rel_str}:{line_no}: plan or meta-prompt leak ({leak_match.group(0)})"
+            )
+    return violations
+
+
+def _scan_python_ast(rel_str: str, source_text: str) -> list[str]:
+    """Audit library Python modules for inline imports, multi-line lambdas, and abbreviations.
+
+    Args:
+        rel_str: Repository-relative path string used in diagnostic messages.
+        source_text: Full UTF-8 Python source text.
+
+    Returns:
+        List of ``path:line: reason`` violation messages.
+    """
+    violations: list[str] = []
+    try:
+        module_tree = ast.parse(source_text, filename=rel_str)
+    except SyntaxError as exc:
+        violations.append(f"{rel_str}:{exc.lineno or 0}: Python syntax error ({exc.msg})")
+        return violations
+
+    inline_import_lines: set[int] = set()
+    for node in ast.walk(module_tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            for descendant in ast.walk(node):
+                if isinstance(descendant, (ast.Import, ast.ImportFrom)):
+                    inline_import_lines.add(descendant.lineno)
+        elif isinstance(node, ast.Lambda):
+            end_line = node.end_lineno if node.end_lineno is not None else node.lineno
+            if end_line > node.lineno:
+                violations.append(f"{rel_str}:{node.lineno}: multi-line lambda expression")
+        elif isinstance(node, ast.ImportFrom):
+            end_line = node.end_lineno if node.end_lineno is not None else node.lineno
+            if end_line > node.lineno:
+                violations.append(
+                    f"{rel_str}:{node.lineno}: parenthesized multi-line from-import"
+                )
+        elif (
+            isinstance(node, ast.Name)
+            and isinstance(node.ctx, ast.Store)
+            and node.id in ABBREVIATED_STORE_NAMES
+        ):
+            violations.append(
+                f"{rel_str}:{node.lineno}: abbreviated variable name ({node.id!r})"
+            )
+
+    for line_no in sorted(inline_import_lines):
+        violations.append(f"{rel_str}:{line_no}: inline import inside function body")
+    return violations
+
+
 def scan_repository(repo_root: Path) -> list[str]:
     """Scan all UTF-8 files under ``repo_root`` for hygiene or codename violations.
+
+    Covers text, code, Markdown, ``.svg``, and ``.drawio`` files across the tree,
+    plus curated documentation dash, raw HTML link, and leak checks, browser XSS
+    and storage sink checks under ``docs/`` and ``site/``, and Python AST style
+    gates under ``src/multimodal_decision_models/``.
 
     Args:
         repo_root: Root directory of the repository to audit.
@@ -113,6 +345,8 @@ def scan_repository(repo_root: Path) -> list[str]:
         Sorted list of ``path:line: reason`` violation messages (empty when clean).
     """
     blocked_re = _build_blocked_line_regex()
+    browser_sink_re = _build_browser_sink_regex()
+    plan_leak_re = _build_plan_leak_regex()
     self_path = Path(__file__).resolve()
     violations: list[str] = []
     scanned_count = 0
@@ -130,8 +364,9 @@ def scan_repository(repo_root: Path) -> list[str]:
             continue
         scanned_count += 1
 
-        rel_str = str(rel_path)
-        for line_no, line in enumerate(text.splitlines(), start=1):
+        rel_str = rel_path.as_posix()
+        lines = text.splitlines()
+        for line_no, line in enumerate(lines, start=1):
             if resolved != self_path:
                 match = blocked_re.search(line)
                 if match is not None:
@@ -149,10 +384,29 @@ def scan_repository(repo_root: Path) -> list[str]:
                     )
                     break
 
+        if _is_curated_markdown(rel_path):
+            violations.extend(_scan_markdown_hygiene(rel_str, lines, plan_leak_re))
+        if _is_curated_vector_doc(rel_path):
+            violations.extend(_scan_vector_hygiene(rel_str, lines, plan_leak_re))
+        if _is_web_asset(rel_path):
+            for line_no, line in enumerate(lines, start=1):
+                sink_match = browser_sink_re.search(line)
+                if sink_match is not None:
+                    violations.append(
+                        f"{rel_str}:{line_no}: blocked browser sink ({sink_match.group(0)})"
+                    )
+        if (
+            len(rel_path.parts) >= 3
+            and rel_path.parts[0] == "src"
+            and rel_path.parts[1] == "multimodal_decision_models"
+            and rel_path.suffix.lower() == ".py"
+        ):
+            violations.extend(_scan_python_ast(rel_str, text))
+
     if scanned_count == 0:
         violations.append(f"{repo_root}:0: sanitization scan inspected 0 files")
 
-    return violations
+    return sorted(violations)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -172,7 +426,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         for entry in violations:
             print(f"  - {entry}", file=sys.stderr)
         return 1
-    print("Sanitization audit PASSED: 0 internal host, path, credential, or codename leaks.")
+    print("Sanitization audit PASSED: 0 hygiene, browser-sink, AST, or codename leaks.")
     return 0
 
 

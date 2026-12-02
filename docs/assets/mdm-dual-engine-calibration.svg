@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 612" width="1080" height="612" font-family="'Inter', 'Segoe UI', Roboto, Arial, sans-serif" role="img" aria-labelledby="dual-title dual-desc">
+  <title id="dual-title">Dual-engine Stage-1 scoring and pre-fusion calibration</title>
+  <desc id="dual-desc">Two-panel architecture diagram. Panel A compares two non-generative Stage-1 scoring backends supported by multimodal-decision-models: managed single-pass /v1beta/decisions via GeminiDecisionsBackend (supporting noul, choice up to 255 options with shortlist_wide_question bridging above 255, and ordered rubric score up to 255 levels) and parallel masked diffusion /v1/systemone via DgemSystemOneBackend (co-denoising up to 8 slots by 26 options per pass, paired with joint conformal calibration that lifts simultaneous 5-slot coverage from 60.42% to 97.92% on TypedDecisions N=500). Panel B contrasts premature prior fusion and uncalibrated scores (where unstripped thinking tokens drop accuracy to 31.33% and marginal RAPS falls to 58.75% rare-tail coverage) against the pre-fusion calibration gate (measuring raw entropy and conformal sets first, applying PriDe debiasing, 5-fold out-of-fold scaling, SLD shift adaptation, conditional Bayesian PoE fusion, and VoI gating).</desc>
+  <defs>
+    <pattern id="bg-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.45"/>
+    </pattern>
+    <filter id="shadow-sm" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1079" height="611" rx="12" fill="#F8FAFC" stroke="#DADCE0"/>
+  <rect x="1" y="1" width="1078" height="610" rx="12" fill="url(#bg-grid)"/>
+  <text x="24" y="31" font-size="16" font-weight="600" fill="#1F1F1F">Dual-engine Stage-1 scoring and pre-fusion calibration</text>
+  <text x="24" y="50" font-size="11.5" fill="#5F6368">One calibration and conformal gate shared across managed decision APIs, parallel diffusion, and token-logprob servers</text>
+
+  <!-- Left panel: Stage-1 scoring engines -->
+  <rect x="24" y="68" width="504" height="520" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <path d="M 24 78 Q 24 68 34 68 L 518 68 Q 528 68 528 78 L 528 102 L 24 102 Z" fill="#E8F0FE"/>
+  <text x="38" y="90" font-size="12.2" font-weight="600" fill="#0B57D0">A. Two Stage-1 scoring surfaces (shared DecisionQuestion contract)</text>
+
+  <!-- Engine A: Managed /v1beta/decisions -->
+  <rect x="42" y="116" width="468" height="212" rx="8" fill="#F8FAFF" stroke="#AECBFA" stroke-width="1.3"/>
+  <text x="56" y="138" font-size="11.5" font-weight="600" fill="#0B57D0">Engine A: Managed API (POST /v1beta/decisions)</text>
+
+  <rect x="56" y="154" width="150" height="84" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="131" y="175" text-anchor="middle" font-size="10.6" font-weight="600" fill="#0B57D0">Shared request</text>
+  <text x="131" y="192" text-anchor="middle" font-size="9.4" fill="#444746">Context + media scored</text>
+  <text x="131" y="206" text-anchor="middle" font-size="9.4" fill="#444746">in one managed pass</text>
+  <text x="131" y="225" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.6" font-weight="600" fill="#0B57D0">gemini-decision-1</text>
+
+  <path d="M 206 196 L 240 162" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+  <path d="M 206 196 L 240 196" fill="none" stroke="#188038" stroke-width="2.2"/>
+  <path d="M 206 196 L 240 230" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+
+  <rect x="240" y="148" width="254" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="252" y="166" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" fill="#444746">noul: binary yes/no log-odds</text>
+
+  <rect x="240" y="182" width="254" height="28" rx="6" fill="#E6F4EA" stroke="#188038" stroke-width="1.4"/>
+  <text x="252" y="200" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.1" font-weight="600" fill="#137333">choice: K &lt;= 255 + abstain opt</text>
+
+  <rect x="240" y="216" width="254" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="252" y="234" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" fill="#444746">score: ordered rubric L &lt;= 255</text>
+
+  <text x="56" y="266" font-size="10.0" fill="#444746">• Bridges K &gt; 255 automatically via shortlist_wide_question</text>
+  <text x="56" y="284" font-size="10.0" fill="#444746">• Header-only x-goog-api-key auth and log-space normalization</text>
+  <rect x="56" y="296" width="440" height="22" rx="5" fill="#FFFFFF" stroke="#AECBFA"/>
+  <text x="276" y="310.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.1" font-weight="600" fill="#0B57D0">Adapter: GeminiDecisionsBackend (no self-hosted GPU ops)</text>
+
+  <!-- Engine B: Parallel masked diffusion -->
+  <rect x="42" y="344" width="468" height="226" rx="8" fill="#F4FBF6" stroke="#A8DAB5" stroke-width="1.3"/>
+  <text x="56" y="366" font-size="11.5" font-weight="600" fill="#137333">Engine B: Parallel diffusion (/v1/systemone) and logprobs</text>
+
+  <rect x="56" y="382" width="206" height="78" rx="7" fill="#FCE8E6" fill-opacity="0.55" stroke="#F6AEA9"/>
+  <text x="68" y="401" font-size="10.0" font-weight="600" fill="#A50E0E">Independent per-slot RAPS</text>
+  <text x="68" y="418" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.8" fill="#444746">5 slots at alpha = 0.10</text>
+  <text x="68" y="434" font-size="9.5" fill="#444746">Per-slot errors compound</text>
+  <text x="68" y="450" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.9" font-weight="600" fill="#A50E0E">60.42% joint cov (N=500)</text>
+
+  <line x1="262" y1="421" x2="282" y2="421" stroke="#188038" stroke-width="2"/>
+  <polygon points="290,421 281,416.5 281,425.5" fill="#188038"/>
+
+  <rect x="290" y="382" width="206" height="78" rx="7" fill="#FFFFFF" stroke="#188038" stroke-width="1.5"/>
+  <text x="302" y="401" font-size="10.0" font-weight="600" fill="#137333">Joint conformal calibration</text>
+  <text x="302" y="418" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.8" fill="#444746">Max-Score family-wise bound</text>
+  <text x="302" y="434" font-size="9.5" fill="#444746">Simultaneous 5-slot guarantee</text>
+  <text x="302" y="450" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.9" font-weight="600" fill="#137333">97.92% joint cov (96.5% full)</text>
+
+  <text x="56" y="484" font-size="10.0" fill="#444746">• DgemSystemOneBackend: up to 8 slots x 26 options per pass</text>
+  <text x="56" y="502" font-size="10.0" fill="#444746">• OpenAILogprobBackend: vLLM, SGLang, TGI, Gemma 4, Qwen-VL</text>
+  <text x="56" y="520" font-size="10.0" fill="#444746">• UNIVERSAL_256_DECISION_CODES: 255/255 1-token BPE codes</text>
+  <rect x="56" y="534" width="440" height="22" rx="5" fill="#FFFFFF" stroke="#A8DAB5"/>
+  <text x="276" y="548.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.1" font-weight="600" fill="#137333">Fits self-hosted GPUs and low-latency multi-slot workflows</text>
+
+  <!-- Right panel: Pre-fusion calibration and VoI / conformal gate -->
+  <rect x="552" y="68" width="504" height="520" rx="10" fill="#FFFFFF" stroke="#188038" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <path d="M 552 78 Q 552 68 562 68 L 1046 68 Q 1056 68 1056 78 L 1056 102 L 552 102 Z" fill="#E6F4EA"/>
+  <text x="566" y="90" font-size="12.2" font-weight="600" fill="#137333">B. Pre-fusion calibration, conditional PoE, and VoI / RAPS gate</text>
+
+  <!-- Top pitfall box -->
+  <rect x="570" y="116" width="468" height="190" rx="8" fill="#FCE8E6" fill-opacity="0.45" stroke="#F6AEA9" stroke-width="1.2"/>
+  <text x="584" y="138" font-size="11.4" font-weight="600" fill="#A50E0E">Pitfall: Uncalibrated scores or fusing priors before gating</text>
+
+  <rect x="584" y="152" width="440" height="74" rx="6" fill="#FFFFFF" stroke="#F6AEA9"/>
+  <text x="598" y="172" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" fill="#444746">50g Pouch  (illustrative p_raw)</text>
+  <rect x="796" y="161" width="125" height="13" rx="3" fill="#D93025"/>
+  <text x="929" y="172" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" font-weight="600" fill="#A50E0E">0.52</text>
+
+  <text x="598" y="194" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" fill="#444746">100g Pouch (illustrative p_raw)</text>
+  <rect x="796" y="183" width="115" height="13" rx="3" fill="#94A3B8"/>
+  <text x="929" y="194" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" fill="#5F6368">0.48</text>
+
+  <text x="598" y="215" font-size="9.5" fill="#A50E0E">H_raw = 0.999 bits: fusing dense priors first masks Stage-1 doubt</text>
+
+  <text x="584" y="248" font-size="10.0" fill="#444746">• Unstripped &lt;think&gt; tokens cut accuracy to 31.33% (0.9745 Brier)</text>
+  <text x="584" y="267" font-size="10.0" fill="#444746">• Naive 5-model mean reaches 0.3288 Brier on TypedDecisions</text>
+  <text x="584" y="286" font-size="10.0" fill="#444746">• Marginal RAPS drops rare-tail coverage to 58.75% (MDM-Bench)</text>
+
+  <!-- Bottom solution box -->
+  <rect x="570" y="322" width="468" height="248" rx="8" fill="#F4FBF6" stroke="#A8DAB5" stroke-width="1.3"/>
+  <text x="584" y="344" font-size="11.4" font-weight="600" fill="#137333">MDM pre-gated pipeline: Calibrate first, escalate selectively</text>
+
+  <rect x="584" y="358" width="440" height="96" rx="6" fill="#FFFFFF" stroke="#A8DAB5"/>
+  <text x="598" y="377" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" font-weight="600" fill="#0B57D0">p_debiased(k|x) proportional to p_raw(k|x) / p_null(k)^gamma</text>
+  <line x1="598" y1="386" x2="1010" y2="386" stroke="#E2E8F0"/>
+  <text x="598" y="403" font-size="9.8" fill="#444746">1. Compute H_raw and C_alpha(x) strictly on raw Stage-1 p_raw</text>
+  <text x="598" y="420" font-size="9.8" fill="#444746">2. Apply PriDe, 5-fold OOF temp/vector scale, and SLD shift EM</text>
+  <text x="598" y="437" font-size="9.8" fill="#444746">3. Fuse PoE priors on hesitant slots; escalate if VoI &gt; c_S2</text>
+
+  <text x="584" y="476" font-size="10.0" fill="#444746">• TypedDecisions (N=500): Pre-gated PoE 81.67% acc, 0.0486 ECE</text>
+  <text x="584" y="495" font-size="10.0" fill="#444746">• MDM-Bench (N=400): Mondrian rare-tail cov 58.75% -&gt; 88.75%</text>
+  <text x="584" y="514" font-size="10.0" fill="#444746">• XSTest (N=360): OOF vector + 10:1 VoI cuts loss by 91.5%</text>
+  <rect x="584" y="530" width="440" height="26" rx="6" fill="#FFFFFF" stroke="#188038"/>
+  <text x="804" y="546.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" font-weight="600" fill="#137333">Stateless HMAC-SHA256 parity across Python, Go, and TS</text>
+</svg>
