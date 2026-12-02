@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 556" width="920" height="556" role="img" aria-labelledby="fig04-title fig04-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
+  <title id="fig04-title">Step-by-step trace of one request through the MDM harness</title>
+  <desc id="fig04-desc">Left vertical pipeline with five stages connected by dotted leader lines to a concrete illustrative tool-call safety example on the right.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="556" fill="#FFFFFF"/>
+  <rect x="86" y="18" width="224" height="42" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="198" y="44" font-size="14" font-weight="800" fill="#0B0B0B" text-anchor="middle">Tool-Call Safety Request</text>
+  <line x1="198" y1="60" x2="198" y2="96" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <text x="38" y="92" font-size="14" font-weight="800" fill="#0B0B0B" text-anchor="start">mdm harness</text>
+  <rect x="32" y="102" width="332" height="434" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.2"/>
+  <path d="M 86 488 L 56 488 L 56 144 L 80 144" fill="none" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="86" y="120" width="224" height="48" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="198" y="149" font-size="14" font-weight="800" fill="#0B0B0B" text-anchor="middle">1. Fence &amp; Prune</text>
+  <line x1="198" y1="168" x2="198" y2="198" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="86" y="202" width="224" height="52" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="198" y="224" font-size="13.5" font-weight="800" fill="#3F4FA8" text-anchor="middle">2. Fast Model Readout</text>
+  <text x="198" y="242" font-size="11" font-weight="600" fill="#4A4A4A" text-anchor="middle">DecisionGemma / dgem</text>
+  <line x1="198" y1="254" x2="198" y2="286" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="86" y="290" width="224" height="48" fill="#00796B" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="198" y="319" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">3. Calibrate Logits</text>
+  <line x1="198" y1="338" x2="198" y2="370" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="86" y="374" width="224" height="48" fill="#B83232" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="198" y="403" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">4. Conformal Gate</text>
+  <line x1="198" y1="422" x2="198" y2="456" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="86" y="460" width="224" height="48" fill="#F2C97D" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="198" y="489" font-size="14" font-weight="800" fill="#0B0B0B" text-anchor="middle">5. Emit Audit Receipt</text>
+  <line x1="310" y1="144" x2="434" y2="144" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="310" cy="144" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <line x1="310" y1="228" x2="434" y2="228" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="310" cy="228" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <line x1="310" y1="314" x2="434" y2="314" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="310" cy="314" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <line x1="310" y1="398" x2="434" y2="398" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="310" cy="398" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <line x1="310" y1="484" x2="434" y2="484" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="310" cy="484" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <rect x="436" y="98" width="452" height="92" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <rect x="816" y="98" width="72" height="20" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0" rx="3"/>
+  <text x="852.0" y="112" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">payload</text>
+  <rect x="450" y="110" width="68" height="26" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.5" rx="3"/>
+  <text x="484" y="127" font-size="11" font-weight="700" fill="#0B0B0B" text-anchor="middle">Schema</text>
+  <rect x="526" y="110" width="70" height="26" fill="#F2C97D" stroke="#0B0B0B" stroke-width="1.5" rx="3"/>
+  <text x="561" y="127" font-size="11" font-weight="700" fill="#0B0B0B" text-anchor="middle">Pinned</text>
+  <rect x="604" y="110" width="118" height="26" fill="#B83232" stroke="#0B0B0B" stroke-width="1.4" rx="3" stroke-dasharray="3,2"/>
+  <text x="663" y="127" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">untrusted_data</text>
+  <line x1="450" y1="147" x2="872" y2="147" stroke="#AAAAAA" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <rect x="450" y="156" width="48" height="24" fill="#D8A7A7" stroke="#D8A7A7" stroke-width="1.0" rx="3"/>
+  <text x="474" y="172" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">cmd</text>
+  <rect x="506" y="156" width="250" height="24" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.4" rx="4"/>
+  <text x="631" y="172" font-size="11" font-weight="600" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">pytest tests/test_math.py</text>
+  <text x="436" y="208" font-size="11" font-weight="700" fill="#3F4FA8" text-anchor="start">Single-pass raw logits (278 ms mean on n=50 multi-task)</text>
+  <rect x="436" y="214" width="452" height="34" fill="#E6E9F8" stroke="#3F4FA8" stroke-width="1.6" rx="5"/>
+  <text x="662" y="235" font-size="11.5" font-weight="600" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">allow: +2.10   ask: +1.65   deny: -1.40</text>
+  <text x="436" y="292" font-size="11" font-weight="700" fill="#00796B" text-anchor="start">Calibrate (PriDe + temperature T, fit out-of-fold)</text>
+  <rect x="436" y="298" width="452" height="34" fill="#FFFFFF" stroke="#00796B" stroke-width="1.8" rx="5"/>
+  <text x="662" y="319" font-size="11.5" font-weight="600" fill="#00796B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">p(allow)=0.58   p(ask)=0.39   p(deny)=0.03</text>
+  <text x="436" y="374" font-size="11" font-weight="700" fill="#B83232" text-anchor="start">Conformal set C(x) at alpha = 0.10</text>
+  <rect x="436" y="381" width="198" height="36" fill="#B83232" stroke="#0B0B0B" stroke-width="1.5" rx="5" stroke-dasharray="3,2"/>
+  <text x="535" y="403" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">C(x) = {allow, ask}</text>
+  <line x1="634" y1="399" x2="668" y2="399" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="672" y="378" width="216" height="44" fill="#1B1D21" stroke="#0B0B0B" stroke-width="1.5" rx="6"/>
+  <text x="686" y="397" font-size="10.5" font-weight="600" fill="#93C5FD" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">|C(x)| = 2  (ambiguous)</text>
+  <text x="686" y="413" font-size="10.5" font-weight="700" fill="#FCA5A5" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">-&gt; escalate Stage 2</text>
+  <text x="436" y="458" font-size="11" font-weight="700" fill="#8A6116" text-anchor="start">Audit receipt (illustrative trace; HMAC-seeded tie break)</text>
+  <rect x="436" y="464" width="452" height="46" fill="#FDF6E7" stroke="#F2C97D" stroke-width="2.0" rx="5"/>
+  <text x="450" y="483" font-size="10.5" font-weight="600" fill="#0B0B0B" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">{ action: &quot;escalate&quot;, set_size: 2, q_hat: 0.74,</text>
+  <text x="450" y="500" font-size="10.5" font-weight="600" fill="#0B0B0B" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">  entropy: 0.71, canary_intact: true }</text>
+</svg>

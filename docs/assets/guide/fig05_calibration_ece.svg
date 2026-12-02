@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 328" width="920" height="328" role="img" aria-labelledby="fig05-title fig05-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
+  <title id="fig05-title">Calibration pipeline and ECE reduction</title>
+  <desc id="fig05-desc">Three-step calibration pipeline (PriDe cyclic permutations, out-of-fold temperature scaling, pre-gated PoE fusion) reducing ECE from 0.1655 to 0.0486.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="328" fill="#FFFFFF"/>
+  <text x="460" y="30" font-size="15.5" font-weight="800" fill="#0B0B0B" text-anchor="middle">Why raw scores mislead: debias, scale, then fuse (n=500 replay slice)</text>
+  <rect x="36" y="56" width="184" height="62" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="128" y="82" font-size="12.5" font-weight="800" fill="#3F4FA8" text-anchor="middle">Cyclic Permutations</text>
+  <text x="128" y="102" font-size="11" font-weight="500" fill="#4A4A4A" text-anchor="middle">PriDe prior debiasing</text>
+  <line x1="220" y1="87" x2="256" y2="87" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="260" y="56" width="188" height="62" fill="#00796B" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="354" y="82" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">Temperature Scale T</text>
+  <text x="354" y="102" font-size="11" font-weight="500" fill="#DCFCE7" text-anchor="middle">fit out-of-fold (OOF)</text>
+  <line x1="448" y1="87" x2="484" y2="87" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="488" y="56" width="188" height="62" fill="#F2C97D" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="582" y="82" font-size="12.5" font-weight="800" fill="#0B0B0B" text-anchor="middle">Pre-Gated PoE Fusion</text>
+  <text x="582" y="102" font-size="11" font-weight="500" fill="#4A4A4A" text-anchor="middle">sum weighted log-probs</text>
+  <line x1="676" y1="87" x2="712" y2="87" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="716" y="56" width="168" height="62" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="800" y="82" font-size="12.5" font-weight="800" fill="#0B0B0B" text-anchor="middle">Calibrated p(y|x)</text>
+  <text x="800" y="102" font-size="10.5" font-weight="600" fill="#00796B" text-anchor="middle">Brier: 0.2775  Acc: 81.67%</text>
+  <line x1="36" y1="146" x2="884" y2="146" stroke="#CCCCCC" stroke-width="1.4" stroke-dasharray="4,4"/>
+  <text x="36" y="166" font-size="12.5" font-weight="700" fill="#0B0B0B" text-anchor="start">Expected Calibration Error (ECE, lower is better)  |  scale 0.00 to 0.20</text>
+  <line x1="260" y1="194" x2="740" y2="194" stroke="#4A4A4A" stroke-width="1.5"/>
+  <line x1="260" y1="189" x2="260" y2="199" stroke="#4A4A4A" stroke-width="1.5"/>
+  <text x="260" y="185" font-size="10.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">0.00</text>
+  <line x1="380" y1="189" x2="380" y2="199" stroke="#4A4A4A" stroke-width="1.5"/>
+  <text x="380" y="185" font-size="10.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">0.05</text>
+  <line x1="500" y1="189" x2="500" y2="199" stroke="#4A4A4A" stroke-width="1.5"/>
+  <text x="500" y="185" font-size="10.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">0.10</text>
+  <line x1="620" y1="189" x2="620" y2="199" stroke="#4A4A4A" stroke-width="1.5"/>
+  <text x="620" y="185" font-size="10.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">0.15</text>
+  <line x1="740" y1="189" x2="740" y2="199" stroke="#4A4A4A" stroke-width="1.5"/>
+  <text x="740" y="185" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">0.20</text>
+  <text x="246" y="232" font-size="13" font-weight="700" fill="#0B0B0B" text-anchor="end">Before calibration</text>
+  <rect x="260" y="211" width="397" height="32" fill="#B83232" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="669" y="232" font-size="12" font-weight="700" fill="#B83232" text-anchor="start">0.1655 ECE (overconfident)</text>
+  <text x="246" y="276" font-size="13" font-weight="700" fill="#0B0B0B" text-anchor="end">After PoE + TempScale</text>
+  <rect x="260" y="255" width="117" height="32" fill="#00796B" stroke="#0B0B0B" stroke-width="2.0"/>
+  <rect x="377" y="255" width="280" height="32" fill="#FFFFFF" stroke="#666666" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="517" y="275" font-size="11" font-weight="600" fill="#4A4A4A" text-anchor="middle">-70.6% calibration error</text>
+  <text x="669" y="276" font-size="12" font-weight="800" fill="#00796B" text-anchor="start">0.0486 ECE</text>
+  <text x="460" y="312" font-size="10.5" font-weight="500" fill="#4A4A4A" text-anchor="middle">Source: LocalLLaMA/typed-decisions 7-model replay slice (n=500; full n=2,000 accuracy 83.50%). calibration.py:L113, L544, L819.</text>
+</svg>

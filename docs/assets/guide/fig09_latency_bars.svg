@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-labelledby="fig09-title fig09-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
+  <title id="fig09-title">Measured mean latency comparison on Multi-Task Calibration</title>
+  <desc id="fig09-desc">Horizontal bar chart on a linear millisecond axis comparing Strands Decider 2B (163 ms), DecisionGemma (278 ms, 92 percent accuracy), dgem v0.3.7 (390 ms), and Gemini 3.8 Flash verbalized (4248 ms, 92 percent accuracy).</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="340" fill="#FFFFFF"/>
+  <text x="460" y="30" font-size="15.5" font-weight="800" fill="#0B0B0B" text-anchor="middle">Measured mean latency on Multi-Task Calibration (n=50, K=2..26)</text>
+  <rect x="210" y="48" width="16" height="16" fill="#00796B" stroke="#0B0B0B" stroke-width="1.6"/>
+  <text x="234" y="61" font-size="12" font-weight="600" fill="#0B0B0B" text-anchor="start">Fast Pareto arm</text>
+  <rect x="370" y="48" width="16" height="16" fill="#B83232" stroke="#0B0B0B" stroke-width="1.6"/>
+  <text x="394" y="61" font-size="12" font-weight="600" fill="#0B0B0B" text-anchor="start">Verbalized LLM baseline</text>
+  <text x="196" y="105" font-size="13" font-weight="800" fill="#0B0B0B" text-anchor="end">Strands Decider 2B</text>
+  <rect x="210" y="84" width="15.2" height="30" fill="#F2C97D" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="237.2" y="104" font-size="11.5" font-weight="700" fill="#0B0B0B" text-anchor="start">163 ms  (72.0% acc, Brier 0.4249)</text>
+  <text x="196" y="153" font-size="13" font-weight="800" fill="#0B0B0B" text-anchor="end">DecisionGemma</text>
+  <rect x="210" y="132" width="26.0" height="30" fill="#00796B" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="248.0" y="152" font-size="11.5" font-weight="700" fill="#0B0B0B" text-anchor="start">278 ms  (92.0% acc, 15.3x faster, Pareto)</text>
+  <text x="196" y="201" font-size="13" font-weight="800" fill="#0B0B0B" text-anchor="end">dgem v0.3.7 (TS)</text>
+  <rect x="210" y="180" width="36.4" height="30" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="258.4" y="200" font-size="11.5" font-weight="700" fill="#0B0B0B" text-anchor="start">390 ms  (86.0% acc, Brier 0.2047)</text>
+  <text x="196" y="249" font-size="13" font-weight="800" fill="#0B0B0B" text-anchor="end">Gemini 3.8 Flash</text>
+  <rect x="210" y="228" width="396.5" height="30" fill="#B83232" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="618.5" y="248" font-size="11.5" font-weight="700" fill="#0B0B0B" text-anchor="start">4,248 ms  (92.0% acc, Brier 0.1419)</text>
+  <line x1="210" y1="282" x2="630" y2="282" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,3"/>
+  <text x="210.0" y="300" font-size="10.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">0 ms</text>
+  <text x="350.0" y="300" font-size="10.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">1,500 ms</text>
+  <text x="490.0" y="300" font-size="10.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">3,000 ms</text>
+  <text x="630.0" y="300" font-size="10.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">4,500 ms</text>
+  <text x="460" y="324" font-size="10.5" font-weight="500" fill="#4A4A4A" text-anchor="middle">Bucket: Measured (11 clusters, benchmarks/results/multimodel_benchmark_report.md). Linear axis, not log-compressed.</text>
+</svg>

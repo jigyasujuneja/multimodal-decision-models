@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 298" width="920" height="298" role="img" aria-labelledby="fig02-title fig02-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
+  <title id="fig02-title">Model weights plus decision harness equals bounded decision system</title>
+  <desc id="fig02-desc">Visual equation separating stateless model weights from the MDM decision harness containing Calibrate, Gate, and Guard.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="298" fill="#FFFFFF"/>
+  <text x="134" y="44" font-size="17" font-weight="700" fill="#4A4A4A" text-anchor="middle">Model Weights</text>
+  <text x="440" y="44" font-size="18" font-weight="800" fill="#0B0B0B" text-anchor="middle">Decision Harness</text>
+  <text x="762" y="44" font-size="18" font-weight="800" fill="#0B0B0B" text-anchor="middle">Decision System</text>
+  <rect x="32" y="102" width="204" height="84" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.2"/>
+  <text x="134" y="138" font-size="16" font-weight="800" fill="#0B0B0B" text-anchor="middle">Logits / Probs</text>
+  <text x="134" y="164" font-size="15.5" font-weight="800" fill="#3F4FA8" text-anchor="middle">VLM or Diffusion</text>
+  <text x="266" y="155" font-size="34" font-weight="900" fill="#0B0B0B" text-anchor="middle">+</text>
+  <rect x="296" y="62" width="288" height="174" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.2"/>
+  <rect x="318" y="80" width="244" height="68" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="440" y="119" font-size="14" font-weight="500" fill="#4A4A4A" text-anchor="middle">plug in any model backend</text>
+  <rect x="318" y="162" width="76" height="56" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="356" y="187" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Calibrate</text>
+  <text x="356" y="205" font-size="10" font-weight="400" fill="#DDDDDD" text-anchor="middle">Temp / PoE</text>
+  <rect x="402" y="162" width="76" height="56" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="440" y="187" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Gate</text>
+  <text x="440" y="205" font-size="10" font-weight="400" fill="#DDDDDD" text-anchor="middle">RAPS / LTT</text>
+  <rect x="486" y="162" width="76" height="56" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="524" y="187" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Guard</text>
+  <text x="524" y="205" font-size="10" font-weight="400" fill="#DDDDDD" text-anchor="middle">fence / HMAC</text>
+  <text x="612" y="155" font-size="34" font-weight="900" fill="#0B0B0B" text-anchor="middle">=</text>
+  <rect x="638" y="62" width="250" height="174" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.2"/>
+  <rect x="656" y="94" width="214" height="72" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.2"/>
+  <text x="763" y="125" font-size="15.5" font-weight="800" fill="#0B0B0B" text-anchor="middle">Logits / Probs</text>
+  <text x="763" y="149" font-size="14.5" font-weight="800" fill="#3F4FA8" text-anchor="middle">Any Model Backend</text>
+  <rect x="656.0" y="170" width="68.66666666666667" height="30" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="690.3333333333334" y="189.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Calibrate</text>
+  <rect x="728.6666666666666" y="170" width="68.66666666666667" height="30" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="763.0" y="189.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Gate</text>
+  <rect x="801.3333333333334" y="170" width="68.66666666666667" height="30" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="835.6666666666667" y="189.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Guard</text>
+  <text x="460" y="274" font-size="14.5" font-weight="600" fill="#4A4A4A" text-anchor="middle">same model weights + calibrated decision harness = bounded error at lower cost</text>
+</svg>

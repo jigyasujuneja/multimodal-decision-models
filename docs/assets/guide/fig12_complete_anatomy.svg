@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 544" width="920" height="544" role="img" aria-labelledby="fig12-title fig12-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
+  <title id="fig12-title">Complete anatomy of a Multimodal Decision Model harness</title>
+  <desc id="fig12-desc">Hub-and-spoke architecture diagram placing the MDM Decision Harness at center wired via dotted leaders to SDKs and MCP, Cascade Routing, Calibrate, Gate and Prune, and Guard.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="544" fill="#FFFFFF"/>
+  <text x="138" y="34" font-size="16" font-weight="800" fill="#0B0B0B" text-anchor="middle">SDKs &amp; MCP</text>
+  <rect x="198" y="18" width="48" height="20" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0" rx="3"/>
+  <text x="222.0" y="32" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sec 1</text>
+  <rect x="32" y="54" width="46" height="20" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.5"/>
+  <text x="55" y="68" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Py</text>
+  <rect x="32" y="78" width="46" height="20" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.5"/>
+  <text x="55" y="92" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Go</text>
+  <rect x="32" y="102" width="46" height="20" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.5"/>
+  <text x="55" y="116" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">TS</text>
+  <line x1="78" y1="64" x2="104" y2="78" stroke="#0B0B0B" stroke-width="1.5"/>
+  <line x1="78" y1="88" x2="104" y2="88" stroke="#0B0B0B" stroke-width="1.5"/>
+  <line x1="78" y1="112" x2="104" y2="98" stroke="#0B0B0B" stroke-width="1.5"/>
+  <rect x="104" y="62" width="76" height="52" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <text x="142" y="85" font-size="11" font-weight="800" fill="#0B0B0B" text-anchor="middle">6 MCP</text>
+  <text x="142" y="101" font-size="11" font-weight="600" fill="#0B0B0B" text-anchor="middle">tools</text>
+  <line x1="180" y1="88" x2="208" y2="88" stroke="#0B0B0B" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="212" y="68" width="68" height="40" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="1.8"/>
+  <text x="246" y="92" font-size="11.5" font-weight="800" fill="#0B0B0B" text-anchor="middle">Router</text>
+  <line x1="24" y1="138" x2="304" y2="138" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="722" y="34" font-size="16" font-weight="800" fill="#0B0B0B" text-anchor="middle">Cascade Routing</text>
+  <rect x="802" y="18" width="48" height="20" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0" rx="3"/>
+  <text x="826.0" y="32" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sec 6</text>
+  <rect x="632" y="56" width="86" height="62" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="1.8"/>
+  <rect x="642" y="66" width="66" height="28" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="1.5"/>
+  <text x="675" y="84" font-size="10.5" font-weight="800" fill="#3F4FA8" text-anchor="middle">Stage 1</text>
+  <rect x="642" y="98" width="66" height="10" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <line x1="718" y1="74" x2="796" y2="74" stroke="#B83232" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="757" y="67" font-size="10" font-weight="700" fill="#B83232" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">|C(x)| &gt; 1</text>
+  <line x1="796" y1="102" x2="718" y2="102" stroke="#8E3BB8" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="757" y="116" font-size="10" font-weight="700" fill="#8E3BB8" text-anchor="middle">verified</text>
+  <rect x="800" y="56" width="86" height="62" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="1.8"/>
+  <rect x="810" y="66" width="66" height="28" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="1.5"/>
+  <text x="843" y="84" font-size="10.5" font-weight="800" fill="#3F4FA8" text-anchor="middle">Stage 2</text>
+  <rect x="810" y="98" width="66" height="10" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <line x1="616" y1="138" x2="896" y2="138" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="460" y="186" font-size="19" font-weight="800" fill="#0B0B0B" text-anchor="middle">MDM Decision Harness</text>
+  <rect x="254" y="198" width="412" height="166" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.4"/>
+  <rect x="296" y="218" width="328" height="72" fill="#FFFFFF" stroke="#666666" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <rect x="310" y="228" width="300" height="52" fill="#E6E9F8" stroke="#8892C4" stroke-width="1.6"/>
+  <text x="460" y="250" font-size="13.5" font-weight="700" fill="#5562A3" text-anchor="middle">Logits &amp; Probabilities</text>
+  <text x="460" y="269" font-size="13" font-weight="800" fill="#5562A3" text-anchor="middle">Pluggable Model Backend</text>
+  <rect x="296.0" y="308" width="106.66666666666667" height="38" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="349.3333333333333" y="331.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Calibrate</text>
+  <rect x="406.6666666666667" y="308" width="106.66666666666667" height="38" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="460.0" y="331.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Gate</text>
+  <rect x="517.3333333333334" y="308" width="106.66666666666667" height="38" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
+  <text x="570.6666666666667" y="331.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Guard</text>
+  <rect x="24" y="260" width="112" height="46" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="80" y="288" font-size="14" font-weight="800" fill="#0B0B0B" text-anchor="middle">Caller</text>
+  <path d="M 80 260 L 80 232 Q 80 220 92 220 L 248 220" fill="none" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="166" y="211" font-size="11.5" font-weight="600" fill="#0B0B0B" text-anchor="middle">Request + Context</text>
+  <path d="M 254 344 L 92 344 Q 80 344 80 332 L 80 312" fill="none" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="166" y="362" font-size="11.5" font-weight="600" fill="#0B0B0B" text-anchor="middle">Set + Receipt</text>
+  <rect x="784" y="260" width="112" height="46" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="840" y="288" font-size="14" font-weight="800" fill="#0B0B0B" text-anchor="middle">Action</text>
+  <path d="M 666 220 L 828 220 Q 840 220 840 232 L 840 254" fill="none" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="754" y="211" font-size="11.5" font-weight="600" fill="#0B0B0B" text-anchor="middle">Allow / Escalate</text>
+  <path d="M 840 306 L 840 332 Q 840 344 828 344 L 672 344" fill="none" stroke="#0B0B0B" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="754" y="362" font-size="11.5" font-weight="600" fill="#0B0B0B" text-anchor="middle">Outcome / Label</text>
+  <line x1="278" y1="138" x2="278" y2="198" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="278" cy="198" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <line x1="642" y1="138" x2="642" y2="198" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="642" cy="198" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <path d="M 348 346 L 348 386 L 162 386 L 162 412" fill="none" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="348" cy="346" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <line x1="460" y1="346" x2="460" y2="412" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="460" cy="346" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <path d="M 572 346 L 572 386 L 758 386 L 758 412" fill="none" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="3,4"/>
+  <circle cx="572" cy="346" r="4.5" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
+  <line x1="24" y1="412" x2="300" y2="412" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="122" y="442" font-size="16" font-weight="800" fill="#0B0B0B" text-anchor="middle">Calibrate</text>
+  <rect x="166" y="426" width="48" height="20" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0" rx="3"/>
+  <text x="190.0" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sec 2</text>
+  <rect x="40" y="462" width="68" height="34" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="1.5" rx="3"/>
+  <text x="74" y="483" font-size="11" font-weight="700" fill="#3F4FA8" text-anchor="middle">PriDe</text>
+  <line x1="108" y1="479" x2="128" y2="479" stroke="#0B0B0B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="130" y="462" width="68" height="34" fill="#00796B" stroke="#0B0B0B" stroke-width="1.5" rx="3"/>
+  <text x="164" y="483" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Temp T</text>
+  <line x1="198" y1="479" x2="218" y2="479" stroke="#0B0B0B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="220" y="462" width="62" height="34" fill="#F2C97D" stroke="#0B0B0B" stroke-width="1.5" rx="3"/>
+  <text x="251" y="483" font-size="11" font-weight="800" fill="#0B0B0B" text-anchor="middle">PoE</text>
+  <text x="162" y="522" font-size="11.5" font-weight="600" fill="#4A4A4A" text-anchor="middle">ECE 0.1655 -&gt; 0.0486</text>
+  <line x1="322" y1="412" x2="598" y2="412" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="422" y="442" font-size="16" font-weight="800" fill="#0B0B0B" text-anchor="middle">Gate &amp; Prune</text>
+  <rect x="484" y="426" width="58" height="20" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0" rx="3"/>
+  <text x="513.0" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sec 3-4</text>
+  <rect x="340" y="462" width="74" height="34" fill="#8E3BB8" stroke="#0B0B0B" stroke-width="1.5" rx="3"/>
+  <text x="377" y="483" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">RAPS</text>
+  <rect x="423" y="462" width="74" height="34" fill="#F2C97D" stroke="#0B0B0B" stroke-width="1.5" rx="3"/>
+  <text x="460" y="483" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Mondrian</text>
+  <rect x="506" y="462" width="74" height="34" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.6" rx="3"/>
+  <text x="543" y="483" font-size="11" font-weight="800" fill="#0B0B0B" text-anchor="middle">MCKP</text>
+  <text x="460" y="522" font-size="11.5" font-weight="600" fill="#4A4A4A" text-anchor="middle">97.92% joint cov, -58.85% tokens</text>
+  <line x1="620" y1="412" x2="896" y2="412" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="724" y="442" font-size="16" font-weight="800" fill="#0B0B0B" text-anchor="middle">Guard</text>
+  <rect x="760" y="426" width="48" height="20" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0" rx="3"/>
+  <text x="784.0" y="440" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sec 5</text>
+  <rect x="636" y="462" width="88" height="34" fill="#B83232" stroke="#0B0B0B" stroke-width="1.4" rx="4" stroke-dasharray="3,2"/>
+  <text x="680" y="483" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">xml_fence()</text>
+  <line x1="724" y1="479" x2="748" y2="479" stroke="#0B0B0B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="750" y="458" width="130" height="42" fill="#1B1D21" stroke="#0B0B0B" stroke-width="1.4" rx="5"/>
+  <text x="762" y="475" font-size="9.5" font-weight="600" fill="#FCA5A5" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">- raw injection</text>
+  <text x="762" y="491" font-size="9.5" font-weight="700" fill="#86EFAC" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">+ 0.00% ASR@1</text>
+  <text x="758" y="522" font-size="11.5" font-weight="600" fill="#4A4A4A" text-anchor="middle">O(N) escape, canary, HMAC</text>
+</svg>
