@@ -1,103 +1,133 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 556" width="920" height="556" role="img" aria-labelledby="fig01-title fig01-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 546" width="920" height="546" font-family="'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif" role="img" aria-labelledby="fig01-title fig01-desc" class="mdm-svg">
   <title id="fig01-title">Four ways to wrap the same decision model</title>
-  <desc id="fig01-desc">2x2 comparison showing Raw LLM Prompt, Single-Pass dgem, RAPS Cascade, and Full MDM Harness.</desc>
+  <desc id="fig01-desc">2x2 grid comparing Raw LLM Prompt, Single-Pass dgem, Conformal RAPS Cascade, and Full MDM Harness in MDM light-slate cards.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    <pattern id="fig01-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.45"/>
+    </pattern>
+    <marker id="fig01-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#444746"/>
     </marker>
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    <marker id="fig01-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1967D2"/>
     </marker>
-    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    <marker id="fig01-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#007B83"/>
     </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    <marker id="fig01-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#146C2E"/>
+    </marker>
+    <marker id="fig01-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#C5221F"/>
+    </marker>
+    <marker id="fig01-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#4338CA"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="920" height="556" fill="#FFFFFF"/>
-  <line x1="460" y1="24" x2="460" y2="516" stroke="#0B0B0B" stroke-width="1.8" stroke-dasharray="4,4"/>
-  <line x1="24" y1="270" x2="896" y2="270" stroke="#0B0B0B" stroke-width="1.8" stroke-dasharray="4,4"/>
-  <text x="238" y="52" font-size="21" font-weight="800" fill="#0B0B0B" text-anchor="middle">Raw LLM Prompt</text>
-  <text x="238" y="74" font-size="13.5" font-weight="500" fill="#4A4A4A" text-anchor="middle" style="font-style:italic">(free-form JSON)</text>
-  <rect x="168" y="96" width="140" height="32" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.8"/>
-  <text x="238" y="117" font-size="12.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Unfenced input</text>
-  <line x1="238" y1="128" x2="238" y2="166" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <rect x="128" y="170" width="220" height="44" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="238" y="197" font-size="17" font-weight="800" fill="#3F4FA8" text-anchor="middle">LLM</text>
-  <text x="238" y="240" font-size="12.5" font-weight="700" fill="#B83232" text-anchor="middle">no calibration  |  4,248 ms</text>
-  <text x="682" y="52" font-size="21" font-weight="800" fill="#0B0B0B" text-anchor="middle">Single-Pass dgem</text>
-  <text x="682" y="74" font-size="13.5" font-weight="500" fill="#4A4A4A" text-anchor="middle" style="font-style:italic">(one canvas pass)</text>
-  <rect x="556" y="150" width="252" height="102" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.0"/>
-  <rect x="562" y="96" width="74" height="30" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="599" y="115" font-size="12" font-weight="700" fill="#0B0B0B" text-anchor="middle">CLI</text>
-  <rect x="645" y="96" width="74" height="30" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="682" y="115" font-size="12" font-weight="700" fill="#0B0B0B" text-anchor="middle">HTTP</text>
-  <rect x="728" y="96" width="74" height="30" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="765" y="115" font-size="12" font-weight="700" fill="#0B0B0B" text-anchor="middle">Local</text>
-  <rect x="582" y="162" width="200" height="28" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="682" y="181" font-size="12" font-weight="700" fill="#0B0B0B" text-anchor="middle">Typed JSON Canvas</text>
-  <line x1="599" y1="126" x2="650" y2="159" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <line x1="682" y1="126" x2="682" y2="159" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <line x1="765" y1="126" x2="714" y2="159" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <line x1="682" y1="190" x2="682" y2="206" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <rect x="582" y="208" width="200" height="34" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="682" y="230" font-size="14" font-weight="800" fill="#3F4FA8" text-anchor="middle">DiffusionGemma</text>
-  <text x="238" y="308" font-size="21" font-weight="800" fill="#0B0B0B" text-anchor="middle">RAPS Cascade</text>
-  <text x="238" y="330" font-size="13.5" font-weight="500" fill="#4A4A4A" text-anchor="middle" style="font-style:italic">(fast exit + escalate)</text>
-  <rect x="76" y="396" width="324" height="108" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.0"/>
-  <rect x="168" y="346" width="140" height="28" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="238" y="365" font-size="12" font-weight="700" fill="#0B0B0B" text-anchor="middle">Text / Image</text>
-  <line x1="238" y1="374" x2="238" y2="405" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <rect x="94" y="408" width="142" height="36" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="165" y="431" font-size="13" font-weight="800" fill="#3F4FA8" text-anchor="middle">Fast Model</text>
-  <rect x="94" y="447" width="69" height="22" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
-  <text x="128.5" y="462" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Calibrate</text>
-  <rect x="167" y="447" width="69" height="22" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
-  <text x="201.5" y="462" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Gate</text>
-  <line x1="236" y1="426" x2="274" y2="426" stroke="#B83232" stroke-width="1.8" marker-end="url(#arrow-red)"/>
-  <text x="255" y="418" font-size="9.5" font-weight="700" fill="#B83232" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">|C|&gt;1</text>
-  <rect x="278" y="408" width="106" height="36" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="331" y="431" font-size="13" font-weight="800" fill="#3F4FA8" text-anchor="middle">Verifier</text>
-  <text x="238" y="492" font-size="11.5" font-weight="700" fill="#00796B" text-anchor="middle">278 ms fast path  |  30.9% escalated</text>
-  <text x="682" y="308" font-size="21" font-weight="800" fill="#0B0B0B" text-anchor="middle">Full MDM Harness</text>
-  <text x="682" y="330" font-size="13.5" font-weight="500" fill="#4A4A4A" text-anchor="middle" style="font-style:italic">(calibrated + guarded)</text>
-  <rect x="506" y="396" width="352" height="112" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.0"/>
-  <rect x="556" y="346" width="56" height="26" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.5"/>
-  <text x="584" y="363" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Text</text>
-  <rect x="618" y="346" width="60" height="26" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.5"/>
-  <text x="648" y="363" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Image</text>
-  <rect x="684" y="346" width="60" height="26" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.5"/>
-  <text x="714" y="363" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Audio</text>
-  <rect x="750" y="346" width="58" height="26" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.5"/>
-  <text x="779" y="363" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Video</text>
-  <rect x="526" y="411" width="68" height="42" fill="#F2C97D" stroke="#0B0B0B" stroke-width="1.6"/>
-  <rect x="522" y="415" width="68" height="42" fill="#F2C97D" stroke="#0B0B0B" stroke-width="1.6"/>
-  <rect x="518" y="419" width="68" height="42" fill="#F2C97D" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="552" y="444" font-size="11" font-weight="800" fill="#0B0B0B" text-anchor="middle">MCKP</text>
-  <line x1="586" y1="433" x2="604" y2="433" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <line x1="604" y1="448" x2="586" y2="448" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <rect x="608" y="408" width="234" height="34" fill="#E6E9F8" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="725" y="430" font-size="13.5" font-weight="800" fill="#3F4FA8" text-anchor="middle">Any Model Backend</text>
-  <line x1="584" y1="372" x2="668" y2="405" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <line x1="648" y1="372" x2="704" y2="405" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <line x1="714" y1="372" x2="738" y2="405" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <line x1="779" y1="372" x2="774" y2="405" stroke="#0B0B0B" stroke-width="2.0" marker-end="url(#arrow)"/>
-  <rect x="608.0" y="445" width="75.33333333333333" height="24" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
-  <text x="645.6666666666666" y="461.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Calibrate</text>
-  <rect x="687.3333333333334" y="445" width="75.33333333333333" height="24" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
-  <text x="725.0" y="461.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Gate</text>
-  <rect x="766.6666666666666" y="445" width="75.33333333333333" height="24" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0"/>
-  <text x="804.3333333333333" y="461.0" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Guard</text>
-  <rect x="608" y="476" width="74" height="22" fill="#B83232" stroke="#0B0B0B" stroke-width="1.4" rx="3" stroke-dasharray="3,2"/>
-  <text x="645" y="491" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">xml-fence</text>
-  <rect x="688" y="476" width="74" height="22" fill="#B83232" stroke="#0B0B0B" stroke-width="1.4" rx="3" stroke-dasharray="3,2"/>
-  <text x="725" y="491" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">mondrian</text>
-  <rect x="768" y="476" width="74" height="22" fill="#B83232" stroke="#0B0B0B" stroke-width="1.4" rx="3" stroke-dasharray="3,2"/>
-  <text x="805" y="491" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">mcp-guard</text>
-  <text x="460" y="542" font-size="11" font-weight="500" fill="#4A4A4A" text-anchor="middle">Figure 1. Same decision task inside four harnesses. Latency: n=50 multi-task measured; escalation: n=3,600 EpisodeBench replay.</text>
+  <rect x="0.75" y="0.75" width="918.5" height="544.5" rx="14" fill="#F8FAFD" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="917" height="543" rx="13.5" fill="url(#fig01-grid)"/>
+  <text x="24" y="32" font-size="15.5" font-weight="700" fill="#1F1F1F">Figure 1. Same model weights, four decision wrappers</text>
+  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">How adding typed canvases, conformal routing, and fencing changes latency and safety guarantees</text>
+  <rect x="762.4" y="16" width="135.6" height="22" rx="11" fill="#E8F0FE" stroke="#DADCE0" stroke-width="1"/>
+  <text x="830.2" y="30.5" font-size="10" font-weight="600" fill="#0B57D0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Measured + Replay</text>
+  <line x1="24" y1="62" x2="896" y2="62" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="24" y="80" width="426" height="206" rx="10.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <path d="M 24 90.0 Q 24 80 34.0 80 L 440.0 80 Q 450 80 450 90.0 L 450 116 L 24 116 Z" fill="#F0F4F9"/>
+  <circle cx="44" cy="98" r="8.5" fill="#5F6368"/>
+  <text x="44" y="101.4" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">A</text>
+  <text x="62" y="102.5" font-size="13.2" font-weight="700" fill="#1F1F1F" text-anchor="start">Raw LLM Prompt</text>
+  <rect x="326" y="88" width="110" height="20" rx="10.0" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.1"/>
+  <text x="381.0" y="101.2" font-size="9.2" font-weight="600" fill="#5F6368" text-anchor="middle">free-form JSON</text>
+  <rect x="152" y="132" width="170" height="32" rx="8" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="237" y="152" font-size="11.2" font-weight="600" fill="#444746" text-anchor="middle">Unfenced text input</text>
+  <line x1="237" y1="164" x2="237" y2="188" stroke="#444746" stroke-width="1.6" marker-end="url(#fig01-arr-slate)"/>
+  <rect x="126" y="192" width="222" height="42" rx="9" fill="#E8F0FE" stroke="#1967D2" stroke-width="1.5"/>
+  <text x="237" y="217" font-size="13" font-weight="700" fill="#0B57D0" text-anchor="middle">Verbalized LLM</text>
+  <rect x="116" y="250" width="242" height="22" rx="11.0" fill="#FCE8E6" stroke="#F9DEDC" stroke-width="1.1"/>
+  <text x="237.0" y="264.4" font-size="9.6" font-weight="600" fill="#B3261E" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">uncalibrated  |  4,248 ms mean</text>
+  <rect x="470" y="80" width="426" height="206" rx="10.0" fill="#FFFFFF" stroke="#1967D2" stroke-width="1.4"/>
+  <path d="M 470 90.0 Q 470 80 480.0 80 L 886.0 80 Q 896 80 896 90.0 L 896 116 L 470 116 Z" fill="#E8F0FE"/>
+  <circle cx="490" cy="98" r="8.5" fill="#1967D2"/>
+  <text x="490" y="101.4" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">B</text>
+  <text x="508" y="102.5" font-size="13.2" font-weight="700" fill="#0B57D0" text-anchor="start">Single-Pass dgem</text>
+  <rect x="772" y="88" width="110" height="20" rx="10.0" fill="#FFFFFF" stroke="#D3E3FD" stroke-width="1.1"/>
+  <text x="827.0" y="101.2" font-size="9.2" font-weight="600" fill="#0B57D0" text-anchor="middle">1 forward pass</text>
+  <rect x="548" y="130" width="80" height="26" rx="7" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="588" y="147" font-size="10.5" font-weight="600" fill="#444746" text-anchor="middle">CLI</text>
+  <rect x="642" y="130" width="80" height="26" rx="7" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="682" y="147" font-size="10.5" font-weight="600" fill="#444746" text-anchor="middle">HTTP</text>
+  <rect x="736" y="130" width="80" height="26" rx="7" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="776" y="147" font-size="10.5" font-weight="600" fill="#444746" text-anchor="middle">Local</text>
+  <rect x="558" y="174" width="248" height="96" rx="10" fill="#F8FAFD" stroke="#1967D2" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <rect x="582" y="185" width="200" height="28" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="682" y="203" font-size="11" font-weight="600" fill="#1F1F1F" text-anchor="middle">Typed JSON canvas</text>
+  <line x1="588" y1="156" x2="646" y2="183" stroke="#1967D2" stroke-width="1.5" marker-end="url(#fig01-arr-blue)"/>
+  <line x1="682" y1="156" x2="682" y2="183" stroke="#1967D2" stroke-width="1.5" marker-end="url(#fig01-arr-blue)"/>
+  <line x1="776" y1="156" x2="718" y2="183" stroke="#1967D2" stroke-width="1.5" marker-end="url(#fig01-arr-blue)"/>
+  <line x1="682" y1="213" x2="682" y2="226" stroke="#1967D2" stroke-width="1.5" marker-end="url(#fig01-arr-blue)"/>
+  <rect x="582" y="229" width="200" height="32" rx="7" fill="#E8F0FE" stroke="#1967D2" stroke-width="1.4"/>
+  <text x="682" y="249" font-size="11.5" font-weight="700" fill="#0B57D0" text-anchor="middle">DiffusionGemma (278 ms)</text>
+  <rect x="24" y="304" width="426" height="206" rx="10.0" fill="#FFFFFF" stroke="#007B83" stroke-width="1.4"/>
+  <path d="M 24 314.0 Q 24 304 34.0 304 L 440.0 304 Q 450 304 450 314.0 L 450 340 L 24 340 Z" fill="#E4F7FB"/>
+  <circle cx="44" cy="322" r="8.5" fill="#007B83"/>
+  <text x="44" y="325.4" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+  <text x="62" y="326.5" font-size="13.2" font-weight="700" fill="#006064" text-anchor="start">Conformal RAPS Cascade</text>
+  <rect x="318" y="312" width="118" height="20" rx="10.0" fill="#FFFFFF" stroke="#B2EBF2" stroke-width="1.1"/>
+  <text x="377.0" y="325.2" font-size="9.2" font-weight="600" fill="#006064" text-anchor="middle">selective route</text>
+  <rect x="162" y="354" width="150" height="26" rx="7" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="237" y="371" font-size="10.5" font-weight="600" fill="#444746" text-anchor="middle">Text or image input</text>
+  <rect x="52" y="396" width="370" height="98" rx="10" fill="#F8FAFD" stroke="#007B83" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <rect x="72" y="410" width="148" height="34" rx="7" fill="#E8F0FE" stroke="#1967D2" stroke-width="1.4"/>
+  <text x="146" y="431" font-size="11.8" font-weight="700" fill="#0B57D0" text-anchor="middle">Fast Stage 1</text>
+  <line x1="237" y1="380" x2="146" y2="407" stroke="#007B83" stroke-width="1.5" marker-end="url(#fig01-arr-teal)"/>
+  <rect x="72" y="450" width="71" height="20" rx="10.0" fill="#E4F7FB" stroke="#007B83" stroke-width="1.1"/>
+  <text x="107.5" y="463.1" font-size="8.8" font-weight="600" fill="#006064" text-anchor="middle">Calibrate</text>
+  <rect x="149" y="450" width="71" height="20" rx="10.0" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.1"/>
+  <text x="184.5" y="463.1" font-size="8.8" font-weight="600" fill="#3730A3" text-anchor="middle">Gate</text>
+  <line x1="220" y1="427" x2="274" y2="427" stroke="#C5221F" stroke-width="1.6" marker-end="url(#fig01-arr-red)"/>
+  <text x="247" y="419" font-size="9" font-weight="700" fill="#B3261E" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">|C| &gt; 1</text>
+  <rect x="278" y="410" width="124" height="34" rx="7" fill="#E8F0FE" stroke="#1967D2" stroke-width="1.4"/>
+  <text x="340" y="431" font-size="11.2" font-weight="700" fill="#0B57D0" text-anchor="middle">Stage-2 Verifier</text>
+  <text x="237" y="486" font-size="9.8" font-weight="600" fill="#137333" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">69.1% fast exit  |  30.9% escalated (replay)</text>
+  <rect x="470" y="304" width="426" height="206" rx="10.0" fill="#FFFFFF" stroke="#146C2E" stroke-width="1.6"/>
+  <path d="M 470 314.0 Q 470 304 480.0 304 L 886.0 304 Q 896 304 896 314.0 L 896 340 L 470 340 Z" fill="#E6F4EA"/>
+  <circle cx="490" cy="322" r="8.5" fill="#146C2E"/>
+  <text x="490" y="325.4" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">D</text>
+  <text x="508" y="326.5" font-size="13.2" font-weight="700" fill="#137333" text-anchor="start">Full MDM Harness</text>
+  <rect x="756" y="312" width="126" height="20" rx="10.0" fill="#FFFFFF" stroke="#C4EED0" stroke-width="1.1"/>
+  <text x="819.0" y="325.2" font-size="9.2" font-weight="600" fill="#137333" text-anchor="middle">bounded + fenced</text>
+  <rect x="548" y="353" width="58" height="22" rx="11.0" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="577.0" y="367.3" font-size="9.5" font-weight="600" fill="#444746" text-anchor="middle">Text</text>
+  <rect x="614" y="353" width="62" height="22" rx="11.0" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="645.0" y="367.3" font-size="9.5" font-weight="600" fill="#444746" text-anchor="middle">Image</text>
+  <rect x="684" y="353" width="62" height="22" rx="11.0" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="715.0" y="367.3" font-size="9.5" font-weight="600" fill="#444746" text-anchor="middle">Audio</text>
+  <rect x="754" y="353" width="60" height="22" rx="11.0" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="784.0" y="367.3" font-size="9.5" font-weight="600" fill="#444746" text-anchor="middle">Video</text>
+  <rect x="492" y="392" width="382" height="106" rx="10" fill="#E6F4EA" stroke="#146C2E" stroke-width="1.3"/>
+  <rect x="514" y="408" width="66" height="40" rx="6" fill="#FEF7E0" stroke="#C26401" stroke-width="1.1"/>
+  <rect x="510" y="412" width="66" height="40" rx="6" fill="#FEF7E0" stroke="#C26401" stroke-width="1.1"/>
+  <rect x="506" y="416" width="66" height="40" rx="6" fill="#FEF7E0" stroke="#C26401" stroke-width="1.3"/>
+  <text x="539" y="440" font-size="10.5" font-weight="700" fill="#8F4B00" text-anchor="middle">MCKP</text>
+  <line x1="572" y1="430" x2="594" y2="430" stroke="#C26401" stroke-width="1.4" marker-end="url(#fig01-arr-slate)"/>
+  <line x1="594" y1="443" x2="572" y2="443" stroke="#C26401" stroke-width="1.4" marker-end="url(#fig01-arr-slate)"/>
+  <rect x="598" y="406" width="260" height="32" rx="7" fill="#E8F0FE" stroke="#1967D2" stroke-width="1.5"/>
+  <text x="728" y="426" font-size="11.8" font-weight="700" fill="#0B57D0" text-anchor="middle">Any Model Backend Adapter</text>
+  <line x1="577" y1="375" x2="662" y2="404" stroke="#146C2E" stroke-width="1.3" marker-end="url(#fig01-arr-green)"/>
+  <line x1="645" y1="375" x2="702" y2="404" stroke="#146C2E" stroke-width="1.3" marker-end="url(#fig01-arr-green)"/>
+  <line x1="715" y1="375" x2="744" y2="404" stroke="#146C2E" stroke-width="1.3" marker-end="url(#fig01-arr-green)"/>
+  <line x1="784" y1="375" x2="786" y2="404" stroke="#146C2E" stroke-width="1.3" marker-end="url(#fig01-arr-green)"/>
+  <rect x="598.0" y="444" width="82.66666666666667" height="21" rx="10.5" fill="#E4F7FB" stroke="#007B83" stroke-width="1.1"/>
+  <text x="639.3" y="457.9" font-size="9.8" font-weight="600" fill="#006064" text-anchor="middle">Calibrate</text>
+  <rect x="686.6666666666666" y="444" width="82.66666666666667" height="21" rx="10.5" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.1"/>
+  <text x="728.0" y="457.9" font-size="9.8" font-weight="600" fill="#3730A3" text-anchor="middle">Gate</text>
+  <rect x="775.3333333333334" y="444" width="82.66666666666667" height="21" rx="10.5" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.1"/>
+  <text x="816.7" y="457.9" font-size="9.8" font-weight="600" fill="#B3261E" text-anchor="middle">Guard</text>
+  <rect x="598" y="471" width="82" height="19" rx="9.5" fill="#FFFFFF" stroke="#C5221F" stroke-width="1.1"/>
+  <text x="639.0" y="483.5" font-size="8.6" font-weight="600" fill="#B3261E" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">xml-fence</text>
+  <rect x="687" y="471" width="82" height="19" rx="9.5" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.1"/>
+  <text x="728.0" y="483.5" font-size="8.6" font-weight="600" fill="#3730A3" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">mondrian</text>
+  <rect x="776" y="471" width="82" height="19" rx="9.5" fill="#FFFFFF" stroke="#C26401" stroke-width="1.1"/>
+  <text x="817.0" y="483.5" font-size="8.6" font-weight="600" fill="#8F4B00" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">6 mcp tools</text>
+  <text x="460" y="532" font-size="10.2" font-weight="400" fill="#5F6368" text-anchor="middle">Latency: n=50 Multi-Task Calibration (measured). Escalation split: n=3,600 MDM-EpisodeBench turns (replay).</text>
 </svg>

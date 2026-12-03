@@ -1,12 +1,12 @@
 # A visual guide to Multimodal Decision Models
 
-How calibration, conformal gating, trajectory pruning, and prompt fencing turn raw model weights into bounded decision systems. Snapshot: `v1.3.1` (`f8cba51`), metrics source: [metrics.yaml](metrics.yaml), updated `2026-12-02`.
+How calibration, conformal gating, trajectory pruning, and prompt fencing turn raw model weights into bounded decision systems. Snapshot: `v1.3.1` (`f8cba51`), metrics source: [metrics.yaml](metrics.yaml), updated `2026-12-03`.
 
 Put the same model weights inside four different decision wrappers and you get four very different systems. One burns four seconds returning overconfident JSON. Another exits in 278 ms, flags ambiguous cases, blocks prompt injection, and leaves an audit receipt:
 
 ![fig01 four setups](assets/guide/fig01_four_setups.svg)
 
-This visual guide walks through multimodal-decision-models (mdm) from the ground up in 12 diagrams. Every diagram reuses one color legend: pale mint for the harness, periwinkle for model weights, black bricks for core controls, teal for calibration, gold for state, purple for sets or pruned stubs, and dashed red for risk gates.
+This guide builds multimodal-decision-models (mdm) one layer at a time across 12 vector diagrams. Every diagram shares the same tonal palette: cobalt blue for model backends, teal for calibration, indigo for conformal prediction sets, amber for state and pruning, crimson for risk and quarantine, and green for verified bounds.
 
 All numbers and file links are pinned to snapshot v1.3.1 (base commit f8cba51) and tagged by evidence bucket: Measured (live endpoint receipts), Replay (offline execution over locked receipts), or Modeled (controlled zero-RNG simulation).
 

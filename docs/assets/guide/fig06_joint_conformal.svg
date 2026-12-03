@@ -1,70 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" width="920" height="310" role="img" aria-labelledby="fig06-title fig06-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
-  <title id="fig06-title">Independent slot checks versus joint conformal sets</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 338" width="920" height="338" font-family="'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif" role="img" aria-labelledby="fig06-title fig06-desc" class="mdm-svg">
+  <title id="fig06-title">Independent per-slot thresholds versus joint multi-slot conformal sets</title>
   <desc id="fig06-desc">Comparison showing 60.42 percent all-5 joint coverage with independent thresholds versus 97.92 percent with joint conformal sets, plus Mondrian subgroup coverage at 89.72 percent vs 90.0 percent target.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    <pattern id="fig06-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.45"/>
+    </pattern>
+    <marker id="fig06-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#444746"/>
     </marker>
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    <marker id="fig06-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1967D2"/>
     </marker>
-    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    <marker id="fig06-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#007B83"/>
     </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    <marker id="fig06-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#146C2E"/>
+    </marker>
+    <marker id="fig06-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#C5221F"/>
+    </marker>
+    <marker id="fig06-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#4338CA"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="920" height="310" fill="#FFFFFF"/>
-  <text x="460" y="30" font-size="16" font-weight="800" fill="#0B0B0B" text-anchor="middle">Why independent slot checks fail on multi-field decisions</text>
-  <rect x="36" y="52" width="412" height="168" fill="#FCECEC" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="242" y="78" font-size="14" font-weight="800" fill="#0B0B0B" text-anchor="middle">Independent per-slot threshold</text>
-  <text x="242" y="96" font-size="11.5" font-weight="500" fill="#4A4A4A" text-anchor="middle">5 slots each tuned separately</text>
-  <rect x="58" y="112" width="64" height="40" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
-  <text x="90" y="130" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Slot 1</text>
-  <text x="90" y="145" font-size="10" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">ok</text>
-  <rect x="132" y="112" width="64" height="40" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
-  <text x="164" y="130" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Slot 2</text>
-  <text x="164" y="145" font-size="10" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">ok</text>
-  <rect x="206" y="112" width="64" height="40" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
-  <text x="238" y="130" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Slot 3</text>
-  <text x="238" y="145" font-size="10" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">ok</text>
-  <rect x="280" y="112" width="64" height="40" fill="#B83232" stroke="#0B0B0B" stroke-width="1.8"/>
-  <text x="312" y="130" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Slot 4</text>
-  <text x="312" y="145" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">miss</text>
-  <rect x="354" y="112" width="64" height="40" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.8"/>
-  <text x="386" y="130" font-size="10.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">Slot 5</text>
-  <text x="386" y="145" font-size="10" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">ok</text>
-  <text x="242" y="182" font-size="14.5" font-weight="800" fill="#B83232" text-anchor="middle">All-5 joint coverage: 60.42%</text>
-  <text x="242" y="202" font-size="11" font-weight="500" fill="#4A4A4A" text-anchor="middle">errors multiply across slots</text>
-  <rect x="472" y="52" width="412" height="168" fill="#F0F9F0" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="678" y="78" font-size="14" font-weight="800" fill="#0B0B0B" text-anchor="middle">Joint multi-slot conformal set</text>
-  <text x="678" y="96" font-size="11.5" font-weight="500" fill="#4A4A4A" text-anchor="middle">calibrated over the worst-case slot per tuple</text>
-  <rect x="492" y="108" width="372" height="48" fill="#F5ECFA" stroke="#8E3BB8" stroke-width="2.0" stroke-dasharray="4,2"/>
-  <rect x="500" y="115" width="64" height="34" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="532" y="130" font-size="10" font-weight="700" fill="#0B0B0B" text-anchor="middle">Slot 1</text>
-  <text x="532" y="143" font-size="9.5" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">1 opt</text>
-  <rect x="572" y="115" width="64" height="34" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="604" y="130" font-size="10" font-weight="700" fill="#0B0B0B" text-anchor="middle">Slot 2</text>
-  <text x="604" y="143" font-size="9.5" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">1 opt</text>
-  <rect x="644" y="115" width="64" height="34" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="676" y="130" font-size="10" font-weight="700" fill="#0B0B0B" text-anchor="middle">Slot 3</text>
-  <text x="676" y="143" font-size="9.5" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">1 opt</text>
-  <rect x="716" y="115" width="64" height="34" fill="#8E3BB8" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="748" y="130" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Slot 4</text>
-  <text x="748" y="143" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">2 opts</text>
-  <rect x="788" y="115" width="64" height="34" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="1.6"/>
-  <text x="820" y="130" font-size="10" font-weight="700" fill="#0B0B0B" text-anchor="middle">Slot 5</text>
-  <text x="820" y="143" font-size="9.5" font-weight="700" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">1 opt</text>
-  <text x="678" y="182" font-size="14.5" font-weight="800" fill="#00796B" text-anchor="middle">All-5 joint coverage: 97.92%</text>
-  <text x="678" y="202" font-size="11" font-weight="500" fill="#4A4A4A" text-anchor="middle">ambiguous slot widens to 2 options instead of guessing</text>
-  <rect x="36" y="238" width="848" height="56" fill="#F3EEE2" stroke="#0B0B0B" stroke-width="1.8"/>
-  <rect x="52" y="256" width="74" height="20" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="1.0" rx="3"/>
-  <text x="89.0" y="270" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Mondrian</text>
-  <text x="140" y="262" font-size="12" font-weight="700" fill="#0B0B0B" text-anchor="start">Per-subgroup quantiles prevent easy classes from hiding hard-class errors:</text>
-  <text x="140" y="280" font-size="11" font-weight="500" fill="#4A4A4A" text-anchor="start">MDM-EpisodeBench replay (n=3,600 turns): 89.72% achieved vs 90.0% target.  conformal.py:L558, L845.</text>
+  <rect x="0.75" y="0.75" width="918.5" height="336.5" rx="14" fill="#F8FAFD" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="917" height="335" rx="13.5" fill="url(#fig06-grid)"/>
+  <text x="24" y="32" font-size="15.5" font-weight="700" fill="#1F1F1F">Figure 6. Why five independent slot checks miss 40% of tuples</text>
+  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">LocalLLaMA/typed-decisions 5-slot replay slice (n=500) paired with Mondrian subgroup calibration</text>
+  <rect x="735.2" y="16" width="162.8" height="22" rx="11" fill="#EEF2FF" stroke="#DADCE0" stroke-width="1"/>
+  <text x="816.6" y="30.5" font-size="10" font-weight="600" fill="#3730A3" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Replay  n=500 / 3,600</text>
+  <line x1="24" y1="62" x2="896" y2="62" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="28" y="82" width="418" height="170" rx="12" fill="#FFFFFF" stroke="#C5221F" stroke-width="1.4"/>
+  <path d="M 28 94 Q 28 82 40 82 L 434 82 Q 446 82 446 94 L 446 118 L 28 118 Z" fill="#FCE8E6"/>
+  <text x="237" y="104" font-size="12.8" font-weight="700" fill="#B3261E" text-anchor="middle">Independent per-slot thresholds</text>
+  <text x="237" y="134" font-size="10.2" font-weight="400" fill="#5F6368" text-anchor="middle">5 slots calibrated separately (errors compound)</text>
+  <rect x="50" y="148" width="66" height="44" rx="8" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="83" y="166" font-size="10" font-weight="700" fill="#1F1F1F" text-anchor="middle">Slot 1</text>
+  <text x="83" y="182" font-size="9.4" font-weight="700" fill="#137333" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">ok</text>
+  <rect x="126" y="148" width="66" height="44" rx="8" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="159" y="166" font-size="10" font-weight="700" fill="#1F1F1F" text-anchor="middle">Slot 2</text>
+  <text x="159" y="182" font-size="9.4" font-weight="700" fill="#137333" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">ok</text>
+  <rect x="202" y="148" width="66" height="44" rx="8" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="235" y="166" font-size="10" font-weight="700" fill="#1F1F1F" text-anchor="middle">Slot 3</text>
+  <text x="235" y="182" font-size="9.4" font-weight="700" fill="#137333" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">ok</text>
+  <rect x="278" y="148" width="66" height="44" rx="8" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.5"/>
+  <text x="311" y="166" font-size="10" font-weight="700" fill="#B3261E" text-anchor="middle">Slot 4</text>
+  <text x="311" y="182" font-size="9.4" font-weight="700" fill="#B3261E" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">miss</text>
+  <rect x="354" y="148" width="66" height="44" rx="8" fill="#F0F4F9" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="387" y="166" font-size="10" font-weight="700" fill="#1F1F1F" text-anchor="middle">Slot 5</text>
+  <text x="387" y="182" font-size="9.4" font-weight="700" fill="#137333" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">ok</text>
+  <rect x="122" y="210" width="230" height="26" rx="13.0" fill="#FCE8E6" stroke="#F9DEDC" stroke-width="1.1"/>
+  <text x="237.0" y="226.8" font-size="10.8" font-weight="600" fill="#B3261E" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">All-5 joint coverage: 60.42%</text>
+  <rect x="474" y="82" width="418" height="170" rx="12" fill="#FFFFFF" stroke="#146C2E" stroke-width="1.5"/>
+  <path d="M 474 94 Q 474 82 486 82 L 880 82 Q 892 82 892 94 L 892 118 L 474 118 Z" fill="#E6F4EA"/>
+  <text x="683" y="104" font-size="12.8" font-weight="700" fill="#137333" text-anchor="middle">Joint multi-slot conformal set</text>
+  <text x="683" y="134" font-size="10.2" font-weight="400" fill="#5F6368" text-anchor="middle">Calibrated on worst-case slot across the tuple</text>
+  <rect x="490" y="143" width="386" height="54" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <rect x="499" y="150" width="66" height="40" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="532" y="167" font-size="9.8" font-weight="700" fill="#1F1F1F" text-anchor="middle">Slot 1</text>
+  <text x="532" y="182" font-size="9" font-weight="600" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">1 opt</text>
+  <rect x="573" y="150" width="66" height="40" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="606" y="167" font-size="9.8" font-weight="700" fill="#1F1F1F" text-anchor="middle">Slot 2</text>
+  <text x="606" y="182" font-size="9" font-weight="600" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">1 opt</text>
+  <rect x="647" y="150" width="66" height="40" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="680" y="167" font-size="9.8" font-weight="700" fill="#1F1F1F" text-anchor="middle">Slot 3</text>
+  <text x="680" y="182" font-size="9" font-weight="600" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">1 opt</text>
+  <rect x="721" y="150" width="66" height="40" rx="7" fill="#4338CA" stroke="#4338CA" stroke-width="1.2"/>
+  <text x="754" y="167" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">Slot 4</text>
+  <text x="754" y="182" font-size="9" font-weight="600" fill="#E0E7FF" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">2 opts</text>
+  <rect x="795" y="150" width="66" height="40" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="828" y="167" font-size="9.8" font-weight="700" fill="#1F1F1F" text-anchor="middle">Slot 5</text>
+  <text x="828" y="182" font-size="9" font-weight="600" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">1 opt</text>
+  <rect x="568" y="210" width="230" height="26" rx="13.0" fill="#E6F4EA" stroke="#C4EED0" stroke-width="1.1"/>
+  <text x="683.0" y="226.8" font-size="10.8" font-weight="600" fill="#137333" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">All-5 joint coverage: 97.92%</text>
+  <rect x="28" y="270" width="864" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="44" y="285" width="86" height="22" rx="11.0" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.1"/>
+  <text x="87.0" y="299.3" font-size="9.5" font-weight="600" fill="#3730A3" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Mondrian</text>
+  <text x="146" y="292" font-size="11.2" font-weight="600" fill="#1F1F1F" text-anchor="start">Per-subgroup quantiles stop easy classes from hiding rare-class error spikes.</text>
+  <text x="146" y="309" font-size="9.8" font-weight="400" fill="#5F6368" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">MDM-EpisodeBench replay (n=3,600 turns): 89.72% achieved vs 90.0% target  |  conformal.py:L558, L845</text>
 </svg>

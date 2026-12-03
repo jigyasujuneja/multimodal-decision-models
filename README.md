@@ -135,7 +135,7 @@ Verified directly against `deploy/terraform/*.tf` and `src/multimodal_decision_m
 
 ## Documentation index
 
-* [Visual guide to Multimodal Decision Models](docs/visual-guide.md) (12 progressive vector diagrams tracing one request, calibration, conformal sets, pruning, and quarantine)
+* [Visual guide to Multimodal Decision Models](docs/visual-guide.md) (12 progressive vector diagrams; also published live at [jigyasujuneja.github.io/multimodal-decision-models](https://jigyasujuneja.github.io/multimodal-decision-models/))
 * [Developer documentation hub](docs/index.md) and [module reference](docs/module-reference.md)
 * [Benchmark archive and cross-walk](benchmarks/README.md) and [canonical metrics ledger](docs/metrics.yaml)
 * [Architectural boundaries](docs/architectural-boundaries.md) and [security and evaluation science](docs/security-and-eval-science.md)
