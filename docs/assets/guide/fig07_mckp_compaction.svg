@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-labelledby="fig07-title fig07-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
+  <title id="fig07-title">Proportional token compaction with exact MCKP trajectory pruning</title>
+  <desc id="fig07-desc">Before and after horizontal scale bar from 0 to 100 percent showing 58.85 percent of tokens freed while retaining 100 percent required-block recall and 0.9412 task utility across 202 trajectories.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
+            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="340" fill="#FFFFFF"/>
+  <text x="40" y="32" font-size="18" font-weight="800" fill="#0B0B0B" text-anchor="start">MCKP Trajectory Pruning</text>
+  <text x="880" y="32" font-size="12" font-weight="500" fill="#4A4A4A" text-anchor="end">8-slot replay across 8 models (n=202)</text>
+  <line x1="40" y1="66" x2="880" y2="66" stroke="#4A4A4A" stroke-width="1.6"/>
+  <line x1="40.0" y1="60" x2="40.0" y2="72" stroke="#4A4A4A" stroke-width="1.6"/>
+  <text x="40.0" y="52" font-size="11.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">0%</text>
+  <line x1="250.0" y1="60" x2="250.0" y2="72" stroke="#4A4A4A" stroke-width="1.6"/>
+  <text x="250.0" y="52" font-size="11.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">25%</text>
+  <line x1="460.0" y1="60" x2="460.0" y2="72" stroke="#4A4A4A" stroke-width="1.6"/>
+  <text x="460.0" y="52" font-size="11.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">50%</text>
+  <line x1="670.0" y1="60" x2="670.0" y2="72" stroke="#4A4A4A" stroke-width="1.6"/>
+  <text x="670.0" y="52" font-size="11.5" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">75%</text>
+  <line x1="880.0" y1="60" x2="880.0" y2="72" stroke="#4A4A4A" stroke-width="1.6"/>
+  <text x="880.0" y="52" font-size="11.5" font-weight="800" fill="#0B0B0B" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">100%</text>
+  <text x="40" y="100" font-size="13.5" font-weight="800" fill="#0B0B0B" text-anchor="start">Before (100% trajectory context tokens)</text>
+  <rect x="40" y="110" width="840" height="48" fill="#F4F4F4" stroke="#0B0B0B" stroke-width="2.0"/>
+  <line x1="98" y1="110" x2="98" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="156" y1="110" x2="156" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="214" y1="110" x2="214" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="272" y1="110" x2="272" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="330" y1="110" x2="330" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="388" y1="110" x2="388" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="446" y1="110" x2="446" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="504" y1="110" x2="504" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="562" y1="110" x2="562" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="620" y1="110" x2="620" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <line x1="678" y1="110" x2="678" y2="158" stroke="#D4D4D4" stroke-width="1.0"/>
+  <rect x="736" y="110" width="144" height="48" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.2"/>
+  <text x="388" y="139" font-size="13" font-weight="700" fill="#0B0B0B" text-anchor="middle">Redundant tool traces, old turns, verbose logs</text>
+  <text x="808" y="139" font-size="12" font-weight="800" fill="#0B0B0B" text-anchor="middle">Pinned blocks</text>
+  <line x1="460" y1="166" x2="460" y2="224" stroke="#0B0B0B" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="476" y="193" font-size="13" font-weight="800" fill="#0B0B0B" text-anchor="start">exact MCKP dynamic programming</text>
+  <text x="476" y="211" font-size="11.5" font-weight="500" fill="#4A4A4A" text-anchor="start">100% exact DP optimality match (202/202), p &lt;= 7.45e-9</text>
+  <text x="880" y="232" font-size="13.5" font-weight="800" fill="#0B0B0B" text-anchor="end">After (41.15% kept)</text>
+  <rect x="40" y="242" width="202" height="48" fill="#8E3BB8" stroke="#0B0B0B" stroke-width="2.0"/>
+  <text x="141" y="271" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">High-utility + stubs</text>
+  <rect x="242" y="242" width="144" height="48" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.2"/>
+  <text x="314" y="271" font-size="12" font-weight="800" fill="#0B0B0B" text-anchor="middle">Pinned blocks</text>
+  <rect x="386" y="242" width="494" height="48" fill="#FFFFFF" stroke="#666666" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="633" y="271" font-size="14" font-weight="700" fill="#4A4A4A" text-anchor="middle">58.85% tokens freed</text>
+  <line x1="141" y1="292" x2="141" y2="306" stroke="#0B0B0B" stroke-width="1.6"/>
+  <text x="141" y="322" font-size="11.5" font-weight="700" fill="#0B0B0B" text-anchor="middle">0.9412 retained task utility</text>
+  <line x1="314" y1="292" x2="314" y2="306" stroke="#0B0B0B" stroke-width="1.6"/>
+  <text x="314" y="322" font-size="11.5" font-weight="700" fill="#00796B" text-anchor="middle">100.00% required recall</text>
+  <text x="880" y="322" font-size="10.5" font-weight="500" fill="#4A4A4A" text-anchor="end" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">context_pruner.py:L131</text>
+</svg>

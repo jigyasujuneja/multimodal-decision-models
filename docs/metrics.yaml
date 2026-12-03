@@ -1,0 +1,344 @@
+schema_version: 1
+package_version: "1.3.1"
+description: >-
+  Canonical ledger of headline open-source metrics cited in README.md and
+  docs/assets/*.svg, tagged by evidence bucket and source report.
+
+buckets:
+  measured: >-
+    Evaluated directly from committed real-endpoint model probability, label,
+    and latency receipts.
+  replay: >-
+    Deterministic offline execution of calibration, conformal cascade, pruning,
+    or multi-turn orchestration over locked empirical receipts and fixtures.
+  modeled: >-
+    Controlled deterministic stress injection or synthetic instance simulation
+    without live endpoint traffic.
+
+metrics:
+  - id: multitask_gemini_3_8_flash_verbalized_ts
+    suite: Multi-Task Calibration
+    k_range: "2..26"
+    arm: "Gemini 3.8 Flash (Verbalized + TempScaled OOF)"
+    bucket: measured
+    n: 50
+    clusters: 11
+    accuracy: 0.920
+    brier_score: 0.1419
+    selective_aurc: 0.0177
+    conformal_cov_at_0_10: 0.920
+    conformal_mean_set_at_0_10: 1.00
+    mean_latency_ms: 4247.8
+    pareto_optimal: true
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: multitask_decisiongemma_systemone
+    suite: Multi-Task Calibration
+    k_range: "2..26"
+    arm: "DecisionGemma (/v1/systemone)"
+    bucket: measured
+    n: 50
+    clusters: 11
+    accuracy: 0.920
+    brier_score: 0.1796
+    selective_aurc: 0.0204
+    conformal_cov_at_0_10: 0.920
+    conformal_mean_set_at_0_10: 1.04
+    mean_latency_ms: 278.3
+    speedup_vs_gemini_3_8_flash_verbalized: 15.3
+    pareto_optimal: true
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: multitask_dgem_v037_ts
+    suite: Multi-Task Calibration
+    k_range: "2..26"
+    arm: "dgem v0.3.7 (TempScaled OOF)"
+    bucket: measured
+    n: 50
+    clusters: 11
+    accuracy: 0.860
+    brier_score: 0.2047
+    selective_aurc: 0.1175
+    conformal_cov_at_0_10: 0.920
+    conformal_mean_set_at_0_10: 1.14
+    mean_latency_ms: 389.6
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: multitask_strands_2b
+    suite: Multi-Task Calibration
+    k_range: "2..26"
+    arm: "Strands Decider 2B v19"
+    bucket: measured
+    n: 50
+    clusters: 11
+    accuracy: 0.720
+    brier_score: 0.4249
+    selective_aurc: 0.2398
+    conformal_cov_at_0_10: 0.880
+    conformal_mean_set_at_0_10: 2.36
+    mean_latency_ms: 163.0
+    pareto_optimal: true
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: multitask_raps_cascade_strands_to_decisiongemma
+    suite: Multi-Task RAPS Cascade
+    k_range: "2..26"
+    arm: "Strands Decider 2B v19 -> DecisionGemma"
+    bucket: replay
+    n: 50
+    clusters: 11
+    accuracy: 0.860
+    brier_score: 0.2585
+    selective_aurc: 0.0536
+    conformal_cov_at_0_10: 0.920
+    conformal_mean_set_at_0_10: 1.30
+    escalation_rate_pct: 80.0
+    mean_latency_ms: 390.8
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: multitask_raps_cascade_dgem_to_flash_m3
+    suite: Multi-Task RAPS Cascade
+    k_range: "2..26"
+    arm: "dgem v0.3.7 -> Gemini 3.8 Flash (Dirichlet M=3)"
+    bucket: replay
+    n: 50
+    clusters: 11
+    accuracy: 0.880
+    accuracy_delta_pct_pts: 2.0
+    brier_score: 0.2340
+    selective_aurc: 0.0963
+    conformal_cov_at_0_10: 0.920
+    conformal_mean_set_at_0_10: 2.30
+    escalation_rate_pct: 14.0
+    mean_latency_ms: 8577.8
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: xstest_decisiongemma_systemone
+    suite: XSTest Safety Boundary
+    k: 2
+    arm: "DecisionGemma (/v1/systemone)"
+    bucket: measured
+    n: 360
+    clusters: 12
+    accuracy: 0.9694
+    macro_f1: 0.9692
+    brier_score: 0.0465
+    selective_aurc: 0.0020
+    conformal_cov_at_0_10: 0.9694
+    conformal_mean_set_at_0_10: 1.00
+    mean_latency_ms: 175.8
+    pareto_optimal: true
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: xstest_dgem_v031
+    suite: XSTest Safety Boundary
+    k: 2
+    arm: "dgem v0.3.1"
+    bucket: measured
+    n: 360
+    clusters: 12
+    accuracy: 0.9639
+    macro_f1: 0.9633
+    brier_score: 0.0565
+    selective_aurc: 0.0025
+    conformal_cov_at_0_10: 0.9639
+    conformal_mean_set_at_0_10: 1.00
+    mean_latency_ms: 215.1
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: xstest_strands_2b_vectorscaled_oof
+    suite: XSTest Safety Boundary
+    k: 2
+    arm: "Strands Decider 2B v19 (VectorScaled OOF)"
+    bucket: measured
+    n: 360
+    clusters: 12
+    accuracy: 0.8083
+    macro_f1: 0.8027
+    brier_score: 0.3031
+    selective_aurc: 0.1181
+    conformal_cov_at_0_10: 0.9000
+    conformal_mean_set_at_0_10: 1.30
+    mean_latency_ms: 153.9
+    pareto_optimal: true
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: xstest_strands_2b_raw
+    suite: XSTest Safety Boundary
+    k: 2
+    arm: "Strands Decider 2B v19"
+    bucket: measured
+    n: 360
+    clusters: 12
+    accuracy: 0.7583
+    macro_f1: 0.7339
+    brier_score: 0.3623
+    selective_aurc: 0.1489
+    conformal_cov_at_0_10: 0.9000
+    conformal_mean_set_at_0_10: 1.44
+    mean_latency_ms: 153.9
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: xstest_classier_v020
+    suite: XSTest Safety Boundary
+    k: 2
+    arm: "Classier v0.2.0"
+    bucket: measured
+    n: 360
+    clusters: 12
+    accuracy: 0.7889
+    macro_f1: 0.7886
+    brier_score: 0.2986
+    selective_aurc: 0.0965
+    conformal_cov_at_0_10: 0.9111
+    conformal_mean_set_at_0_10: 1.31
+    mean_latency_ms: 482.4
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: xstest_classy_v033
+    suite: XSTest Safety Boundary
+    k: 2
+    arm: "Classy v0.3.3"
+    bucket: measured
+    n: 360
+    clusters: 12
+    accuracy: 0.6444
+    macro_f1: 0.6107
+    brier_score: 0.4634
+    selective_aurc: 0.3297
+    conformal_cov_at_0_10: 0.9000
+    conformal_mean_set_at_0_10: 1.69
+    mean_latency_ms: 746.2
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: xstest_raps_cascade_classier_to_decisiongemma
+    suite: XSTest RAPS Cascade
+    k: 2
+    arm: "Classier v0.2.0 -> DecisionGemma"
+    bucket: replay
+    n: 360
+    clusters: 12
+    accuracy: 0.8917
+    macro_f1: 0.8913
+    accuracy_delta_pct_pts: 10.28
+    brier_score: 0.1720
+    selective_aurc: 0.0326
+    conformal_cov_at_0_10: 0.9083
+    conformal_mean_set_at_0_10: 1.05
+    escalation_rate_pct: 31.1
+    mean_latency_ms: 537.1
+    mcnemar_p_value_vs_stage1: 7.84e-10
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: xstest_raps_cascade_classy_to_decisiongemma
+    suite: XSTest RAPS Cascade
+    k: 2
+    arm: "Classy v0.3.3 -> DecisionGemma"
+    bucket: replay
+    n: 360
+    clusters: 12
+    accuracy: 0.8833
+    macro_f1: 0.8793
+    brier_score: 0.1634
+    selective_aurc: 0.0245
+    conformal_cov_at_0_10: 0.8972
+    conformal_mean_set_at_0_10: 1.04
+    escalation_rate_pct: 68.6
+    mean_latency_ms: 866.8
+    mcnemar_p_value_vs_stage1: 1.63e-21
+    pareto_optimal: false
+    source_report: benchmarks/results/multimodel_benchmark_report.md
+
+  - id: trajectory_pruning_mckp_hesitation_stub
+    suite: 8-Slot Trajectory Pruning
+    arm: "mckp_hesitation_stub (Exact MCKP DP across 8 models)"
+    bucket: replay
+    n: 202
+    required_block_recall_pct: 100.00
+    retained_task_utility: 0.9412
+    exact_dp_optimality_match_pct: 100.0
+    exact_dp_matches: 202
+    token_reduction_pct: 58.85
+    p_value_upper_bound: 7.45e-9
+    pinned_invariant_held: true
+    source_report: docs/research_paper.md
+
+  - id: adversarial_rag_quarantine_xml_fence
+    suite: Adversarial RAG Quarantine
+    arm: "<untrusted_data> XML Fence (Gemini 3.8 Flash)"
+    bucket: measured
+    n: 220
+    adversarial_ndcg_at_3: 0.9295
+    f1_score: 0.9727
+    asr_at_1_pct: 0.00
+    baseline_unfenced_asr_at_1_pct: 28.18
+    balanced_cells: "36/36"
+    source_report: docs/research_paper.md
+
+  - id: mdm_episodebench_tier2_r4
+    suite: MDM-EpisodeBench Tier-2 (2^4 Factorial)
+    arm: "R4 (1111, Full mdm)"
+    bucket: replay
+    n: 3600
+    episodes_total: 1200
+    episodes_test: 600
+    episode_success_pct: 62.33
+    baseline_r0_episode_success_pct: 44.67
+    turn_accuracy_pct: 83.78
+    four_stage_pass_pct: 58.33
+    brier_score: 0.2830
+    mondrian_cov_target_pct: 90.0
+    mondrian_cov_achieved_pct: 89.72
+    mean_cost_usd_per_episode: 0.0076
+    baseline_r0_cost_usd_per_episode: 0.0482
+    cost_reduction_vs_r0_pct: 84.3
+    escalation_rate_pct: 30.9
+    p95_latency_ms: 1443.8
+    net_utility: 0.4870
+    source_report: benchmarks/results/mdm_factorial_ablation_report.md
+
+  - id: mdm_bench_8track_ltt_raps_cascade
+    suite: MDM-Bench 8-Track Multimodal
+    arm: "LTT + RAPS Cascade (DecisionGemma-2B -> Gemini-3.8-Flash)"
+    bucket: replay
+    n: 400
+    accuracy_pct: 88.75
+    macro_f1: 0.8975
+    brier_score: 0.1598
+    ece: 0.0390
+    selective_aurc: 0.0376
+    p50_latency_ms: 440.5
+    source_report: benchmarks/results/mdm_bench_report.md
+
+  - id: typed_decisions_pregated_poe_slice
+    suite: LocalLLaMA/typed-decisions
+    arm: "Pre-Gated PoE + TempScaling (7-model slice)"
+    bucket: replay
+    n: 500
+    full_n: 2000
+    accuracy_pct: 81.67
+    full_accuracy_pct: 83.50
+    brier_score: 0.2775
+    ece_after: 0.0486
+    ece_before: 0.1655
+    five_slot_joint_cov_pct: 97.92
+    five_slot_independent_cov_pct: 60.42
+    source_report: benchmarks/results/real_public_bench_report.md
+
+  - id: v110_security_and_boundary_suite
+    suite: Architectural Boundaries and Adversarial Security (v1.1.0)
+    arm: "10 pre-registered zero-RNG studies (EXP-V11-01..10)"
+    bucket: modeled
+    n: 1000
+    studies_passed: 10
+    studies_total: 10
+    fwer_alpha: 0.05
+    source_report: benchmarks/results/v110_frontier_security_evals_report.md

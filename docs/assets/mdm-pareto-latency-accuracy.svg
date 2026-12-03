@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 612" width="1080" height="612" font-family="'Inter', 'Segoe UI', Roboto, Arial, sans-serif" role="img" aria-labelledby="pareto-title pareto-desc">
+  <title id="pareto-title">Pareto latency and accuracy across Multi-Task Calibration and XSTest</title>
+  <desc id="pareto-desc">Two-panel scatter plot with linear mean latency X-axes and linear accuracy Y-axes (60% to 100%) grounded in benchmarks/results/multimodel_benchmark_report.md. Panel A shows Multi-Task Calibration (N=50, K=2 to 26, linear X-axis 0 to 4,500 ms): Strands Decider 2B v19 at 163.0 ms and 72.0% accuracy (Brier 0.4249, Pareto), DecisionGemma at 278.3 ms and 92.0% accuracy (Brier 0.1796, Pareto, 15.3x faster than Gemini 3.8 Flash), dgem v0.3.7 TempScaled OOF at 389.6 ms and 86.0% (Brier 0.2047), Conformal Cascade Strands 2B to DecisionGemma at 390.8 ms and 86.0% (Brier 0.2585), and Gemini 3.8 Flash Verbalized plus TempScaled OOF at 4,247.8 ms and 92.0% (Brier 0.1419, Pareto). Three-draw Dirichlet M=3 arms lie off-scale at 8,577.8 ms to 62,790.4 ms. Panel B shows XSTest Safety Boundary (N=360, K=2, linear X-axis 0 to 1,000 ms): Strands Decider 2B v19 raw at 153.9 ms and 75.83%, VectorScaled OOF at 153.9 ms and 80.83% (Pareto), DecisionGemma at 175.8 ms and 96.94% (Brier 0.0465, Pareto), dgem v0.3.1 at 215.1 ms and 96.39%, Classier v0.2.0 at 482.4 ms and 78.89%, Conformal Cascade Classier to DecisionGemma at 537.1 ms and 89.17% (31.1% escalation), Classy v0.3.3 at 746.2 ms and 64.44%, and Conformal Cascade Classy to DecisionGemma at 866.8 ms and 88.33% (68.6% escalation). Distinct colorblind-safe marker shapes distinguish paradigms: blue circle for parallel diffusion, green square for RAPS conformal cascade, orange triangle for compact 2B decider, and purple diamond for frontier verbalized or embedding probe baselines.</desc>
+  <defs>
+    <pattern id="bg-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.45"/>
+    </pattern>
+    <filter id="pill-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Outer rounded frame + subtle dot grid -->
+  <rect x="0.5" y="0.5" width="1079" height="611" rx="12" fill="#F8FAFC" stroke="#DADCE0"/>
+  <rect x="1" y="1" width="1078" height="610" rx="12" fill="url(#bg-grid)"/>
+
+  <!-- Header -->
+  <text x="26" y="32" font-size="16" font-weight="600" fill="#1F1F1F">Decision accuracy vs. mean latency (linear scale)</text>
+  <text x="26" y="51" font-size="11.4" fill="#5F6368">Verified OSS receipts and offline RAPS cascade replays from benchmarks/results/multimodel_benchmark_report.md</text>
+
+  <!-- Panel headers -->
+  <text x="72" y="88" font-size="12.2" font-weight="600" fill="#1F1F1F">A. Multi-Task Calibration (N = 50, K = 2 to 26)</text>
+  <text x="72" y="101" font-size="9.6" fill="#5F6368">Linear X-axis: 0 to 4,500 ms (dashed green = Brier-latency Pareto arms)</text>
+
+  <text x="594" y="88" font-size="12.2" font-weight="600" fill="#1F1F1F">B. XSTest Safety Boundary (N = 360, K = 2)</text>
+  <text x="594" y="101" font-size="9.6" fill="#5F6368">Linear X-axis: 0 to 1,000 ms (arrows show calibration or cascade gain)</text>
+
+  <!-- PANEL A plot background -->
+  <rect x="72" y="106" width="440" height="360" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="72" y="106" width="440" height="360" fill="url(#bg-grid)"/>
+
+  <!-- Panel A X gridlines -->
+  <line x1="72.0" y1="106" x2="72.0" y2="466" stroke="#E2E8F0"/>
+  <text x="72.0" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">0</text>
+  <line x1="169.8" y1="106" x2="169.8" y2="466" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="169.8" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">1,000</text>
+  <line x1="267.6" y1="106" x2="267.6" y2="466" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="267.6" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">2,000</text>
+  <line x1="365.3" y1="106" x2="365.3" y2="466" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="365.3" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">3,000</text>
+  <line x1="463.1" y1="106" x2="463.1" y2="466" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="463.1" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">4,000</text>
+
+  <!-- Panel A Y gridlines -->
+  <line x1="72" y1="466" x2="512" y2="466" stroke="#E2E8F0"/>
+  <text x="64" y="470" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">60%</text>
+  <line x1="72" y1="376" x2="512" y2="376" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="64" y="380" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">70%</text>
+  <line x1="72" y1="286" x2="512" y2="286" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="64" y="290" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">80%</text>
+  <line x1="72" y1="196" x2="512" y2="196" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="64" y="200" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">90%</text>
+  <line x1="72" y1="106" x2="512" y2="106" stroke="#E2E8F0"/>
+  <text x="64" y="110" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">100%</text>
+
+  <text x="292" y="506" text-anchor="middle" font-size="11.2" font-weight="600" fill="#1F1F1F">Mean latency (ms, linear)</text>
+  <text transform="translate(22, 286) rotate(-90)" text-anchor="middle" font-size="11.4" font-weight="600" fill="#1F1F1F">Accuracy (%)</text>
+
+  <!-- Panel A Pareto frontier line: Strands 2B (87.9,358) -> DecisionGemma (99.2,178) -> Gemini 3.8 Flash (487.3,178) -->
+  <polyline points="87.9,358.0 99.2,178.0 487.3,178.0" fill="none" stroke="#009E73" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="210" y="167" width="166" height="20" rx="10" fill="#E8F0FE" stroke="#0072B2" stroke-width="1"/>
+  <text x="293" y="180.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#005282">15.3x faster (same acc)</text>
+
+  <!-- Panel A leader lines (drawn before markers and pills) -->
+  <line x1="136" y1="135" x2="99.2" y2="178.0" stroke="#64748B" stroke-width="1"/>
+  <line x1="454" y1="206" x2="487.3" y2="178.0" stroke="#64748B" stroke-width="1"/>
+  <line x1="154" y1="262" x2="110.1" y2="232.0" stroke="#64748B" stroke-width="1"/>
+  <line x1="154" y1="311" x2="110.2" y2="232.0" stroke="#64748B" stroke-width="1"/>
+  <line x1="154" y1="370" x2="87.9" y2="358.0" stroke="#64748B" stroke-width="1"/>
+
+  <!-- Panel A markers -->
+  <!-- Cascade Strands->DG (square, 390.8 ms, 86.0%) drawn larger behind overlapping dgem circle -->
+  <rect x="103.2" y="225.0" width="14" height="14" rx="1.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.5"/>
+  <!-- dgem v0.3.7 (TS OOF) (circle, 389.6 ms, 86.0%) -->
+  <circle cx="110.1" cy="232.0" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.2"/>
+  <!-- DecisionGemma (circle + halo, 278.3 ms, 92.0%, Pareto) -->
+  <circle cx="99.2" cy="178.0" r="9.5" fill="none" stroke="#009E73" stroke-width="1.8"/>
+  <circle cx="99.2" cy="178.0" r="6.0" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.5"/>
+  <!-- Strands 2B (triangle + halo, 163.0 ms, 72.0%, Pareto) -->
+  <circle cx="87.9" cy="358.0" r="9.5" fill="none" stroke="#009E73" stroke-width="1.6"/>
+  <polygon points="87.9,351.0 81.4,362.5 94.4,362.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.3"/>
+  <!-- Gemini 3.8 Flash (V+TS) (diamond + halo, 4247.8 ms, 92.0%, Pareto) -->
+  <circle cx="487.3" cy="178.0" r="9.8" fill="none" stroke="#009E73" stroke-width="1.8"/>
+  <polygon points="487.3,170.8 494.5,178.0 487.3,185.2 480.1,178.0" fill="#7B1FA2" stroke="#FFFFFF" stroke-width="1.4"/>
+
+  <!-- Panel A callout labels -->
+  <rect x="136" y="118" width="212" height="34" rx="5" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.2" filter="url(#pill-shadow)"/>
+  <text x="144" y="132" font-size="9.5" font-weight="600" fill="#005282">DecisionGemma (Pareto)</text>
+  <text x="144" y="145" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.4" fill="#444746">278.3 ms | 92.0% | Brier 0.1796</text>
+
+  <rect x="294" y="206" width="210" height="34" rx="5" fill="#FFFFFF" stroke="#7B1FA2" stroke-width="1.2" filter="url(#pill-shadow)"/>
+  <text x="302" y="220" font-size="9.3" font-weight="600" fill="#5E167E">Gemini 3.8 Flash V+TS (Pareto)</text>
+  <text x="302" y="233" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.3" fill="#444746">4,247.8 ms | 92.0% | Brier 0.1419</text>
+
+  <rect x="154" y="248" width="210" height="34" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#pill-shadow)"/>
+  <text x="162" y="262" font-size="9.4" font-weight="600" fill="#1F1F1F">dgem v0.3.7 (TempScaled OOF)</text>
+  <text x="162" y="275" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.3" fill="#444746">389.6 ms | 86.0% | Brier 0.2047</text>
+
+  <rect x="154" y="294" width="224" height="34" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="1.1" filter="url(#pill-shadow)"/>
+  <text x="162" y="308" font-size="9.4" font-weight="600" fill="#006B4E">Cascade: Strands 2B -&gt; DG</text>
+  <text x="162" y="321" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.3" fill="#444746">390.8 ms | 86.0% | 80.0% esc</text>
+
+  <rect x="154" y="352" width="210" height="34" rx="5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.1" filter="url(#pill-shadow)"/>
+  <text x="162" y="366" font-size="9.4" font-weight="600" fill="#9A4300">Strands Decider 2B (Pareto)</text>
+  <text x="162" y="379" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.3" fill="#444746">163.0 ms | 72.0% | Brier 0.4249</text>
+
+  <rect x="154" y="404" width="346" height="48" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="164" y="419" font-size="8.8" font-weight="600" fill="#334155">Off-scale Dirichlet M=3 consensus arms (kept off to preserve linear scale):</text>
+  <text x="164" y="432" font-size="8.5" fill="#475569">dgem -&gt; Gemini 3.8 Flash (M=3): 8,577.8 ms, 88.0% acc, 14.0% esc.</text>
+  <text x="164" y="445" font-size="8.5" fill="#475569">Standalone M=3 arms: 56,613.1 ms to 62,790.4 ms (84.0% to 92.0% acc).</text>
+
+  <!-- PANEL B plot background -->
+  <rect x="594" y="106" width="440" height="360" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="594" y="106" width="440" height="360" fill="url(#bg-grid)"/>
+
+  <!-- Panel B X gridlines -->
+  <line x1="594.0" y1="106" x2="594.0" y2="466" stroke="#E2E8F0"/>
+  <text x="594.0" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">0</text>
+  <line x1="682.0" y1="106" x2="682.0" y2="466" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="682.0" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">200</text>
+  <line x1="770.0" y1="106" x2="770.0" y2="466" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="770.0" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">400</text>
+  <line x1="858.0" y1="106" x2="858.0" y2="466" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="858.0" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">600</text>
+  <line x1="946.0" y1="106" x2="946.0" y2="466" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="946.0" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">800</text>
+  <line x1="1034.0" y1="106" x2="1034.0" y2="466" stroke="#E2E8F0"/>
+  <text x="1034.0" y="484" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">1,000</text>
+
+  <!-- Panel B Y gridlines -->
+  <line x1="594" y1="466" x2="1034" y2="466" stroke="#E2E8F0"/>
+  <text x="586" y="470" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">60%</text>
+  <line x1="594" y1="376" x2="1034" y2="376" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="586" y="380" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">70%</text>
+  <line x1="594" y1="286" x2="1034" y2="286" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="586" y="290" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">80%</text>
+  <line x1="594" y1="196" x2="1034" y2="196" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="586" y="200" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">90%</text>
+  <line x1="594" y1="106" x2="1034" y2="106" stroke="#E2E8F0"/>
+  <text x="586" y="110" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10" fill="#444746">100%</text>
+
+  <text x="814" y="506" text-anchor="middle" font-size="11.2" font-weight="600" fill="#1F1F1F">Mean latency (ms, linear)</text>
+
+  <!-- Panel B Pareto frontier line: Strands VS OOF (661.7, 278.5) -> DecisionGemma (671.4, 133.5) -->
+  <polyline points="661.7,278.5 671.4,133.5 1034.0,133.5" fill="none" stroke="#009E73" stroke-width="1.8" stroke-dasharray="5,4" opacity="0.75"/>
+
+  <!-- Panel B uplift arrows -->
+  <line x1="661.7" y1="316.0" x2="661.7" y2="287.5" stroke="#D55E00" stroke-width="1.7" stroke-dasharray="3,2"/>
+  <line x1="808.5" y1="289.0" x2="828.0" y2="212.0" stroke="#009E73" stroke-width="1.7" stroke-dasharray="3,2"/>
+  <line x1="924.2" y1="418.0" x2="973.5" y2="220.0" stroke="#009E73" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.75"/>
+
+  <!-- Panel B leader lines -->
+  <line x1="736" y1="128" x2="671.4" y2="133.5" stroke="#64748B" stroke-width="1"/>
+  <line x1="736" y1="166" x2="688.6" y2="138.5" stroke="#64748B" stroke-width="1"/>
+  <line x1="800" y1="210" x2="830.3" y2="203.5" stroke="#64748B" stroke-width="1"/>
+  <line x1="964" y1="236" x2="975.4" y2="211.0" stroke="#64748B" stroke-width="1"/>
+  <line x1="661.7" y1="268" x2="661.7" y2="278.5" stroke="#64748B" stroke-width="1"/>
+  <line x1="661.7" y1="352" x2="661.7" y2="323.5" stroke="#64748B" stroke-width="1"/>
+  <line x1="826" y1="312" x2="806.3" y2="296.0" stroke="#64748B" stroke-width="1"/>
+  <line x1="884" y1="426" x2="922.3" y2="426.0" stroke="#64748B" stroke-width="1"/>
+
+  <!-- Panel B markers -->
+  <!-- DecisionGemma (circle + halo, 175.8 ms, 96.94%, Pareto) -->
+  <circle cx="671.4" cy="133.5" r="9.5" fill="none" stroke="#009E73" stroke-width="1.8"/>
+  <circle cx="671.4" cy="133.5" r="6.0" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.5"/>
+  <!-- dgem v0.3.1 (circle, 215.1 ms, 96.39%) -->
+  <circle cx="688.6" cy="138.5" r="5.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.4"/>
+  <!-- Strands 2B VS OOF (triangle + halo, 153.9 ms, 80.83%, Pareto) -->
+  <circle cx="661.7" cy="278.5" r="9.2" fill="none" stroke="#009E73" stroke-width="1.6"/>
+  <polygon points="661.7,271.5 655.2,283.0 668.2,283.0" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.3"/>
+  <!-- Strands 2B raw (triangle, 153.9 ms, 75.83%) -->
+  <polygon points="661.7,316.5 655.2,328.0 668.2,328.0" fill="#D55E00" fill-opacity="0.65" stroke="#FFFFFF" stroke-width="1.2"/>
+  <!-- Classier v0.2.0 (diamond, 482.4 ms, 78.89%) -->
+  <polygon points="806.3,289.0 813.3,296.0 806.3,303.0 799.3,296.0" fill="#7B1FA2" stroke="#FFFFFF" stroke-width="1.3"/>
+  <!-- Cascade Classier->DG (square, 537.1 ms, 89.17%) -->
+  <rect x="824.3" y="197.5" width="12" height="12" rx="1.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.4"/>
+  <!-- Classy v0.3.3 (diamond, 746.2 ms, 64.44%) -->
+  <polygon points="922.3,419.0 929.3,426.0 922.3,433.0 915.3,426.0" fill="#7B1FA2" stroke="#FFFFFF" stroke-width="1.3"/>
+  <!-- Cascade Classy->DG (square, 866.8 ms, 88.33%) -->
+  <rect x="969.4" y="205.0" width="12" height="12" rx="1.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.4"/>
+
+  <!-- Panel B callout labels -->
+  <rect x="736" y="112" width="218" height="32" rx="5" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.2" filter="url(#pill-shadow)"/>
+  <text x="744" y="125" font-size="9.3" font-weight="600" fill="#005282">DecisionGemma (Pareto)</text>
+  <text x="744" y="138" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.2" fill="#444746">175.8 ms | 96.94% | Brier 0.0465</text>
+
+  <rect x="736" y="150" width="208" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#pill-shadow)"/>
+  <text x="744" y="163" font-size="9.3" font-weight="600" fill="#1F1F1F">dgem v0.3.1</text>
+  <text x="744" y="176" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.2" fill="#444746">215.1 ms | 96.39% | Brier 0.0565</text>
+
+  <rect x="604" y="194" width="196" height="34" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="1.2" filter="url(#pill-shadow)"/>
+  <text x="612" y="208" font-size="9.1" font-weight="600" fill="#006B4E">Cascade: Classier -&gt; DG (+10.3 pp)</text>
+  <text x="612" y="221" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.0" fill="#444746">537.1 ms | 89.17% | 31.1% esc</text>
+
+  <rect x="842" y="236" width="184" height="34" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="1.1" filter="url(#pill-shadow)"/>
+  <text x="850" y="250" font-size="9.0" font-weight="600" fill="#006B4E">Cascade: Classy -&gt; DG</text>
+  <text x="850" y="263" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="7.9" fill="#444746">866.8 ms | 88.33% | 68.6% esc</text>
+
+  <rect x="604" y="236" width="186" height="32" rx="5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.1" filter="url(#pill-shadow)"/>
+  <text x="612" y="249" font-size="8.9" font-weight="600" fill="#9A4300">Strands 2B VS OOF (Pareto)</text>
+  <text x="612" y="262" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.0" fill="#444746">153.9 ms | 80.83% (+5.0 pp)</text>
+
+  <rect x="816" y="312" width="198" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#pill-shadow)"/>
+  <text x="824" y="325" font-size="9.1" font-weight="600" fill="#5E167E">Classier v0.2.0</text>
+  <text x="824" y="338" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.0" fill="#444746">482.4 ms | 78.89% | Brier 0.2986</text>
+
+  <rect x="604" y="352" width="184" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0" filter="url(#pill-shadow)"/>
+  <text x="612" y="365" font-size="9.0" font-weight="600" fill="#444746">Strands 2B (raw)</text>
+  <text x="612" y="378" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.0" fill="#444746">153.9 ms | 75.83% | Brier 0.3623</text>
+
+  <rect x="668" y="408" width="216" height="36" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#pill-shadow)"/>
+  <text x="676" y="422" font-size="9.0" font-weight="600" fill="#5E167E">Classy v0.3.3 (raw / VS OOF)</text>
+  <text x="676" y="435" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="7.9" fill="#444746">746.2 ms | 64.44% | Brier 0.4634</text>
+
+  <!-- Shared bottom legend (colorblind-safe + distinct marker shapes) -->
+  <rect x="26" y="532" width="1028" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="44" y="556" font-size="10.2" font-weight="600" fill="#1F1F1F">Paradigm legend:</text>
+
+  <circle cx="164" cy="552" r="5.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="176" y="556" font-size="10.0" fill="#334155">Parallel diffusion (/v1/systemone)</text>
+
+  <rect x="366" y="546.5" width="11" height="11" rx="1.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="384" y="556" font-size="10.0" fill="#334155">RAPS conformal cascade (replay)</text>
+
+  <polygon points="576,546 570,557 582,557" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.1"/>
+  <text x="589" y="556" font-size="10.0" fill="#334155">Compact 2B decider</text>
+
+  <polygon points="718,546 724,552 718,558 712,552" fill="#7B1FA2" stroke="#FFFFFF" stroke-width="1.1"/>
+  <text x="731" y="556" font-size="10.0" fill="#334155">Frontier verbalized (A) / Embedding probe (B)</text>
+
+  <circle cx="964" cy="552" r="7.2" fill="none" stroke="#009E73" stroke-width="1.7"/>
+  <text x="977" y="556" font-size="9.8" fill="#006B4E">Pareto arm</text>
+
+  <text x="44" y="578" font-size="9.0" fill="#5F6368">Note: Single-model arms reflect locked endpoint receipts; RAPS cascades replay offline out-of-fold splits (alpha = 0.10). Classy VS OOF lowers Brier to 0.4581 at identical latency and accuracy.</text>
+</svg>

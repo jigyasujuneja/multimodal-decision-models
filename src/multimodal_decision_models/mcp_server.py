@@ -798,14 +798,14 @@ def _tool_prune_context_blocks(args: Mapping[str, Any]) -> dict[str, Any]:
     if "token_budget" not in args:
         raise _InvalidParamsError("token_budget is required")
     budget = _require_int(args.get("token_budget"), "token_budget")
-    res = prune_agent_context_blocks(blocks, slot_probs, budget)
+    pruning_result = prune_agent_context_blocks(blocks, slot_probs, budget)
     return {
-        "decisions": res.decisions,
-        "tokens_before": res.tokens_before,
-        "tokens_after": res.tokens_after,
-        "token_reduction_ratio": res.token_reduction_ratio,
-        "expected_utility": res.expected_utility,
-        "rendered_blocks": res.rendered_blocks,
+        "decisions": pruning_result.decisions,
+        "tokens_before": pruning_result.tokens_before,
+        "tokens_after": pruning_result.tokens_after,
+        "token_reduction_ratio": pruning_result.token_reduction_ratio,
+        "expected_utility": pruning_result.expected_utility,
+        "rendered_blocks": pruning_result.rendered_blocks,
     }
 
 

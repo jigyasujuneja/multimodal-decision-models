@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 612" width="1080" height="612" font-family="'Inter', 'Segoe UI', Roboto, Arial, sans-serif" role="img" aria-labelledby="mdm-flow-title mdm-flow-desc">
+  <title id="mdm-flow-title">Four-step multimodal decision flow</title>
+  <desc id="mdm-flow-desc">Four-step request flow for multimodal-decision-models on a worked shelf-audit example across 150 candidate options including a 50g Pouch and a 100g Pouch plus untrusted OCR text. Incoming multimodal inputs enter Step 1, which fences untrusted text inside untrusted_data tags (0.00% ASR@1 on N=220 adversarial RAG), prunes 8-slot context via exact MCKP dynamic programming (58.85% token reduction at 100.00% required recall), and routes catalogs larger than 26 options through a shortlist or trie. Clear visual matches exit directly at Stage 2A with zero model calls. Ambiguous items enter Step 2 to score options in one pass across five public backends, remove null-prompt bias with PriDe, calibrate out-of-fold, and fast-exit clear singleton conformal sets. Step 3 sends only shortlisted ties to a Stage-2 frontier verifier with a 2x zoomed contact sheet. Step 4 enforces fail-closed abstention, RETRY_PENDING timeout quarantine, and finite-sample conformal risk bounds across episodes.</desc>
+  <defs>
+    <pattern id="bg-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.45"/>
+    </pattern>
+    <filter id="shadow-md" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadow-sm" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1079" height="611" rx="12" fill="#F8FAFC" stroke="#DADCE0"/>
+  <rect x="1" y="1" width="1078" height="610" rx="12" fill="url(#bg-grid)"/>
+  <text x="24" y="31" font-size="16" font-weight="600" fill="#1F1F1F">Four-step multimodal decision flow</text>
+  <text x="24" y="50" font-size="11.5" fill="#5F6368">Example: shelf photo across 150 SKU options ("50g Pouch" vs. "100g Pouch") with untrusted OCR sticker text</text>
+
+  <!-- Left column: Incoming request, Step 1, Stage 2A fast exit -->
+  <rect x="24" y="68" width="252" height="94" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#shadow-sm)"/>
+  <rect x="36" y="80" width="128" height="18" rx="9" fill="#E8EAED"/>
+  <text x="100" y="93" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.2" font-weight="600" fill="#3C4043">Incoming request</text>
+  <text x="36" y="114" font-size="12.4" font-weight="600" fill="#1F1F1F">Multimodal input + options</text>
+  <text x="36" y="132" font-size="10.2" fill="#5F6368">Image, UI screen, audio, or text</text>
+  <text x="36" y="148" font-size="10.2" fill="#5F6368">2 to 10,000+ candidate classes</text>
+
+  <line x1="150" y1="162" x2="150" y2="180" stroke="#1A73E8" stroke-width="2"/>
+  <polygon points="150,188 145.5,179 154.5,179" fill="#1A73E8"/>
+
+  <rect x="24" y="188" width="252" height="154" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow-sm)"/>
+  <path d="M 24 198 Q 24 188 34 188 L 266 188 Q 276 188 276 198 L 276 216 L 24 216 Z" fill="#E8F0FE"/>
+  <circle cx="40" cy="202" r="7" fill="#1A73E8"/>
+  <text x="40" y="205.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="54" y="206" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.6" font-weight="600" fill="#0B57D0">Step 1: Fence and prune</text>
+  <text x="36" y="236" font-size="12.2" font-weight="600" fill="#1F1F1F">Sanitize, compact, route</text>
+  <text x="36" y="255" font-size="10.1" fill="#444746">• XML + Unicode data quarantine</text>
+  <text x="36" y="273" font-size="10.1" fill="#444746">• 8-slot MCKP pruning (-58.85%)</text>
+  <text x="36" y="291" font-size="10.1" fill="#444746">• Exact DP match: 202/202 items</text>
+  <text x="36" y="309" font-size="10.1" fill="#444746">• CSLS shortlist or trie (K &gt; 26)</text>
+  <text x="36" y="328" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.0" font-weight="600" fill="#0B57D0">0.00% ASR@1 adv RAG (N=220)</text>
+
+  <line x1="150" y1="342" x2="150" y2="374" stroke="#007B83" stroke-width="2"/>
+  <polygon points="150,382 145.5,373 154.5,373" fill="#007B83"/>
+  <rect x="44" y="351" width="212" height="20" rx="10" fill="#E4F7FB" stroke="#80DEEA"/>
+  <text x="150" y="364.5" text-anchor="middle" font-size="9.6" font-weight="600" fill="#006064">Clear visual match (Stage 2A)</text>
+
+  <rect x="24" y="382" width="252" height="146" rx="10" fill="#FFFFFF" stroke="#007B83" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <rect x="36" y="394" width="144" height="18" rx="9" fill="#E4F7FB"/>
+  <text x="108" y="406.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.1" font-weight="600" fill="#006064">Stage 2A fast exit</text>
+  <text x="36" y="432" font-size="12.2" font-weight="600" fill="#1F1F1F">Return from index directly</text>
+  <text x="36" y="451" font-size="10.1" fill="#444746">• Shades-of-Gray (p=6) + CIE Lab</text>
+  <text x="36" y="469" font-size="10.1" fill="#444746">• Margin P1 - P2 &gt;= 0.14, Z &gt;= 1.65</text>
+  <rect x="36" y="489" width="228" height="24" rx="6" fill="#F0FAFB" stroke="#B2EBF2"/>
+  <text x="150" y="504.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600" fill="#006064">0 VLM calls for clear matches</text>
+
+  <!-- Right zone: Two-stage calibrated cascade -->
+  <rect x="302" y="68" width="754" height="460" rx="12" fill="#FFFFFF" fill-opacity="0.90" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="6 4" filter="url(#shadow-md)"/>
+  <text x="320" y="88" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="600" fill="#334155">Two-stage calibrated cascade across five public backend surfaces</text>
+  <path d="M 276 258 C 296 258, 296 184, 311 184" fill="none" stroke="#1A73E8" stroke-width="2"/>
+  <polygon points="318,184 309,179.5 309,188.5" fill="#1A73E8"/>
+
+  <!-- Top band: Step 2 -->
+  <rect x="318" y="100" width="722" height="174" rx="10" fill="#F8FAFF" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow-sm)"/>
+  <path d="M 318 110 Q 318 100 328 100 L 1030 100 Q 1040 100 1040 110 L 1040 132 L 318 132 Z" fill="#E8F0FE"/>
+  <circle cx="336" cy="116" r="8" fill="#1A73E8"/>
+  <text x="336" y="119.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="352" y="120.5" font-size="11.8" font-weight="600" fill="#0B57D0">Step 2: Score in one pass, calibrate pre-fusion, and exit clear calls</text>
+  <rect x="814" y="106" width="212" height="20" rx="10" fill="#FFFFFF" stroke="#AECBFA"/>
+  <text x="920" y="119.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.0" font-weight="600" fill="#0B57D0">Shared policy across 5 backends</text>
+
+  <rect x="332" y="144" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#AECBFA" stroke-width="1.2"/>
+  <text x="344" y="163" font-size="11.2" font-weight="600" fill="#1F1F1F">2a. Stage-1 fast scoring</text>
+  <text x="344" y="182" font-size="9.9" fill="#444746">• /v1/systemone (8 slots x 26)</text>
+  <text x="344" y="199" font-size="9.9" fill="#444746">• /v1beta/decisions (K &lt;= 255)</text>
+  <text x="344" y="216" font-size="9.9" fill="#444746">• /v1/chat/completions logprobs</text>
+  <text x="344" y="233" font-size="9.9" fill="#444746">• Sampled Dirichlet (alpha = 0.5)</text>
+  <text x="344" y="250" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.7" font-weight="600" fill="#0B57D0">175.8 ms XSTest | 278.3 ms MT</text>
+
+  <rect x="568" y="144" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#AECBFA" stroke-width="1.2"/>
+  <text x="580" y="163" font-size="11.2" font-weight="600" fill="#1F1F1F">2b. Pre-fusion calibration</text>
+  <text x="580" y="182" font-size="9.9" fill="#444746">• PriDe null-prior debiasing</text>
+  <text x="580" y="199" font-size="9.9" fill="#444746">• 5-fold OOF temp/vector scale</text>
+  <text x="580" y="216" font-size="9.9" fill="#444746">• SLD unlabeled label-shift EM</text>
+  <text x="580" y="233" font-size="9.9" fill="#444746">• Gate H_raw before PoE fusion</text>
+  <text x="580" y="250" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.7" font-weight="600" fill="#137333">ECE 0.1655 -&gt; 0.0486 (N=500)</text>
+
+  <rect x="804" y="144" width="222" height="116" rx="8" fill="#FFFFFF" stroke="#188038" stroke-width="1.4"/>
+  <text x="816" y="163" font-size="11.2" font-weight="600" fill="#137333">2c. Singleton fast exit</text>
+  <text x="816" y="182" font-size="9.9" fill="#444746">• |C_alpha(x)| == 1 (singleton)</text>
+  <text x="816" y="199" font-size="9.9" fill="#444746">• No abstain label in set</text>
+  <text x="816" y="216" font-size="9.9" fill="#444746">• Entropy H_raw &lt; tau (0.16)</text>
+  <text x="816" y="233" font-size="9.9" fill="#444746">• Layer-5 pack-size + energy ok</text>
+  <text x="816" y="250" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.7" font-weight="600" fill="#137333">Only 14.0% escalated (MT RAPS)</text>
+
+  <!-- Vertical connectors between bands -->
+  <line x1="444" y1="274" x2="444" y2="332" stroke="#1A73E8" stroke-width="2"/>
+  <polygon points="444,340 439.5,331 448.5,331" fill="#1A73E8"/>
+  <rect x="340" y="293" width="208" height="22" rx="11" fill="#E8F0FE" stroke="#1A73E8"/>
+  <text x="444" y="307.5" text-anchor="middle" font-size="9.4" font-weight="600" fill="#0B57D0">|C_alpha| &gt; 1 or H_raw &gt;= tau</text>
+
+  <line x1="680" y1="274" x2="680" y2="332" stroke="#E37400" stroke-width="2"/>
+  <polygon points="680,340 675.5,331 684.5,331" fill="#E37400"/>
+  <rect x="576" y="293" width="208" height="22" rx="11" fill="#FEF7E0" stroke="#E37400"/>
+  <text x="680" y="307.5" text-anchor="middle" font-size="9.4" font-weight="600" fill="#B06000">Abstain in set or SLA timeout</text>
+
+  <line x1="915" y1="274" x2="915" y2="332" stroke="#188038" stroke-width="2"/>
+  <polygon points="915,340 910.5,331 919.5,331" fill="#188038"/>
+  <rect x="811" y="293" width="208" height="22" rx="11" fill="#E6F4EA" stroke="#188038"/>
+  <text x="915" y="307.5" text-anchor="middle" font-size="9.4" font-weight="600" fill="#137333">Multi-slot and episode risk</text>
+
+  <!-- Bottom band: Steps 3 and 4 -->
+  <rect x="318" y="340" width="722" height="174" rx="10" fill="#F4FBF6" stroke="#188038" stroke-width="1.6" filter="url(#shadow-sm)"/>
+  <path d="M 318 350 Q 318 340 328 340 L 1030 340 Q 1040 340 1040 350 L 1040 372 L 318 372 Z" fill="#E6F4EA"/>
+  <rect x="328" y="348" width="24" height="16" rx="8" fill="#188038"/>
+  <text x="340" y="359.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#FFFFFF">3-4</text>
+  <text x="360" y="360.5" font-size="11.8" font-weight="600" fill="#137333">Steps 3 and 4: Verify hard ties, abstain fail-closed, and bound risk</text>
+
+  <rect x="332" y="384" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.2"/>
+  <text x="344" y="403" font-size="11.2" font-weight="600" fill="#1F1F1F">Step 3. Stage-2 contact sheet</text>
+  <text x="344" y="422" font-size="9.9" fill="#444746">• Escalates shortlisted ties only</text>
+  <text x="344" y="439" font-size="9.9" fill="#444746">• 2x bottom-30% pack-weight zoom</text>
+  <text x="344" y="456" font-size="9.9" fill="#444746">• Variance saliency + 1.15x unwarp</text>
+  <text x="344" y="473" font-size="9.9" fill="#444746">• evidence_read before slot choice</text>
+  <text x="344" y="490" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.7" font-weight="600" fill="#137333">XSTest cascade: +10.28% acc</text>
+
+  <rect x="568" y="384" width="224" height="116" rx="8" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.2"/>
+  <text x="580" y="403" font-size="11.2" font-weight="600" fill="#1F1F1F">4a. Fail-closed abstention</text>
+  <text x="580" y="422" font-size="9.9" fill="#444746">• ABSTAIN_OOS on weak evidence</text>
+  <text x="580" y="439" font-size="9.9" fill="#444746">• Action stakes V_irrev vs. V_rev</text>
+  <text x="580" y="456" font-size="9.9" fill="#444746">• RETRY_PENDING on timeout</text>
+  <text x="580" y="473" font-size="9.9" fill="#444746">• Zero silent uniform fallback</text>
+  <text x="580" y="490" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.7" font-weight="600" fill="#137333">0/25 prior-trap errors (AVCD)</text>
+
+  <rect x="804" y="384" width="222" height="116" rx="8" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.2"/>
+  <text x="816" y="403" font-size="11.2" font-weight="600" fill="#1F1F1F">4b. Finite-sample risk</text>
+  <text x="816" y="422" font-size="9.9" fill="#444746">• Split, Mondrian, and joint RAPS</text>
+  <text x="816" y="439" font-size="9.9" fill="#444746">• LTT and CRC risk bounds</text>
+  <text x="816" y="456" font-size="9.9" fill="#444746">• Alpha-spending + NEVC gating</text>
+  <text x="816" y="473" font-size="9.9" fill="#444746">• Primal-dual budget router</text>
+  <text x="816" y="490" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.7" font-weight="600" fill="#137333">89.72% vs 90.0% cov (replay)</text>
+
+  <!-- Bottom summary strip -->
+  <rect x="24" y="544" width="1032" height="50" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="38" y="559" width="8" height="20" rx="4" fill="#1A73E8"/>
+  <text x="56" y="564" font-size="10.8" font-weight="600" fill="#1F1F1F">Verified snapshots:</text>
+  <text x="166" y="564" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.6" fill="#334155">Multi-Task (N=50, measured): 0.920 acc at 278.3 ms  |  XSTest (N=360, measured): 0.9694 acc at 175.8 ms</text>
+  <text x="56" y="582" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="9.4" fill="#5F6368">MDM-Bench (N=400, replay): 88.75% LTT+RAPS  |  MDM-EpisodeBench (3,600 turns, replay): 62.33% pass, -84.3% spend vs. R0</text>
+</svg>
