@@ -1,50 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" width="920" height="250" role="img" aria-labelledby="fig10-title fig10-desc" style="font-family:-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;background:#FFFFFF;">
-  <title id="fig10-title">Episode cost and success comparison on MDM-EpisodeBench</title>
-  <desc id="fig10-desc">Side-by-side linear bar charts showing R4 full MDM cutting mean episode cost from $0.0482 to $0.0076 (-84.3 percent) while raising episode success from 44.67 percent to 62.33 percent.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 274" width="920" height="274" font-family="'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif" role="img" aria-labelledby="fig10-title fig10-desc" class="mdm-svg">
+  <title id="fig10-title">Episode cost and success rate on MDM-EpisodeBench Tier-2</title>
+  <desc id="fig10-desc">Side-by-side linear bar charts showing full MDM cutting mean episode cost from $0.0482 to $0.0076 while lifting episode success from 44.67 percent to 62.33 percent.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0B0B0B"/>
+    <pattern id="fig10-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.45"/>
+    </pattern>
+    <marker id="fig10-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#444746"/>
     </marker>
-    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B83232"/>
+    <marker id="fig10-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1967D2"/>
     </marker>
-    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#8E3BB8"/>
+    <marker id="fig10-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#007B83"/>
     </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5"
-            markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00796B"/>
+    <marker id="fig10-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#146C2E"/>
+    </marker>
+    <marker id="fig10-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#C5221F"/>
+    </marker>
+    <marker id="fig10-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#4338CA"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="920" height="250" fill="#FFFFFF"/>
-  <text x="460" y="30" font-size="15" font-weight="800" fill="#0B0B0B" text-anchor="middle">Full MDM vs baseline on MDM-EpisodeBench Tier-2 (n=3,600 turns, replay)</text>
-  <text x="38" y="66" font-size="12.5" font-weight="800" fill="#0B0B0B" text-anchor="start">Mean cost per episode (USD, lower is better)</text>
-  <text x="132" y="108" font-size="12.5" font-weight="700" fill="#0B0B0B" text-anchor="end">R0 Baseline</text>
-  <rect x="144" y="88" width="209" height="30" fill="#B83232" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="362" y="108" font-size="12.5" font-weight="800" fill="#B83232" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">$0.0482</text>
-  <text x="132" y="154" font-size="12.5" font-weight="800" fill="#0B0B0B" text-anchor="end">R4 Full mdm</text>
-  <rect x="144" y="134" width="33" height="30" fill="#00796B" stroke="#0B0B0B" stroke-width="2.0"/>
-  <rect x="177" y="134" width="176" height="30" fill="#FFFFFF" stroke="#666666" stroke-width="1.4" stroke-dasharray="5,3"/>
-  <text x="265" y="153" font-size="11" font-weight="700" fill="#00796B" text-anchor="middle">-84.3% cost</text>
-  <text x="362" y="154" font-size="12.5" font-weight="800" fill="#00796B" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">$0.0076</text>
-  <line x1="144" y1="180" x2="404" y2="180" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="3,3"/>
-  <text x="144" y="197" font-size="10" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">$0.00</text>
-  <text x="274" y="197" font-size="10" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">$0.03</text>
-  <text x="404" y="197" font-size="10" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">$0.06</text>
-  <line x1="460" y1="56" x2="460" y2="208" stroke="#0B0B0B" stroke-width="1.6" stroke-dasharray="4,4"/>
-  <text x="494" y="66" font-size="12.5" font-weight="800" fill="#0B0B0B" text-anchor="start">Episode success rate (higher is better)</text>
-  <text x="588" y="108" font-size="12.5" font-weight="700" fill="#0B0B0B" text-anchor="end">R0 Baseline</text>
-  <rect x="600" y="88" width="116" height="30" fill="#F2C97D" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="726" y="108" font-size="12.5" font-weight="800" fill="#0B0B0B" text-anchor="start" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">44.67%</text>
-  <text x="588" y="154" font-size="12.5" font-weight="800" fill="#0B0B0B" text-anchor="end">R4 Full mdm</text>
-  <rect x="600" y="134" width="162" height="30" fill="#00796B" stroke="#0B0B0B" stroke-width="2.0"/>
-  <text x="772" y="154" font-size="12" font-weight="800" fill="#00796B" text-anchor="start">62.33% (+17.7 pp)</text>
-  <line x1="600" y1="180" x2="860" y2="180" stroke="#0B0B0B" stroke-width="1.5" stroke-dasharray="3,3"/>
-  <text x="600" y="197" font-size="10" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">0%</text>
-  <text x="730" y="197" font-size="10" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">50%</text>
-  <text x="860" y="197" font-size="10" font-weight="600" fill="#4A4A4A" text-anchor="middle" style="font-family:'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace">100%</text>
-  <text x="460" y="234" font-size="10.5" font-weight="500" fill="#4A4A4A" text-anchor="middle">Bucket: Replay (2^4 factorial, 600 test episodes / 1,200 total, 30.9% escalated, 1,443.8 ms p95, turn acc 83.78%).</text>
+  <rect x="0.75" y="0.75" width="918.5" height="272.5" rx="14" fill="#F8FAFD" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="917" height="271" rx="13.5" fill="url(#fig10-grid)"/>
+  <text x="24" y="32" font-size="15.5" font-weight="700" fill="#1F1F1F">Figure 10. Multi-turn cost and episode success (2^4 factorial)</text>
+  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">600 test episodes (1,200 total, 3,600 turns), 30.9% escalated, 1,443.8 ms p95, 83.78% turn accuracy</text>
+  <rect x="776.0" y="16" width="122.0" height="22" rx="11" fill="#E8F0FE" stroke="#DADCE0" stroke-width="1"/>
+  <text x="837.0" y="30.5" font-size="10" font-weight="600" fill="#0B57D0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Replay  n=3,600</text>
+  <line x1="24" y1="62" x2="896" y2="62" stroke="#DADCE0" stroke-width="1"/>
+  <rect x="28" y="82" width="420" height="174" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="48" y="108" font-size="11.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Mean cost per episode (USD, lower is better)</text>
+  <text x="132" y="148" font-size="11" font-weight="600" fill="#444746" text-anchor="end">R0 Baseline</text>
+  <rect x="144" y="130" width="200" height="28" rx="5" fill="#C5221F" stroke="#C5221F" stroke-width="1.3"/>
+  <text x="354" y="149" font-size="11" font-weight="700" fill="#B3261E" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">$0.0482</text>
+  <text x="132" y="192" font-size="11" font-weight="700" fill="#1F1F1F" text-anchor="end">R4 Full mdm</text>
+  <rect x="144" y="174" width="32" height="28" rx="5" fill="#146C2E" stroke="#146C2E" stroke-width="1.3"/>
+  <rect x="180" y="174" width="164" height="28" rx="5" fill="#E6F4EA" stroke="#146C2E" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="262" y="192" font-size="9.8" font-weight="700" fill="#137333" text-anchor="middle">-84.3% cost</text>
+  <text x="354" y="192" font-size="11" font-weight="700" fill="#137333" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">$0.0076</text>
+  <line x1="144" y1="218" x2="394" y2="218" stroke="#94A3B8" stroke-width="1.1"/>
+  <text x="144" y="236" font-size="9.2" font-weight="500" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">$0.00</text>
+  <text x="269" y="236" font-size="9.2" font-weight="500" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">$0.03</text>
+  <text x="394" y="236" font-size="9.2" font-weight="500" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">$0.06</text>
+  <rect x="472" y="82" width="420" height="174" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="492" y="108" font-size="11.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Episode success rate (higher is better)</text>
+  <text x="576" y="148" font-size="11" font-weight="600" fill="#444746" text-anchor="end">R0 Baseline</text>
+  <rect x="588" y="130" width="108" height="28" rx="5" fill="#C26401" stroke="#C26401" stroke-width="1.3"/>
+  <text x="706" y="149" font-size="11" font-weight="700" fill="#8F4B00" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">44.67%</text>
+  <text x="576" y="192" font-size="11" font-weight="700" fill="#1F1F1F" text-anchor="end">R4 Full mdm</text>
+  <rect x="588" y="174" width="151" height="28" rx="5" fill="#1967D2" stroke="#1967D2" stroke-width="1.3"/>
+  <text x="749" y="192" font-size="10.6" font-weight="700" fill="#0B57D0" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">62.33% (+17.7 pp)</text>
+  <line x1="588" y1="218" x2="830" y2="218" stroke="#94A3B8" stroke-width="1.1"/>
+  <text x="588" y="236" font-size="9.2" font-weight="500" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">0%</text>
+  <text x="709" y="236" font-size="9.2" font-weight="500" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">50%</text>
+  <text x="830" y="236" font-size="9.2" font-weight="500" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">100%</text>
 </svg>
