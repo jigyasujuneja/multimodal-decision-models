@@ -26,8 +26,8 @@
   </defs>
   <rect x="0.75" y="0.75" width="918.5" height="546.5" rx="14" fill="#F8FAFD" stroke="#DADCE0" stroke-width="1.5"/>
   <rect x="1.5" y="1.5" width="917" height="545" rx="13.5" fill="url(#fig12-grid)"/>
-  <text x="24" y="32" font-size="15.5" font-weight="700" fill="#1F1F1F">Figure 12. Complete anatomy of the MDM harness</text>
-  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">Every section snaps onto the same swappable backend core from Figure 2</text>
+  <text x="24" y="32" font-size="15.5" font-weight="700" fill="#1F1F1F">Figure 12. System anatomy of the MDM harness</text>
+  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">All five subsystem modules snap onto the swappable backend core from Figure 2</text>
   <rect x="810.0" y="16" width="88.0" height="22" rx="11" fill="#E6F4EA" stroke="#DADCE0" stroke-width="1"/>
   <text x="854.0" y="30.5" font-size="10" font-weight="600" fill="#137333" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">System map</text>
   <line x1="24" y1="62" x2="896" y2="62" stroke="#DADCE0" stroke-width="1"/>

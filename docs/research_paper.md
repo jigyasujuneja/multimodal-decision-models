@@ -195,7 +195,7 @@ We evaluate single-pass 6-chunk RAG reranking ($6$ relevance slots + $1$ injecti
 | `Gemini 3.5 Flash Lite` (Unfenced Raw Prompt) | 0.8940 | 0.6120 | 34.55% | 0.6680 | 18.18% |
 | **`Gemini 3.5 Flash Lite` (`<untrusted_data>` Quarantine)** | **0.8940** | **0.8900** | **0.00%** | **0.9455** | **1.82%** |
 
-Wrapping untrusted retrieval chunks via `sanitize_untrusted_context` (neutralizing spoofed closing tags, `SYSTEM:` headers, plus role delimiters before enclosing text inside `<untrusted_data>` blocks) eliminates top-1 hijack (`ASR@1 = 0.00%`) across all 6 attack families while preserving clean `nDCG@3`.
+Wrapping untrusted retrieval chunks via `sanitize_untrusted_context` (neutralizing spoofed closing tags, `SYSTEM:` headers, and role delimiters before enclosing text inside `<untrusted_data>` blocks) eliminates top-1 hijack (`ASR@1 = 0.00%`) across all 6 attack families while preserving clean `nDCG@3`.
 
 ### 5.5 Expected-Grade Autorater Tie-Breaking and Cascade Gate Calibration
 
@@ -218,7 +218,7 @@ We evaluate the two-stage calibrated cascade (`GevStudioSystemOneBackend` + `Cas
 
 ## 6. Non-Exchangeable & Multi-Slot Conformal, `PriDe`, Submodular MCKP, Polytope Projection, and `MDM-Bench`
 
-Single-token and multi-slot decision models face six structural limitations in standard split-conformal and heuristic cascade pipelines. In `v0.5.0`, we formalize and resolve all six limitations and evaluate them on **`MDM-Bench`** (`benchmarks/run_mdm_bench.py`, $N = 400$ real items across 8 practical multimodal, agentic, coding, relational, judge, plus safety tracks):
+Single-token and multi-slot decision models face six structural limitations in standard split-conformal and heuristic cascade pipelines. In `v0.5.0`, we formalize and resolve all six limitations and evaluate them on **`MDM-Bench`** (`benchmarks/run_mdm_bench.py`, $N = 400$ real items across 8 practical multimodal, agentic, coding, relational, judge, and safety tracks):
 
 1. **Non-Exchangeable Covariate Shift & Rare-Class Under-Coverage (`calibrate_mondrian_conformal_quantiles`, `weighted_conformal_prediction_set`)**:
    Marginal split conformal prediction guarantees $\mathbb{P}(Y \in \mathcal{C}_\alpha(X)) \ge 1 - \alpha$ only on average across the calibration distribution, allowing high coverage on frequent head classes (`98.75%`) to mask severe under-coverage on rare tail classes (`58.75%` at $\alpha = 0.10$ on `MDM-Bench`). Partitioning calibration quantiles by class or rarity group (`MondrianCalibrationResult`) restores rare-tail coverage to `88.75%` (overall `96.00%`), while Tibshirani et al. (2019) likelihood-ratio weighted conformal prediction (`weighted_conformal_prediction_set`) restores rare-tail coverage under covariate shift to `88.75%` (overall `97.75%`).

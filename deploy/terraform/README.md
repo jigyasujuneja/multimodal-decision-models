@@ -31,7 +31,7 @@ terraform plan
 
 ## Offline Validation Test
 
-CI validates HCL structural integrity, variable/output completeness, `@sha256:` digest enforcement, `allUsers` rejection, plus public hygiene without requiring cloud credentials:
+CI validates HCL structural integrity, variable/output completeness, `@sha256:` digest enforcement, `allUsers` rejection, and public hygiene without requiring cloud credentials:
 
 ```bash
 python3 deploy/terraform/test_terraform_config.py

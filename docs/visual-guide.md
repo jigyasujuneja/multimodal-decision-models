@@ -1,34 +1,59 @@
-# A visual guide to Multimodal Decision Models
+# How Multimodal Decision Models work
 
-How calibration, conformal gating, trajectory pruning, and prompt fencing turn raw model weights into bounded decision systems. Snapshot: `v1.3.1` (`f8cba51`), metrics source: [metrics.yaml](metrics.yaml), updated `2026-12-03`.
+A 12-diagram walkthrough of calibration, joint conformal gating, exact MCKP
+trajectory pruning, and prompt-injection quarantine on top of any vision or
+language model. Snapshot: `v1.3.1`, source registry:
+[docs/metrics.yaml](metrics.yaml), updated: `2026-12-07`.
 
-Put the same model weights inside four different decision wrappers and you get four very different systems. One burns four seconds returning overconfident JSON. Another exits in 278 ms, flags ambiguous cases, blocks prompt injection, and leaves an audit receipt:
+Web edition: [GitHub Pages visual
+guide](https://jigyasujuneja.github.io/multimodal-decision-models/).
 
-![fig01 four setups](assets/guide/fig01_four_setups.svg)
+Put the same model weights inside four different decision wrappers and you get
+four very different systems. One spends over four seconds returning uncalibrated
+JSON. Another finishes in 278 ms, flags ambiguous cases, isolates hostile text,
+and emits an audit receipt:
 
-This guide builds multimodal-decision-models (mdm) one layer at a time across 12 vector diagrams. Every diagram shares the same tonal palette: cobalt blue for model backends, teal for calibration, indigo for conformal prediction sets, amber for state and pruning, crimson for risk and quarantine, and green for verified bounds.
+![Four decision wrappers around the same model weights](assets/guide/fig01_four_setups.svg)
 
-All numbers and file links are pinned to snapshot v1.3.1 (base commit f8cba51) and tagged by evidence bucket: Measured (live endpoint receipts), Replay (offline execution over locked receipts), or Modeled (controlled zero-RNG simulation).
+All 12 diagrams share one tonal palette: cobalt blue for model backends, teal
+for calibration, indigo for conformal prediction sets, amber for state and
+pruning, crimson for risk and quarantine, and green for verified bounds.
 
-## What is a decision harness?
+All metrics and file pointers are pinned to v1.3.1 (docs/metrics.yaml) and
+labeled by evidence bucket: Measured (live endpoint receipts), Replay
+(deterministic offline execution over locked receipts), or Modeled (controlled
+zero-RNG simulation).
 
-By itself, a language or vision model maps pixels and tokens to uncalibrated logits. It has no notion of your false-allow cost, your subgroup error targets, or which part of the prompt came from an untrusted file:
+## Decision harness
 
-![fig02 harness equation](assets/guide/fig02_harness_equation.svg)
+A vision or language model maps pixels and tokens to uncalibrated logits. On its
+own, it does not know your false-allow penalty, your subgroup coverage target,
+or which substring arrived from an untrusted file:
 
-The model weights score candidate options. The decision harness wraps those scores in three invariant layers: Calibrate (align probabilities), Gate (abstain or escalate when uncertain), and Guard (isolate untrusted input and log deterministic receipts).
+![Decision harness equation: model weights plus calibrate, gate, and guard](assets/guide/fig02_harness_equation.svg)
 
-You do not need every layer on day one. Each step in the ladder below answers one concrete production failure mode:
+The model weights score candidate options. The decision harness wraps those
+scores in three orthogonal layers: Calibrate (align probabilities), Gate
+(abstain or escalate on ambiguity), and Guard (fence untrusted input and log
+deterministic receipts).
 
-![fig03 complexity ladder](assets/guide/fig03_complexity_ladder.svg)
+Teams rarely turn on all five layers on day one. Each step in the ladder below
+addresses one specific failure mode:
 
-## 1. Tracing one request end to end
+![Five-layer MDM adoption ladder](assets/guide/fig03_complexity_ladder.svg)
 
-To make those five steps concrete, trace a single coding-agent tool call asking to run pytest tests/test_math.py. On the left is the harness pipeline; on the right is the exact payload at each stage:
+## 1. Request trace
 
-![fig04 worked trace](assets/guide/fig04_worked_trace.svg)
+To make the five stages concrete, trace a coding-agent tool call asking to run
+pytest tests/test_math.py. The pipeline stays on the left; the concrete state at
+each boundary sits on the right:
 
-Notice why the harness escalates instead of guessing. The raw score favors allow, yet after calibration both allow (0.58) and ask (0.39) remain inside the 90% conformal set C(x). Whenever |C(x)| exceeds 1, the router hands off to a stronger verifier.
+![Worked request trace for a pytest tool call](assets/guide/fig04_worked_trace.svg)
+
+The harness escalates instead of guessing. Although allow has the largest raw
+logit, both allow (0.58) and ask (0.39) remain inside the 90% conformal set C(x)
+after calibration. Whenever |C(x)| exceeds 1, the router calls the Stage-2
+verifier.
 
 ```python
 # Core entry points in src/multimodal_decision_models/ (v1.3.1)
@@ -38,68 +63,100 @@ probs = pre_gated_bayesian_poe_fusion(model_logits, weights) # calibration.py:L1
 cset = conformal_prediction_set(probs, q_hat=q_hat)          # conformal.py:L457
 ```
 
-## 2. Calibration and dual-engine fusion
+## 2. Calibration and fusion
 
-Raw model probabilities fail in two predictable ways: option-order bias (picking A over B just because A appears first) and overconfidence (printing 0.99 when right 80% of the time). mdm fixes both before gating:
+Raw probabilities drift in two repeatable ways: option-order bias (favoring
+whichever choice appears first) and overconfidence (emitting 0.99 when right 80%
+of the time). mdm corrects both before setting any escalation threshold:
 
-![fig05 calibration ece](assets/guide/fig05_calibration_ece.svg)
+![Calibration and pre-gated Product of Experts fusion](assets/guide/fig05_calibration_ece.svg)
 
-Cyclic permutation debiasing (PriDe) removes order bias, out-of-fold temperature scaling softens overconfident logits, and pre-gated Product of Experts (PoE) fuses multiple backends in log-probability space. On the LocalLLaMA/typed-decisions replay slice (n=500), expected calibration error drops from 0.1655 to 0.0486.
+Cyclic permutation debiasing (PriDe) removes position bias, out-of-fold
+temperature scaling softens overconfident logits, and pre-gated Product of
+Experts (PoE) fuses multiple engines in log-probability space. On the
+LocalLLaMA/typed-decisions replay slice (n=500), expected calibration error
+drops from 0.1655 to 0.0486.
 
-## 3. Joint conformal sets and subgroup fairness
+## 3. Joint conformal sets
 
-Real decisions rarely have one binary slot. If you grade five slots independently at 90% coverage, the chance that all five are right together plunges toward 0.9^5 (about 59%). Joint calibration scores the worst slot across the whole tuple:
+Production decisions usually fill several slots at once. Grading five slots
+independently at 90% coverage drops the chance that all five are simultaneously
+right toward 0.9^5 (about 59%). Joint calibration scores the worst slot across
+the whole tuple:
 
-![fig06 joint conformal](assets/guide/fig06_joint_conformal.svg)
+![Joint conformal prediction sets and Mondrian quantiles](assets/guide/fig06_joint_conformal.svg)
 
-On the same n=500 replay slice, five-slot joint coverage rises from 60.42% (independent) to 97.92% (joint). Adding Mondrian per-subgroup quantiles keeps easy classes from masking high error rates on rare classes: MDM-EpisodeBench replay (n=3,600 turns) reaches 89.72% against a 90.0% target.
+On the same n=500 replay slice, five-slot joint coverage rises from 60.42%
+(independent) to 97.92% (joint). Mondrian per-subgroup quantiles stop frequent
+classes from hiding rare-class errors: MDM-EpisodeBench replay (n=3,600 turns)
+achieves 89.72% against a 90.0% target.
 
-## 4. Compressing multi-turn trajectories with MCKP
+## 4. Trajectory pruning
 
-Multi-turn agent traces accumulate verbose tool logs quickly. Dropping old turns blindly loses critical constraints, while truncating the tail hides the failure message. mdm models pruning as a Multiple-Choice Knapsack Problem (MCKP) solved with exact dynamic programming:
+Long agent sessions accumulate noisy command logs quickly. Dropping old turns
+blindly erases constraints, while cutting the tail drops the error message. mdm
+treats pruning as a Multiple-Choice Knapsack Problem (MCKP) solved with exact
+dynamic programming:
 
-![fig07 mckp compaction](assets/guide/fig07_mckp_compaction.svg)
+![Exact MCKP trajectory pruning](assets/guide/fig07_mckp_compaction.svg)
 
-Every pinned block stays intact (100.00% required-block recall), redundant blocks shrink to compact hesitation stubs, and exact DP matches the optimal subset on 202 of 202 trajectories (replay, p <= 7.45e-9). Context length drops by 58.85% while keeping 0.9412 of full-context utility.
+Pinned blocks stay verbatim (100.00% required-block recall), low-value blocks
+compress into hesitation stubs, and exact DP matches the optimal subset on 202
+of 202 trajectories (replay, p <= 7.45e-9). Context length drops by 58.85% while
+retaining 0.9412 task utility.
 
-## 5. Isolating untrusted text before scoring
+## 5. Prompt quarantine
 
-When a classifier reads retrieved web pages, tickets, or source files, hostile text can mimic instructions or inject closing delimiter tags. A naive string replace breaks on nested tags; mdm uses a single-pass O(N) XML escape plus a random nonce canary:
+Retrieved documents, tickets, and source files can carry hostile instructions or
+fake closing tags. Single-pass regex replacement fails on nested or mixed-case
+tags; mdm applies linear-time O(N) XML escaping inside a random nonce canary
+envelope:
 
-![fig08 xml quarantine](assets/guide/fig08_xml_quarantine.svg)
+![Linear-time XML escaping inside a canary nonce envelope](assets/guide/fig08_xml_quarantine.svg)
 
-On the Adversarial RAG Quarantine benchmark (n=220, measured on Gemini 3.8 Flash across 36 balanced cells), attack success at rank 1 drops from 28.18% unfenced to 0.00% fenced while holding 0.9727 F1. Caveat: prompt fencing only protects against data that enters the prompt; OS sandboxing is still required for unread hooks.
+On the Adversarial RAG Quarantine benchmark (n=220, measured on Gemini 3.8 Flash
+across 36 balanced cells), attack success at rank 1 falls from 28.18% unfenced
+to 0.00% fenced at 0.9727 F1. Caveat: fencing protects text inside the prompt;
+OS sandboxing is still required for unread hooks.
 
-## 6. Comparing latency, cost, and stacks
+## 6. Benchmarks and stacks
 
-First, compare measured single-request latency on a linear millisecond scale (Multi-Task Calibration, n=50, K from 2 to 26 classes). DecisionGemma matches Gemini 3.8 Flash accuracy at 92.0% while running 15.3x faster:
+On a linear millisecond scale (Multi-Task Calibration, n=50, K from 2 to 26
+classes), DecisionGemma matches Gemini 3.8 Flash accuracy at 92.0% while running
+15.3x faster:
 
-![fig09 latency bars](assets/guide/fig09_latency_bars.svg)
+![Mean decision latency comparison on a linear millisecond scale](assets/guide/fig09_latency_bars.svg)
 
-Next, compare a full multi-turn agent run on MDM-EpisodeBench Tier-2 (n=3,600 turns, 600 test episodes, replay). Routing 69.1% of turns on the fast path and escalating 30.9% cuts episode cost by 84.3% while lifting episode success by 17.7 percentage points:
+Across multi-turn runs on MDM-EpisodeBench Tier-2 (n=3,600 turns, 600 test
+episodes, replay), resolving 69.1% of turns on the fast path and escalating
+30.9% reduces mean episode cost by 84.3% while lifting episode success by 17.7
+percentage points:
 
-![fig10 cost and success](assets/guide/fig10_cost_and_success.svg)
+![Episode cost and success comparison on MDM-EpisodeBench Tier-2](assets/guide/fig10_cost_and_success.svg)
 
-Because the harness sits cleanly outside model weights, mdm pairs with local dgem gateways, managed Decisions API endpoints, or any custom model backend. Here is how the four options compare structurally:
+Because the harness sits outside model weights, mdm pairs with local dgem
+gateways, managed Decisions API endpoints, or custom model adapters. The matrix
+and trade-off table below summarize where each layer fits:
 
-![fig11 visual matrix](assets/guide/fig11_visual_matrix.svg)
+![Capability matrix comparing raw prompt, dgem, managed API, and MDM](assets/guide/fig11_visual_matrix.svg)
 
 | Stack | Best fit | Main trade-off |
 | :--- | :--- | :--- |
-| **Raw LLM prompt** | Quick prototypes and open-ended text tasks | No calibration, slow (~4.2 s verbalized), vulnerable to prompt injection |
+| **Raw LLM prompt** | Quick prototypes and open-ended generation | No calibration, slow (~4.2 s verbalized), exposed to prompt injection |
 | **dgem** | Self-hosted local or Cloud Run single-pass serving | Requires hosting weights; no joint conformal tuples or MCKP pruner |
-| **Managed Decisions API** | Turnkey hosted /v1beta/decisions without GPU ops | Managed surface only; client-side cascades and fencing live in mdm |
+| **Managed Decisions API** | Turnkey hosted /v1beta/decisions without GPU ops | Managed endpoint only; client-side cascades and fencing live in mdm |
 | **mdm (this repo)** | Production routing with bounded risk across Py, Go, TS, MCP | Needs a labeled calibration split to fit T and conformal q_hat |
 
-## 7. Complete anatomy
+## 7. System anatomy
 
-Stepping back, every diagram in this guide snaps onto the same core box from Figure 2. The model weights stay pluggable in the center; the five numbered modules around it turn raw logits into calibrated, guarded decisions:
+All five subsystem modules connect back to the swappable core from Figure 2.
+Model weights sit at the center, surrounded by focused components that turn raw
+logits into calibrated, guarded decisions:
 
-![fig12 complete anatomy](assets/guide/fig12_complete_anatomy.svg)
+![Complete five-module MDM harness anatomy](assets/guide/fig12_complete_anatomy.svg)
 
-Limitations to keep in mind: n=50 multi-task latency spans 11 clusters, so treat wide confidence intervals cautiously; EpisodeBench and typed-decisions numbers are offline replays over locked receipts, not live traffic; and the v1.1.0 security suite (10/10 studies, n=1,000) is a zero-RNG modeled check. Re-calibrate thresholds on your own labeled slice before turning on auto-execution.
-
-## What's next
-
-- Read [quickstart-and-paradigms.md](quickstart-and-paradigms.md) to run a local offline example.
-- Inspect [metrics.yaml](metrics.yaml) for full sample counts, clusters, and benchmark report links.
+Limitations: the n=50 multi-task latency benchmark spans 11 clusters, so
+small-sample confidence intervals are wide; EpisodeBench and typed-decisions
+numbers are offline replays over locked receipts, not live traffic; and the
+v1.1.0 security suite (10/10 studies, n=1,000) is a zero-RNG modeled evaluation.
+Recalibrate thresholds on your own labeled split before enabling auto-execution.

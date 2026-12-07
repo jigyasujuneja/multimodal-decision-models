@@ -65,7 +65,7 @@ Applying local contrast stretching before dense retrieval distorts brand packagi
 - **Wide-Option Shortlists and Taxonomy Tries (`shortlist_wide_question`, `HierarchicalDecisionRouter`)**: Compresses $K > 26$ options into top-$M$ single-pass shortlists with $\tau = 0.07$ log-softmax cosine priors or two-level `[A-Z]` semantic tries (`mtp_trie`, `beam_2pass`, `hesitation_hybrid`).
 - **8-Slot Context Pruning (`prune_agent_context_blocks`)**: Scores up to 8 trajectory blocks per pass over `{"full", "stub", "drop"}` with utilities $u(\text{full}) = p_{\text{full}} + 0.5 p_{\text{stub}}$, $u(\text{stub}) = 0.6 p_{\text{full}} + p_{\text{stub}}$, and $u(\text{drop}) = 0$, solving exact Pareto-frontier dynamic programming under `token_budget` while forbidding `"drop"` on `pinned` blocks.
 
-## 6. UI Grounding, Relational Guards, Total Contracts, plus MCP (`som_navigator.py`, `consistency.py`, `contracts.py`, `eval_suite.py`, `mcp_server.py`)
+## 6. UI Grounding, Relational Guards, Total Contracts, and MCP (`som_navigator.py`, `consistency.py`, `contracts.py`, `eval_suite.py`, `mcp_server.py`)
 
 - **Set-of-Marks Grounding**: Maps detector boxes onto $3 \times 3$ and $4 \times 4$ grids, computes unimodal-safe centroids (`safe_expected_mark_center`), and resolves nested boxes by smallest containing area.
 - **Relational and Pack Guards**: Scores probabilistic 3-cycles (`score_probabilistic_triangles`), verifies canonical metric/imperial unit volumes (`validate_pack_quantity_consistency`), and arbitrates concurrent multi-agent locks.
@@ -109,7 +109,7 @@ Applying local contrast stretching before dense retrieval distorts brand packagi
 
 ## 10. Scope Boundaries, Failure Modes, and Non-Goals
 
-- **Non-Goals**: `multimodal-decision-models` does not train foundation model weights or run GPU tensor kernels. The library operates exclusively on model probability readouts, dense embedding vectors, plus raw RGB/PNG/WAV media buffers using zero external runtime dependencies.
+- **Non-Goals**: `multimodal-decision-models` does not train foundation model weights or run GPU tensor kernels. The library operates exclusively on model probability readouts, dense embedding vectors, and raw RGB/PNG/WAV media buffers using zero external runtime dependencies.
 - **Operational Failure Boundaries & Zero-Fallback Contracts**:
   - When calibration sample size $n < \lceil(1 - \alpha)/\alpha\rceil$, split conformal order index $m = \lceil(n+1)(1-\alpha)\rceil > n$ returns $\hat{q} = +\infty$ (full option set abstention) by design instead of emitting an invalid finite threshold.
   - When an upstream reasoning endpoint emits unstripped `<think>` or `<thought>` tokens at position 0, `OpenAILogprobBackend.extract_letter_distribution` raises `LogprobAlignmentError` instead of falling back to a flat uniform distribution.

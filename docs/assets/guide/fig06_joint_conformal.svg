@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 338" width="920" height="338" font-family="'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif" role="img" aria-labelledby="fig06-title fig06-desc" class="mdm-svg">
   <title id="fig06-title">Independent per-slot thresholds versus joint multi-slot conformal sets</title>
-  <desc id="fig06-desc">Comparison showing 60.42 percent all-5 joint coverage with independent thresholds versus 97.92 percent with joint conformal sets, plus Mondrian subgroup coverage at 89.72 percent vs 90.0 percent target.</desc>
+  <desc id="fig06-desc">Comparison showing 60.42 percent all-5 joint coverage with independent thresholds versus 97.92 percent with joint conformal sets and Mondrian subgroup coverage at 89.72 percent vs 90.0 percent target.</desc>
   <defs>
     <pattern id="fig06-grid" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.45"/>

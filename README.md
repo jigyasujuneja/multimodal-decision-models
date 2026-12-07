@@ -84,7 +84,7 @@ Every backend implements the same `DecisionQuestion` contract with zero uniform 
 * **Frontier multimodal verifiers (`VertexGeminiBackend.from_ga_preset`):** calls `gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, and `gemini-3.5-pro` with `[A-Z]` enums and evidence-first schemas (`evidence_read` emitted first).
 * **Sampled models (`BlackBoxSampledBackend`):** aggregates discrete draws under a symmetric Dirichlet prior (`alpha_0 = 0.5`) for finite log-likelihood and analytic epistemic variance.
 
-## Benchmark highlights
+## Benchmark results
 
 Single-model rows reflect locked endpoint receipts (`measured`); cascade and pruning rows run deterministic offline out-of-fold splits (`replay`). Full tables, confidence intervals, and the 1,200-episode `MDM-EpisodeBench` `Receipt-Grounded Replay` (`experiment_protocol.py`: 62.33% episode success, 84.3% lower spend vs. generative ceiling) live in [`benchmarks/README.md`](benchmarks/README.md) and [`docs/metrics.yaml`](docs/metrics.yaml).
 
