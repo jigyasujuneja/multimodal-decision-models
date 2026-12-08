@@ -9,9 +9,9 @@ This root module provisions a least-privilege Google Cloud reference stack for r
 - **Zero Plaintext Secrets in State**: Upstream API credentials are mounted directly into Cloud Run from Secret Manager (`upstream_api_key_secret_id`) instead of Terraform variables.
 - **Enforced Bucket Isolation**: `google_storage_bucket.calibration_artifacts` enforces `uniform_bucket_level_access = true`, `public_access_prevention = "enforced"`, object versioning, and optional CMEK (`kms_key_name`).
 
-## 3-Bucket Capability Scope
+## Deployment Capability Scope
 
-To keep infrastructure guarantees transparent, capabilities are partitioned into three explicit tiers:
+Capabilities are grouped by where they run:
 
 | Capability | Tier | Where Enforced |
 | --- | --- | --- |

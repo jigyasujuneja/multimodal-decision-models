@@ -123,11 +123,11 @@ terraform init
 terraform plan
 ```
 
-### 3-Bucket capability scope
+### Deployment capability scope
 
 | Capability | Scope tier | Source of truth |
 | :--- | :--- | :--- |
 | Cloud Run `v2` orchestrator (`us-central1` default), least-privilege service accounts, versioned calibration GCS bucket, Artifact Registry, Secret Manager env binding, 6 Cloud Logging funnel counters + dashboard, optional Vertex AI Model and Endpoint | **Live in Terraform** | [`deploy/terraform/*.tf`](../deploy/terraform/) |
 | `CascadeDecisionOrchestrator`, `DgemSystemOneBackend`, `GeminiDecisionsBackend` (`POST /v1beta/decisions` on `models/gemini-decision-1`), `OpenAILogprobBackend`, `VertexGeminiBackend.from_ga_preset` (`gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, `gemini-3.5-pro`), `BlackBoxSampledBackend`, stateless `HMAC-SHA256` conformal sets, `PrimalDualParetoBanditRouter`, `ContentAddressedDecisionCache`, `dgem-catalog` MCP server, and ADK / LangGraph / Genkit guards | **In-Process (`mdm` SDKs)** | [`src/multimodal_decision_models/`](../src/multimodal_decision_models/), [`pkg/mdm/`](../pkg/mdm/), [`sdk/ts/`](../sdk/ts/) |
-| `MDM-EpisodeBench` `Tier-2` five-rung and $2^4 = 16$ factorial ablation evaluation (`1,200` episodes, `360 D_cal / 240 D_val / 600 D_test` = `3,600` locked `D_test` turns, `SHA-256: 0bcfd508bd737c84...`) | **Receipt-Grounded Replay** | [`benchmarks/locks/mdm_episodebench_v1.lock.json`](../benchmarks/locks/mdm_episodebench_v1.lock.json), [`benchmarks/results/mdm_factorial_ablation_report.md`](../benchmarks/results/mdm_factorial_ablation_report.md) |
+| `MDM-EpisodeBench` `Tier-2` five-rung and $2^4 = 16$ factorial ablation evaluation (`1,200` episodes, `360 D_cal / 240 D_val / 600 D_test` = `3,600` locked `D_test` turns, `SHA-256: 0bcfd508bd737c84...`) | **Offline replay** | [`benchmarks/locks/mdm_episodebench_v1.lock.json`](../benchmarks/locks/mdm_episodebench_v1.lock.json), [`benchmarks/results/mdm_factorial_ablation_report.md`](../benchmarks/results/mdm_factorial_ablation_report.md) |
 | Multi-region Global Load Balancer failover, Cloud Armor WAF policies, and automated canary traffic splitting across Vertex `DeployedModel` revisions | **Planned / Consumer-Composed** | Compose upstream of `orchestrator_service_uri` in organization networking Terraform |

@@ -113,7 +113,7 @@ class SecurityAndContractRegressionTests(unittest.TestCase):
     def test_label_shift_weighted_conformal_returns_inf_q_hat_when_all_quantiles_infinite(self) -> None:
         # When (sum(w_cal) / (sum(w_cal) + w_test(y))) < 1 - alpha for every candidate y,
         # every q_y is +inf and reported q_hat must be +inf (matching Go pkg/mdm/conformal.go).
-        res = mdm.label_shift_weighted_conformal_prediction_set(
+        weighted_result = mdm.label_shift_weighted_conformal_prediction_set(
             calib_probs=[{"a": 0.9, "b": 0.1}, {"a": 0.1, "b": 0.9}],
             calib_labels=["a", "b"],
             class_likelihood_ratios={"a": 1.0, "b": 1.0},
@@ -121,9 +121,9 @@ class SecurityAndContractRegressionTests(unittest.TestCase):
             test_covariate_weight=1.0,
             alpha=0.10,
         )
-        self.assertTrue(math.isinf(res.q_hat), f"expected +inf q_hat, got {res.q_hat}")
-        self.assertEqual(set(res.prediction_set), {"a", "b"})
-        self.assertTrue(res.should_escalate)
+        self.assertTrue(math.isinf(weighted_result.q_hat), f"expected +inf q_hat, got {weighted_result.q_hat}")
+        self.assertEqual(set(weighted_result.prediction_set), {"a", "b"})
+        self.assertTrue(weighted_result.should_escalate)
 
     def test_compute_decision_cache_key_distinguishes_option_descriptions_and_competence(self) -> None:
         q_desc_a = {
@@ -552,15 +552,15 @@ class SecurityAndContractRegressionTests(unittest.TestCase):
             mdm.PRMBranchNode("deep_4", "deep_3", 4, 0.9, {"5": 1.0}, False, False),
             mdm.PRMBranchNode("deep_5", "deep_4", 5, 0.9, {"5": 1.0}, True, True),
         )
-        res = mdm.run_calibrated_prm_puct_search(
+        search_result = mdm.run_calibrated_prm_puct_search(
             nodes,
             conformal_z=1.0,
             c_puct=0.25,
             enable_conformal_pruning=True,
         )
-        self.assertEqual(res.selected_leaf_id, "deep_5")
-        self.assertAlmostEqual(res.selected_value_mean, 0.92, places=9)
-        self.assertTrue(res.leaf_correct)
+        self.assertEqual(search_result.selected_leaf_id, "deep_5")
+        self.assertAlmostEqual(search_result.selected_value_mean, 0.92, places=9)
+        self.assertTrue(search_result.leaf_correct)
 
     def test_mcp_stdio_bounded_drain_and_ndjson_recovery_after_oversized_line(self) -> None:
         # 1. _drain_unterminated_line must stop at '\n' without consuming the next frame

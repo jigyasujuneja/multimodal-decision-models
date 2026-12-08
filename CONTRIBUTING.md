@@ -30,7 +30,7 @@ PYTHONPATH=src python3 benchmarks/run_multimodel_benchmark.py
 ## Documentation Style
 
 Write documentation and commit messages in direct, factual technical prose:
-- State claims and empirical measurements with exact metrics, sample sizes, and confidence intervals.
+- State claims and benchmark measurements with exact metrics, sample sizes, and confidence intervals.
 - Use active voice and short descriptive section labels.
 - Avoid promotional adjectives, vague attributions, em dashes, en dashes, and horizontal divider lines.
 

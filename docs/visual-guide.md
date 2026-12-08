@@ -15,14 +15,9 @@ and emits an audit receipt:
 
 ![Four decision wrappers around the same model weights](assets/guide/fig01_four_setups.svg)
 
-All 12 diagrams share one tonal palette: cobalt blue for model backends, teal
-for calibration, indigo for conformal prediction sets, amber for state and
-pruning, crimson for risk and quarantine, and green for verified bounds.
-
-All metrics and file pointers are pinned to v1.3.1 (docs/metrics.yaml) and
-labeled by evidence bucket: Measured (live endpoint receipts), Replay
-(deterministic offline execution over locked receipts), or Modeled (controlled
-zero-RNG simulation).
+Metrics and file pointers match v1.3.1 (docs/metrics.yaml). Each figure notes
+whether its numbers come from live endpoint runs (Measured), offline replay on
+saved model outputs (Replay), or synthetic simulation (Modeled).
 
 ## Decision harness
 
@@ -33,9 +28,9 @@ or which substring arrived from an untrusted file:
 ![Decision harness equation: model weights plus calibrate, gate, and guard](assets/guide/fig02_harness_equation.svg)
 
 The model weights score candidate options. The decision harness wraps those
-scores in three orthogonal layers: Calibrate (align probabilities), Gate
-(abstain or escalate on ambiguity), and Guard (fence untrusted input and log
-deterministic receipts).
+scores in three layers: Calibrate (align probabilities), Gate (abstain or
+escalate on ambiguity), and Guard (fence untrusted input and log audit
+receipts).
 
 Teams rarely turn on all five layers on day one. Each step in the ladder below
 addresses one specific failure mode:
@@ -144,7 +139,7 @@ and trade-off table below summarize where each layer fits:
 | :--- | :--- | :--- |
 | **Raw LLM prompt** | Quick prototypes and open-ended generation | No calibration, slow (~4.2 s verbalized), exposed to prompt injection |
 | **dgem** | Self-hosted local or Cloud Run single-pass serving | Requires hosting weights; no joint conformal tuples or MCKP pruner |
-| **Managed Decisions API** | Turnkey hosted /v1beta/decisions without GPU ops | Managed endpoint only; client-side cascades and fencing live in mdm |
+| **Managed Decisions API** | Turnkey hosted /v1beta/decisions without GPU ops | Managed endpoint only; client-side cascades and fencing stay in mdm |
 | **mdm (this repo)** | Production routing with bounded risk across Py, Go, TS, MCP | Needs a labeled calibration split to fit T and conformal q_hat |
 
 ## 7. System anatomy
@@ -156,7 +151,8 @@ logits into calibrated, guarded decisions:
 ![Complete five-module MDM harness anatomy](assets/guide/fig12_complete_anatomy.svg)
 
 Limitations: the n=50 multi-task latency benchmark spans 11 clusters, so
-small-sample confidence intervals are wide; EpisodeBench and typed-decisions
-numbers are offline replays over locked receipts, not live traffic; and the
-v1.1.0 security suite (10/10 studies, n=1,000) is a zero-RNG modeled evaluation.
-Recalibrate thresholds on your own labeled split before enabling auto-execution.
+small-sample confidence intervals are wide. EpisodeBench and typed-decisions
+numbers come from offline replay on saved model outputs, not live traffic, and
+the v1.1.0 security suite (10/10 studies, n=1,000) is a deterministic synthetic
+evaluation. Recalibrate thresholds on your own labeled split before enabling
+auto-execution.

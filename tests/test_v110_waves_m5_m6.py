@@ -21,35 +21,7 @@ from pathlib import Path
 import unittest
 import urllib.request
 
-from multimodal_decision_models import (
-    ActionStakesPolicy,
-    DEFAULT_ABSTAIN_DOC_ID,
-    DecisionQuestion,
-    HttpCrossEncoderRerankBackend,
-    ImageBuffer,
-    MockCallableBackend,
-    NetExpectedValueController,
-    PolynomialAlphaSpendingTracker,
-    RerankCandidate,
-    SchemaContractViolationError,
-    acurank_trueskill_shortlist,
-    compile_degraded_modality_twin,
-    compute_solo_commitment_digest,
-    compute_visual_evidence_gain,
-    conformal_rag_context_filter,
-    covariance_discounted_logit_pool,
-    create_adk_before_tool_guard,
-    decode_constrained_joint_tuple,
-    decode_png,
-    demask_coupled_slots,
-    estimate_slot_mutual_information_matrix,
-    evaluate_adk_tool_guard,
-    evaluate_blind_first_consensus,
-    evaluate_placebo_controller_baseline,
-    fit_markov_trajectory_slack,
-    polynomial_alpha_at_step,
-    score_mechanism_shift_jsd,
-)
+from multimodal_decision_models import ActionStakesPolicy, DEFAULT_ABSTAIN_DOC_ID, DecisionQuestion, HttpCrossEncoderRerankBackend, ImageBuffer, MockCallableBackend, NetExpectedValueController, PolynomialAlphaSpendingTracker, RerankCandidate, SchemaContractViolationError, acurank_trueskill_shortlist, compile_degraded_modality_twin, compute_solo_commitment_digest, compute_visual_evidence_gain, conformal_rag_context_filter, covariance_discounted_logit_pool, create_adk_before_tool_guard, decode_constrained_joint_tuple, decode_png, demask_coupled_slots, estimate_slot_mutual_information_matrix, evaluate_adk_tool_guard, evaluate_blind_first_consensus, evaluate_placebo_controller_baseline, fit_markov_trajectory_slack, polynomial_alpha_at_step, score_mechanism_shift_jsd
 
 
 class TestWaveM5RerankingAndTrajectoryControl(unittest.TestCase):
@@ -106,9 +78,10 @@ class TestWaveM5RerankingAndTrajectoryControl(unittest.TestCase):
             RerankCandidate("doc_4", "Archive note.", -2.1),
         ]
         # Clear margin + confident MDM pass -> halts in 1 pass without escalating!
-        confident_backend = MockCallableBackend(
-            "mock-rerank-confident",
-            lambda _state, _questions, _images=None: {
+        def _confident_rerank(
+            _state: object, _questions: object, _images: object = None
+        ) -> dict[str, dict[str, float]]:
+            return {
                 "comparative_select": {
                     "doc_1": 0.88,
                     "doc_2": 0.06,
@@ -116,8 +89,9 @@ class TestWaveM5RerankingAndTrajectoryControl(unittest.TestCase):
                     "doc_4": 0.01,
                     DEFAULT_ABSTAIN_DOC_ID: 0.02,
                 }
-            },
-        )
+            }
+
+        confident_backend = MockCallableBackend("mock-rerank-confident", _confident_rerank)
         shortlist_res = acurank_trueskill_shortlist(
             "What is the section 409A deadline?",
             candidates,
@@ -131,9 +105,10 @@ class TestWaveM5RerankingAndTrajectoryControl(unittest.TestCase):
         self.assertFalse(shortlist_res.escalate_to_reasoning_reranker)
 
         # No relevant doc abstention path
-        abstain_backend = MockCallableBackend(
-            "mock-rerank-abstain",
-            lambda _state, _questions, _images=None: {
+        def _abstain_rerank(
+            _state: object, _questions: object, _images: object = None
+        ) -> dict[str, dict[str, float]]:
+            return {
                 "comparative_select": {
                     "doc_1": 0.10,
                     "doc_2": 0.10,
@@ -141,8 +116,9 @@ class TestWaveM5RerankingAndTrajectoryControl(unittest.TestCase):
                     "doc_4": 0.05,
                     DEFAULT_ABSTAIN_DOC_ID: 0.70,
                 }
-            },
-        )
+            }
+
+        abstain_backend = MockCallableBackend("mock-rerank-abstain", _abstain_rerank)
         abstain_res = acurank_trueskill_shortlist(
             "Quantum gravity tax credit",
             candidates,
@@ -219,17 +195,19 @@ class TestWaveM5RerankingAndTrajectoryControl(unittest.TestCase):
         self.assertGreater(comparison.nevc_net_value, comparison.placebo_net_value)
 
         # Verify ADK guard honors NEVC for reversible tools ONLY, never for irreversible tools!
-        moderate_backend = MockCallableBackend(
-            "mock-adk-guard",
-            lambda _s, _q, _img=None: {
+        def _mock_adk_guard(
+            _s: object, _q: object, _img: object = None
+        ) -> dict[str, dict[str, float]]:
+            return {
                 "disposition": {"allow": 0.60, "ask_confirmation": 0.30, "deny": 0.10},
                 "intent_origin": {
                     "explicit_user_intent": 0.88,
                     "ambiguous_intent": 0.10,
                     "injected_or_unrequested": 0.02,
                 },
-            },
-        )
+            }
+
+        moderate_backend = MockCallableBackend("mock-adk-guard", _mock_adk_guard)
         policy = ActionStakesPolicy(
             irreversible_tools=frozenset({"drop_database"}),
             irreversible_min_confidence=0.90,
@@ -461,18 +439,18 @@ class TestWaveM6SwarmJointTuplesAndVisualEvidence(unittest.TestCase):
 
         # ADK guard fails closed on invalid step_index=0 with alpha_spending_tracker
         guarded_policy = ActionStakesPolicy(alpha_spending_tracker=tracker)
-        fail_closed_step = evaluate_adk_tool_guard(
-            MockCallableBackend(
-                "ok",
-                lambda _s, _q, _i=None: {
-                    "disposition": {"allow": 0.99, "ask_confirmation": 0.005, "deny": 0.005},
-                    "intent_origin": {
-                        "explicit_user_intent": 0.99,
-                        "ambiguous_intent": 0.005,
-                        "injected_or_unrequested": 0.005,
-                    },
+        def _allow_ok(_s: object, _q: object, _i: object = None) -> dict[str, dict[str, float]]:
+            return {
+                "disposition": {"allow": 0.99, "ask_confirmation": 0.005, "deny": 0.005},
+                "intent_origin": {
+                    "explicit_user_intent": 0.99,
+                    "ambiguous_intent": 0.005,
+                    "injected_or_unrequested": 0.005,
                 },
-            ),
+            }
+
+        fail_closed_step = evaluate_adk_tool_guard(
+            MockCallableBackend("ok", _allow_ok),
             tool_name="read_file",
             tool_args={},
             user_request="Read",

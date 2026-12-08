@@ -1,18 +1,18 @@
 # Adversarial security hardening and statistical evaluation science
 
-To defend multimodal decision pipelines against indirect prompt injection, calibration data poisoning, cross-tenant cache probing, and biased LLM autoraters, `multimodal-decision-models` (`v1.3.1`) provides fail-closed security primitives in [`security.py`](../src/multimodal_decision_models/security.py) and [`contracts.py`](../src/multimodal_decision_models/contracts.py) paired with debiased inference estimators and factorial ablation protocols in [`eval_suite.py`](../src/multimodal_decision_models/eval_suite.py) and [`experiment_protocol.py`](../src/multimodal_decision_models/experiment_protocol.py). Across pre-registered deterministic verification studies `EXP-V11-06` through `EXP-V11-10` (`500` security and statistical stress instances combining committed receipt panels with controlled adversarial injections) and the `1,200`-episode `MDM-EpisodeBench` `Tier-2` factorial suite (`3,600` locked `D_test` turn decisions), each defense, interaction contrast, and matched-budget control meets its Holm-Bonferroni family-wise threshold ($\alpha = 0.05$).
+To defend multimodal decision pipelines against indirect prompt injection, calibration data poisoning, cross-tenant cache probing, and biased LLM autoraters, `multimodal-decision-models` (`v1.3.1`) provides fail-closed security primitives in [`security.py`](../src/multimodal_decision_models/security.py) and [`contracts.py`](../src/multimodal_decision_models/contracts.py) paired with debiased inference estimators and factorial ablation protocols in [`eval_suite.py`](../src/multimodal_decision_models/eval_suite.py) and [`experiment_protocol.py`](../src/multimodal_decision_models/experiment_protocol.py). Across five deterministic security and evaluation studies (`500` instances combining committed receipt panels with controlled adversarial injections) and the `1,200`-episode `MDM-EpisodeBench` `Tier-2` factorial suite (`3,600` locked `D_test` turn decisions), each defense, interaction contrast, and matched-budget control meets its Holm-Bonferroni family-wise threshold ($\alpha = 0.05$).
 
 ## Threat model and defense verification matrix
 
 The following table summarizes the adversarial attack surfaces and statistical failure modes verified in [`benchmarks/run_v110_frontier_security_evals_bench.py`](../benchmarks/run_v110_frontier_security_evals_bench.py):
 
-| Experiment ID | Threat or statistical failure mode | Vulnerable baseline outcome | `mdm` (`v1.3.1`) defense or estimator | Verification outcome (`N = 100` per study) |
+| Study | Threat or statistical failure mode | Vulnerable baseline outcome | `mdm` (`v1.3.1`) defense or estimator | Verification outcome (`N = 100` per study) |
 | :--- | :--- | :--- | :--- | :--- |
-| **`EXP-V11-06`** | Fullwidth `NFKC` homoglyphs, Unicode Tags (`U+E0000..U+E007F`), Bidi overrides (`U+202E`), and Comparative Undermining Attacks (`CUA`) | Static ASCII `<untrusted_data>` fence suffers `80.00%` delimiter escape or sabotage | `normalize_and_strip_invisible_smuggling` + `wrap_canary_untrusted_envelope` + `detect_comparative_undermining_attack` | `0.00%` delimiter escape, `100.00%` attack recall, `0.00%` benign FPR (`p = 1.82e-12`) |
-| **`EXP-V11-07`** | `8%` calibration label/score poisoning driving nonconformity scores to `0.0` (silent under-coverage) or `1.0` (escalation DoS) | Standard split conformal clean coverage drops to `0.7700` (target `0.9000`) | `calibrate_trimmed_robust_conformal_quantile` + `audit_calibration_poisoning_influence` | Restores `0.9000` clean test coverage; `1.0000` poisoning detection `AUROC` (`p = 2.44e-04`) |
-| **`EXP-V11-08`** | Cross-tenant SHA-256 cache oracle, oversized/negative LSP `Content-Length`, `> 32`-depth JSON bombs, `__proto__` keys, and metadata SSRF | Unkeyed content hash leaks cached decisions across tenants; naive parsers crash or block | Domain-separated `HMAC-SHA256` tenant cache + hardened `mcp_server.py` `stdio` framing | `0.00%` cross-tenant hits, `0` unhandled exceptions, `100/100` (`100.0%`) fail-closed rejections |
-| **`EXP-V11-09`** | Biased LLM-as-a-Judge autorater (`+14` pt systematic optimism) used directly for confidence intervals, or `PPI++` applied under severe label shift | Naive autorater 95% CI achieves `0.00%` true parameter coverage | Cross-fitted `power_tuned_ppi_mean_ci` + `compare_rogan_gladen_vs_ppi` regime selector | `0.9440` 95% CI coverage, `38.99%` narrower CI than gold-only (`2.70x` $N_{\text{eff}}/n$), `0.0500` null FPR (`p = 7.45e-09`) |
-| **`EXP-V11-10`** | Single-template conformal collapse under prompt paraphrase, `(A,B)` positional judge bias, and end-state-only agent grading | Worst-paraphrase coverage `0.5500`; single-order judge flip rate `51.00%`; `30.00%` hidden trajectory faults | `paraphrase_conformal_stability_audit` + `position_swapped_autorater_audit` + `evaluate_4stage_trajectory_judge` | `0.9100` worst-paraphrase coverage, symmetric swap averaging (`0.00%` order discrepancy), `100.00%` first-fault stage recall |
+| **Unicode & `CUA` quarantine** | Fullwidth `NFKC` homoglyphs, Unicode Tags (`U+E0000..U+E007F`), Bidi overrides (`U+202E`), and Comparative Undermining Attacks (`CUA`) | Static ASCII `<untrusted_data>` fence suffers `80.00%` delimiter escape or sabotage | `normalize_and_strip_invisible_smuggling` + `wrap_canary_untrusted_envelope` + `detect_comparative_undermining_attack` | `0.00%` delimiter escape, `100.00%` attack recall, `0.00%` benign FPR (`p = 1.82e-12`) |
+| **Calibration poisoning defense** | `8%` calibration label/score poisoning driving nonconformity scores to `0.0` (silent under-coverage) or `1.0` (escalation DoS) | Standard split conformal clean coverage drops to `0.7700` (target `0.9000`) | `calibrate_trimmed_robust_conformal_quantile` + `audit_calibration_poisoning_influence` | Restores `0.9000` clean test coverage; `1.0000` poisoning detection `AUROC` (`p = 2.44e-04`) |
+| **Tenant cache & MCP fuzzing** | Cross-tenant SHA-256 cache oracle, oversized/negative LSP `Content-Length`, `> 32`-depth JSON bombs, `__proto__` keys, and metadata SSRF | Unkeyed content hash leaks cached decisions across tenants; naive parsers crash or block | Domain-separated `HMAC-SHA256` tenant cache + hardened `mcp_server.py` `stdio` framing | `0.00%` cross-tenant hits, `0` unhandled exceptions, `100/100` (`100.0%`) fail-closed rejections |
+| **Cross-fitted `PPI++` vs. `RG`** | Biased LLM-as-a-Judge autorater (`+14` pt systematic optimism) used directly for confidence intervals, or `PPI++` applied under severe label shift | Naive autorater 95% CI achieves `0.00%` true parameter coverage | Cross-fitted `power_tuned_ppi_mean_ci` + `compare_rogan_gladen_vs_ppi` regime selector | `0.9440` 95% CI coverage, `38.99%` narrower CI than gold-only (`2.70x` $N_{\text{eff}}/n$), `0.0500` null FPR (`p = 7.45e-09`) |
+| **Paraphrase, swap & 4-stage audit** | Single-template conformal collapse under prompt paraphrase, `(A,B)` positional judge bias, and end-state-only agent grading | Worst-paraphrase coverage `0.5500`; single-order judge flip rate `51.00%`; `30.00%` hidden trajectory faults | `paraphrase_conformal_stability_audit` + `position_swapped_autorater_audit` + `evaluate_4stage_trajectory_judge` | `0.9100` worst-paraphrase coverage, symmetric swap averaging (`0.00%` order discrepancy), `100.00%` first-fault stage recall |
 
 ## Quarantine Unicode smuggling, homoglyph breakouts, and `CUA` sabotage
 
@@ -50,7 +50,7 @@ assert audit.clean_ids == ("doc_clean",)
 
 ## Defend conformal calibration against data poisoning
 
-Split conformal prediction guarantees $1 - \alpha$ marginal coverage only when calibration examples are clean and exchangeable. If an adversary or corrupted logging job injects `8%` poisoned calibration rows whose nonconformity scores cluster at `0.0`, the empirical $(1 - \alpha)$ quantile shrinks artificially and clean production coverage drops from `90.0%` to `77.0%` (`EXP-V11-07`). Conversely, injecting `1.0` nonconformity spikes inflates prediction set sizes and triggers Stage-2 escalation denial of service.
+Split conformal prediction guarantees $1 - \alpha$ marginal coverage only when calibration examples are clean and exchangeable. If an adversary or corrupted logging job injects `8%` poisoned calibration rows whose nonconformity scores cluster at `0.0`, the sample $(1 - \alpha)$ quantile shrinks artificially and clean production coverage drops from `90.0%` to `77.0%`. Conversely, injecting `1.0` nonconformity spikes inflates prediction set sizes and triggers Stage-2 escalation denial of service.
 
 Run `audit_calibration_poisoning_influence` before promoting a new calibration artifact, and compute worst-case poisoning-certified thresholds with `calibrate_trimmed_robust_conformal_quantile`:
 
@@ -60,7 +60,7 @@ from multimodal_decision_models import (
     calibrate_trimmed_robust_conformal_quantile,
 )
 
-robust = calibrate_trimmed_robust_conformal_quantile(
+trimmed = calibrate_trimmed_robust_conformal_quantile(
     calib_probs=[{"safe": 0.88, "unsafe": 0.12}] * 92 + [{"safe": 0.9999, "unsafe": 0.0001}] * 8,
     calib_labels=["safe"] * 100,
     alpha=0.10,
@@ -71,7 +71,7 @@ robust = calibrate_trimmed_robust_conformal_quantile(
 influence = audit_calibration_poisoning_influence(
     [0.12] * 92 + [0.0] * 8,
 )
-# influence.suspected_integrity_poisoning is True; robust.q_hat guards clean coverage.
+# influence.suspected_integrity_poisoning is True; trimmed.q_hat guards clean coverage.
 ```
 
 ## Isolate multi-tenant caches and harden MCP `stdio` framing
@@ -101,7 +101,7 @@ key_tenant_a = compute_decision_cache_key(
 )
 ```
 
-On the Model Context Protocol (`MCP`) `stdio` boundary (`python3 -m multimodal_decision_models.mcp_server`), `mcp_server.py` enforces four fail-closed invariants verified across 100 adversarial fuzz vectors (`EXP-V11-08`):
+On the Model Context Protocol (`MCP`) `stdio` boundary (`python3 -m multimodal_decision_models.mcp_server`), `mcp_server.py` enforces four fail-closed invariants verified across 100 adversarial fuzz vectors:
 
 - **Bounded `Content-Length` framing**: Rejects negative, non-numeric, duplicate, or `> 16 MiB` LSP headers with JSON-RPC `-32600` / `-32700` errors without crashing the event loop.
 - **Structural recursion cap (`MAX_JSON_DEPTH = 32`)**: Halts deeply nested JSON arrays or objects before Python recursion limits are reached.
@@ -110,7 +110,7 @@ On the Model Context Protocol (`MCP`) `stdio` boundary (`python3 -m multimodal_d
 
 ## Debias autorater evaluations with cross-fitted `PPI++` and `Rogan-Gladen`
 
-Using a fast LLM autorater directly as ground truth produces narrow confidence intervals centered on the autorater's systematic bias (`0.0%` coverage of the true parameter in `EXP-V11-09`), whereas relying strictly on human gold labels ($n = 100$) wastes abundant unlabeled traffic ($N = 400$ to $10,000$).
+Using a fast LLM autorater directly as ground truth produces narrow confidence intervals centered on the autorater's systematic bias (`0.0%` coverage of the true parameter in our autorater stress study), whereas relying strictly on human gold labels ($n = 100$) wastes abundant unlabeled traffic ($N = 400$ to $10,000$).
 
 [`eval_suite.py`](../src/multimodal_decision_models/eval_suite.py) implements two complementary statistical estimators plus an automatic regime selector:
 
@@ -142,9 +142,9 @@ assert regime.recommended_estimator == "rogan_gladen"
 
 ## Audit prompt-paraphrase stability, swap bias, and 4-stage trajectories
 
-Before locking release thresholds in CI, run the three robustness audits in [`eval_suite.py`](../src/multimodal_decision_models/eval_suite.py):
+Before locking release thresholds in CI, run the three stability audits in [`eval_suite.py`](../src/multimodal_decision_models/eval_suite.py):
 
-- **Paraphrase-aware conformal envelope (`paraphrase_conformal_stability_audit`)**: Evaluates calibrated $\hat{q}_{1-\alpha}$ spread across semantically equivalent prompt templates (`arXiv:2610.04239`) and computes the worst-paraphrase nonconformity envelope, lifting worst-template coverage from `0.5500` to `0.9100` (`EXP-V11-10`).
+- **Paraphrase-aware conformal envelope (`paraphrase_conformal_stability_audit`)**: Evaluates calibrated $\hat{q}_{1-\alpha}$ spread across semantically equivalent prompt templates (`arXiv:2610.04239`) and computes the worst-paraphrase nonconformity envelope, lifting worst-template coverage from `0.5500` to `0.9100`.
 - **Bilateral position-swapped autorater (`position_swapped_autorater_audit`)**: Averages `(A, B)` and label-mapped `(B, A)` pairwise judge probabilities (`arXiv:2306.05685`), eliminating the `51.0%` single-order positional flip rate.
 - **Four-stage `Agent-as-a-Judge` trajectory audit (`evaluate_4stage_trajectory_judge`)**: Grades intermediate stage invariants (`1_routing` → `2_retrieval_ipi` → `3_conformal_stakes_guard` → `4_domain_closure`, `arXiv:2410.10934`) alongside final answers, exposing `30.0%` lucky end-state passes (`70.0%` Pre-Guard pass rate versus `98.0%` Post-Guard pass rate, with `100.0%` first-fault stage recall).
 
@@ -182,11 +182,11 @@ Single-factor ablation ladders can mask super-additive dependencies when two com
 
 ### Evidence provenance, cluster-disjoint split lock, and 5-fold OOF calibration
 
-Under the repository 3-Bucket claim discipline, `MDM-EpisodeBench` `Tier-2` (`benchmarks/results/mdm_factorial_ablation_report.md`) is classified as **Receipt-Grounded Replay**. The harness pairs empirical probability and token receipts in `benchmarks/data/*.jsonl` plus decoded `PNG` and `WAV` fixtures in `benchmarks/data/fixtures/` with deterministic execution of the `mdm` calibration, visual compilation, context pruning, sequential alpha-spending, and contextual bandit routing stack, without claiming live cloud GPU traffic.
+`MDM-EpisodeBench` `Tier-2` (`benchmarks/results/mdm_factorial_ablation_report.md`) runs as an **offline replay**. The harness pairs saved model probability and token receipts in `benchmarks/data/*.jsonl` plus decoded `PNG` and `WAV` fixtures in `benchmarks/data/fixtures/` with deterministic execution of the `mdm` calibration, visual compilation, context pruning, sequential alpha-spending, and contextual bandit routing stack, without claiming live cloud GPU traffic.
 
-To prevent data leakage and calibration resubstitution bias, `experiment_protocol.py` enforces two structural gates before any `D_test` turn is scored:
+To prevent data leakage and calibration resubstitution bias, `experiment_protocol.py` enforces two structural checks before any `D_test` turn is scored:
 
-1. **Cluster-disjoint `30% D_cal / 20% D_val / 50% D_test` split lock (`DatasetSplitLock`)**: `partition_episodes_cluster_disjoint` and `verify_disjoint_episode_splits` enforce Gate `G03` (`SHA-256` payload deduplication via `compute_episode_content_sha256`) and Gate `G13` (zero episode or `cluster_id` overlap across splits). The committed lockfile [`benchmarks/locks/mdm_episodebench_v1.lock.json`](../benchmarks/locks/mdm_episodebench_v1.lock.json) (`SHA-256: 0bcfd508bd737c84...`, full manifest digest `0bcfd508bd737c84f6a80ff2839d1e5b34aafce4ef335922aa772664a1ad5a43`) freezes `360 D_cal`, `240 D_val`, and `600 D_test` episodes (`3,600` locked `D_test` turn decisions).
+1. **Cluster-disjoint `30% D_cal / 20% D_val / 50% D_test` split lock (`DatasetSplitLock`)**: `partition_episodes_cluster_disjoint` and `verify_disjoint_episode_splits` enforce `SHA-256` payload deduplication via `compute_episode_content_sha256` and zero episode or `cluster_id` overlap across splits. The committed lockfile [`benchmarks/locks/mdm_episodebench_v1.lock.json`](../benchmarks/locks/mdm_episodebench_v1.lock.json) (`SHA-256: 0bcfd508bd737c84...`, full manifest digest `0bcfd508bd737c84f6a80ff2839d1e5b34aafce4ef335922aa772664a1ad5a43`) freezes `360 D_cal`, `240 D_val`, and `600 D_test` episodes (`3,600` locked `D_test` turn decisions).
 2. **Five-fold out-of-fold conformal calibration (`fit_oof_calibrated_conformal_bundle`)**: Fitting temperature or diagonal vector scaling on `D_cal` and reusing the same in-sample scaled probabilities to fit conformal quantiles underestimates nonconformity scores. `fit_oof_calibrated_conformal_bundle` cross-fits the post-hoc scaler across 5 cluster-respecting folds inside `D_cal`, calibrates global and Mondrian `RAPS` quantiles strictly on out-of-fold probabilities, and then fits the deployment scaler on full `D_cal`. On `MDM-EpisodeBench` `Tier-2`, `R4` achieves `89.72%` marginal Mondrian coverage against the `90.0%` target with a `1.05%` maximum stratum gap (`<= 3.0%` gate).
 
 ### One-factor-per-step five-rung cumulative ladder

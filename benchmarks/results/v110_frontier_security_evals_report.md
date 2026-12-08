@@ -1,4 +1,4 @@
-# MDM `v1.1.0` Pre-Registered Security and Evaluation Verification Report
+# MDM `v1.1.0` Security and Evaluation Verification Report
 
 This deterministic verification suite combines committed receipt panels with controlled stress injections (synthetic peer sycophancy, adversarial IPI/CUA payloads, cache isolation probes, and trajectory fault traces) to test every `v1.1.0` statistical and security contract end to end.
 

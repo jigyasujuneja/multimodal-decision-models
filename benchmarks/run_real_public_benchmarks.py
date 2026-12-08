@@ -55,32 +55,7 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from multimodal_decision_models import (  # noqa: E402
-    LogprobAlignmentError,
-    OpenAILogprobBackend,
-    UNIVERSAL_256_DECISION_CODES,
-    acceptable_set_accuracy,
-    adaptive_calibration_error,
-    brier_murphy_decomposition,
-    brier_score_multiclass,
-    build_extended_255_code_bijection,
-    calibrate_conformal_quantile,
-    calibrate_mondrian_conformal_quantiles,
-    calibrate_multislot_joint_conformal,
-    conformal_prediction_set,
-    evaluate_trigger_guard_utility,
-    expected_calibration_error,
-    fit_temperature_scaling,
-    fit_trajectory_delegation_threshold,
-    holm_bonferroni_adjust,
-    mondrian_conformal_prediction_set,
-    multislot_joint_conformal_sets,
-    negative_log_likelihood,
-    paired_mcnemar_test,
-    reasoning_to_readout_distillation_loss,
-    selective_teacher_brier_sft_loss,
-    tango_paired_non_inferiority_test,
-)
+from multimodal_decision_models import LogprobAlignmentError, OpenAILogprobBackend, UNIVERSAL_256_DECISION_CODES, acceptable_set_accuracy, adaptive_calibration_error, brier_murphy_decomposition, brier_score_multiclass, build_extended_255_code_bijection, calibrate_conformal_quantile, calibrate_mondrian_conformal_quantiles, calibrate_multislot_joint_conformal, conformal_prediction_set, evaluate_trigger_guard_utility, expected_calibration_error, fit_temperature_scaling, fit_trajectory_delegation_threshold, holm_bonferroni_adjust, mondrian_conformal_prediction_set, multislot_joint_conformal_sets, negative_log_likelihood, paired_mcnemar_test, reasoning_to_readout_distillation_loss, selective_teacher_brier_sft_loss, tango_paired_non_inferiority_test  # noqa: E402
 
 REAL_MODELS: tuple[str, ...] = (
     "deem-4b",
@@ -419,7 +394,7 @@ def run_experiment_b_reasoning_to_readout_distillation(
                     golds = []
                     kl_sum = 0.0
                     for r in sub_cal:
-                        res = reasoning_to_readout_distillation_loss(
+                        distill_result = reasoning_to_readout_distillation_loss(
                             teacher_probs=r["qwen27b_clean_readout"],
                             student_probs=r["kev4b_student_anchor"],
                             base_anchor_probs=r["kev4b_student_anchor"],
@@ -430,9 +405,9 @@ def run_experiment_b_reasoning_to_readout_distillation(
                             teacher_temperature=t_teach,
                             anchor_temperature=t_anc,
                         )
-                        posts.append(res.distilled_posterior)
+                        posts.append(distill_result.distilled_posterior)
                         golds.append(str(r["gold"]))
-                        kl_sum += kl_divergence(r["gold_soft_distribution"], res.distilled_posterior)
+                        kl_sum += kl_divergence(r["gold_soft_distribution"], distill_result.distilled_posterior)
                     brier = brier_score_multiclass(posts, golds)
                     obj = brier + 0.15 * (kl_sum / float(len(sub_cal)))
                     if obj < best_obj:
@@ -479,7 +454,7 @@ def run_experiment_b_reasoning_to_readout_distillation(
         r = rows[i]
         pt = str(r["primitive"])
         cfg = best_cfg[pt]
-        res = reasoning_to_readout_distillation_loss(
+        distill_result = reasoning_to_readout_distillation_loss(
             teacher_probs=r["qwen27b_clean_readout"],
             student_probs=r["kev4b_student_anchor"],
             base_anchor_probs=r["kev4b_student_anchor"],
@@ -490,8 +465,8 @@ def run_experiment_b_reasoning_to_readout_distillation(
             teacher_temperature=cfg["teacher_temperature"],
             anchor_temperature=cfg["anchor_temperature"],
         )
-        distilled_test.append(res.distilled_posterior)
-        eq12_losses.append(res.total_loss)
+        distilled_test.append(distill_result.distilled_posterior)
+        eq12_losses.append(distill_result.total_loss)
 
     return {
         "n_total_questions": n,

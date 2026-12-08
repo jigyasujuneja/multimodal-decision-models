@@ -1356,7 +1356,7 @@ def estimate_saerens_em_prior_logits(
 ) -> SaerensEMPriorResult:
     """Estimate target-domain class priors via damped Saerens et al. (2002) EM with K-guard.
 
-    Empirical label-shift evaluation demonstrated two regimes:
+    Label-shift evaluation showed two regimes:
       1. Binary suites (`K == 2`): 5-step damped EM (`lambda = 0.70`) combined with
          `gate_mode="hesitant"` (`w = 1.00`) cuts Brier score by `-19.5%` to `-41.9%` under `5%`
          and `90%` prevalence shifts with zero adversarial AUROC loss (`+0.0005`).

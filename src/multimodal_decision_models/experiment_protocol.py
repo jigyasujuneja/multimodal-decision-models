@@ -176,7 +176,7 @@ def build_loo_knockouts() -> dict[str, FactorialConfig]:
 
 
 def build_non_adjacent_pairwise_synergies() -> dict[str, FactorialConfig]:
-    """Build non-adjacent pairwise synergy configurations (1010, 1001, 0110, 0101, 0011)."""
+    """Build non-adjacent pairwise interaction configurations (1010, 1001, 0110, 0101, 0011)."""
     return {
         "SYN_CK": FactorialConfig.from_bit_code("1010"),
         "SYN_CP": FactorialConfig.from_bit_code("1001"),
@@ -200,7 +200,7 @@ def build_full_factorial_cube() -> tuple[FactorialConfig, ...]:
 
 
 def compute_episode_content_sha256(payload: Mapping[str, object] | str | bytes) -> str:
-    """Compute a canonical SHA-256 hex digest for an episode payload (Gate G03)."""
+    """Compute a canonical SHA-256 hex digest for an episode payload."""
     if isinstance(payload, bytes):
         raw_bytes = payload
     elif isinstance(payload, str):
@@ -248,7 +248,7 @@ class EpisodeSplitRecord:
 
 
 def verify_disjoint_episode_splits(records: Sequence[EpisodeSplitRecord]) -> dict[str, int]:
-    """Verify Gate G03 (SHA-256 dedup) and Gate G13 (episode + cluster disjointness) across splits.
+    """Verify SHA-256 content deduplication and episode/cluster disjointness across splits.
 
     Args:
         records: Sequence of assigned ``EpisodeSplitRecord`` instances.
@@ -344,7 +344,7 @@ class DatasetSplitLock:
         return tuple(rec for rec in self.records if rec.split == split)
 
     def verify(self, live_records: Sequence[EpisodeSplitRecord] | None = None) -> dict[str, int]:
-        """Verify internal G03/G13 disjointness, manifest SHA-256, and optional live corpus match.
+        """Verify split disjointness, manifest SHA-256, and optional live corpus match.
 
         Args:
             live_records: Optional live episode records to verify against this committed lockfile.
@@ -490,8 +490,8 @@ def partition_episodes_cluster_disjoint(
         benchmark_id: Canonical benchmark identifier stored in the lockfile.
         version: Manifest schema/corpus version string.
         seed_key: Deterministic HMAC key governing cluster ordering.
-        deduplicate_sha256: When True, drops duplicate content_sha256 records deterministically
-            (Gate G03); when False, raises ``SchemaContractViolationError`` on duplicate hashes.
+        deduplicate_sha256: When True, drops duplicate content_sha256 records deterministically;
+            when False, raises ``SchemaContractViolationError`` on duplicate hashes.
 
     Returns:
         Verified ``DatasetSplitLock`` instance.

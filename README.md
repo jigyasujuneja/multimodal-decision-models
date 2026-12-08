@@ -71,7 +71,7 @@ orchestrator = CascadeDecisionOrchestrator(
 Evaluation ladder:
 
 1. **Offline fixtures (USD 0):** `PYTHONPATH=src python3 -m unittest discover -s tests -q`, `go test -race ./pkg/mdm/...`, and `python3 scripts/docs_link_check.py`.
-2. **Smoke check (USD 0 local, then small live batch):** run `PYTHONPATH=src python3 examples/how_i_ai_workflows.py` or `python3 -m multimodal_decision_models.mcp_server`, then probe a small live endpoint slice.
+2. **Smoke check (USD 0 local, then small API batch):** run `PYTHONPATH=src python3 examples/how_i_ai_workflows.py` or `python3 -m multimodal_decision_models.mcp_server`, then probe a small live endpoint slice.
 3. **Full offline replays:** run `PYTHONPATH=src python3 benchmarks/run_multimodel_benchmark.py` and the suite in [`benchmarks/README.md`](benchmarks/README.md).
 
 ## Supported backends
@@ -86,7 +86,7 @@ Every backend implements the same `DecisionQuestion` contract with zero uniform 
 
 ## Benchmark results
 
-Single-model rows reflect locked endpoint receipts (`measured`); cascade and pruning rows run deterministic offline out-of-fold splits (`replay`). Full tables, confidence intervals, and the 1,200-episode `MDM-EpisodeBench` `Receipt-Grounded Replay` (`experiment_protocol.py`: 62.33% episode success, 84.3% lower spend vs. generative ceiling) live in [`benchmarks/README.md`](benchmarks/README.md) and [`docs/metrics.yaml`](docs/metrics.yaml).
+Single-model rows reflect saved endpoint receipts (`measured`); cascade and pruning rows run deterministic offline out-of-fold splits (`replay`). Full tables, confidence intervals, and the 1,200-episode `MDM-EpisodeBench` offline replay (`experiment_protocol.py`: 62.33% episode success, 84.3% lower spend vs. generative ceiling) live in [`benchmarks/README.md`](benchmarks/README.md) and [`docs/metrics.yaml`](docs/metrics.yaml).
 
 ### Classification and calibration
 
@@ -119,18 +119,18 @@ Takeaway: computing entropy and conformal sets before prior fusion keeps uncerta
 
 Verified directly against `deploy/terraform/*.tf` and `src/multimodal_decision_models/`:
 
-| Status bucket | Components and verified defaults |
+| Deployment status | Components and verified defaults |
 | :--- | :--- |
 | Live in Terraform and code | Digest-pinned Cloud Run v2 orchestrator (`region` default `us-central1`, 180s timeout, `INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER`), versioned GCS calibration bucket with public access prevention, Artifact Registry, IAM blocking `allUsers` and `allAuthenticatedUsers`, 6 Cloud Logging funnel metrics, and a Monitoring dashboard. |
 | Feature-flagged or optional in Terraform | GPU Vertex AI `/v1/systemone` endpoint (`enable_vertex_systemone_endpoint = false` default; `g2-standard-8`, 1 `NVIDIA_L4`), Secret Manager key mount (`upstream_api_key_secret_id = ""`), bucket CMEK (`kms_key_name = ""`), and Cloud Run invokers (`invoker_members = []`). |
 | Live API mode (needs endpoint and credentials) | `DgemSystemOneBackend`, `GeminiDecisionsBackend` (`x-goog-api-key`), `OpenAILogprobBackend`, `VertexGeminiBackend.from_ga_preset`, `BlackBoxSampledBackend`, and `VertexMultimodalEmbeddingAdapter`. |
-| Modeled or offline fixture | Python, Go, and TypeScript unit tests, `dgem-catalog` MCP `stdio` server on local payloads, `MDM-EpisodeBench` `Tier-2` `Receipt-Grounded Replay` (`experiment_protocol.py`), and zero-RNG scripts under `benchmarks/`. |
+| Modeled or offline fixture | Python, Go, and TypeScript unit tests, `dgem-catalog` MCP `stdio` server on local payloads, `MDM-EpisodeBench` `Tier-2` offline replay (`experiment_protocol.py`), and deterministic offline scripts under `benchmarks/`. |
 
 ## Limitations
 
 * **Finite option sets only:** calibration and conformal sets require closed candidate lists (plus an abstention option for open-world inputs), not open-ended generation.
 * **Calibration drift:** split conformal bounds assume exchangeability; under subgroup imbalance or label shift, recalibrate or enable Mondrian, weighted conformal, `SLD`, or online `BC-ACI`.
-* **Replay versus live traffic:** cascade, pruning, and `MDM-EpisodeBench` numbers replay locked receipts instead of live cloud GPU traffic; verify latency and error rates on your own endpoints.
+* **Replay versus live traffic:** cascade, pruning, and `MDM-EpisodeBench` numbers replay saved model outputs instead of live cloud GPU traffic; verify latency and error rates on your own endpoints.
 * **Escalation latency:** multi-draw verifiers add tail latency (8,577.8 ms mean on the Multi-Task `M = 3` cascade at 14.0% escalation), so tune thresholds to match service budgets.
 
 ## Documentation index

@@ -27,7 +27,7 @@
   <rect x="0.75" y="0.75" width="918.5" height="296.5" rx="14" fill="#F8FAFD" stroke="#DADCE0" stroke-width="1.5"/>
   <rect x="1.5" y="1.5" width="917" height="295" rx="13.5" fill="url(#fig02-grid)"/>
   <text x="24" y="32" font-size="15.5" font-weight="700" fill="#1F1F1F">Figure 2. Where the model ends and the decision harness begins</text>
-  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">Weights stay stateless and swappable; risk control, calibration, and fencing live outside</text>
+  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">Weights stay stateless and swappable; risk control, calibration, and fencing stay outside</text>
   <rect x="796.4" y="16" width="101.6" height="22" rx="11" fill="#F0F4F9" stroke="#DADCE0" stroke-width="1"/>
   <text x="847.2" y="30.5" font-size="10" font-weight="600" fill="#444746" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Architecture</text>
   <line x1="24" y1="62" x2="896" y2="62" stroke="#DADCE0" stroke-width="1"/>
@@ -63,5 +63,5 @@
   <text x="772.0" y="217.4" font-size="9.8" font-weight="600" fill="#3730A3" text-anchor="middle">Gate</text>
   <rect x="810.6666666666666" y="200" width="65.33333333333333" height="28" rx="14.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.1"/>
   <text x="843.3" y="217.4" font-size="9.8" font-weight="600" fill="#B3261E" text-anchor="middle">Guard</text>
-  <text x="460" y="278" font-size="11.5" font-weight="500" fill="#444746" text-anchor="middle">Separating weights from policy lets one calibration and risk contract span five inference paradigms.</text>
+  <text x="460" y="278" font-size="11.5" font-weight="500" fill="#444746" text-anchor="middle">Separating weights from policy lets one calibration and risk contract span five model backends.</text>
 </svg>

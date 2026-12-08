@@ -73,7 +73,7 @@ class TestMultiModelBenchmarkSuite(unittest.TestCase):
         mod = _load_benchmark_module()
         json_text = BENCH_RESULTS_JSON.read_text(encoding="utf-8")
         md_text = BENCH_REPORT_MD.read_text(encoding="utf-8")
-        mod.verify_artifact_hygiene_and_antislop(json_text, md_text)
+        mod.verify_artifact_hygiene(json_text, md_text)
 
         payload = json.loads(json_text)
         self.assertGreaterEqual(payload["distinct_model_count"], 7)
@@ -152,11 +152,11 @@ class TestMultiModelBenchmarkSuite(unittest.TestCase):
         self.assertFalse(arms[1]["pareto_optimal"])
 
         with self.assertRaisesRegex(AssertionError, r"JSON summary contains non-finite float tokens"):
-            mod.verify_artifact_hygiene_and_antislop('{"x": NaN}', "# Clean\n")
+            mod.verify_artifact_hygiene('{"x": NaN}', "# Clean\n")
         with self.assertRaisesRegex(AssertionError, r"Markdown report contains forbidden em/en dash"):
-            mod.verify_artifact_hygiene_and_antislop('{"x": 1}', "# Bad \u2014 dash\n")
+            mod.verify_artifact_hygiene('{"x": 1}', "# Bad \u2014 dash\n")
         with self.assertRaisesRegex(AssertionError, r"Markdown report contains standalone horizontal rule"):
-            mod.verify_artifact_hygiene_and_antislop('{"x": 1}', "# Title\n---\nBody\n")
+            mod.verify_artifact_hygiene('{"x": 1}', "# Title\n---\nBody\n")
 
 
 if __name__ == "__main__":

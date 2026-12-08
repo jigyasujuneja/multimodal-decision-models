@@ -28,25 +28,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from benchmarks import run_real_public_benchmarks  # noqa: E402
-from multimodal_decision_models import (  # noqa: E402
-    HARNESS_DECISION_POINTS,
-    INTEGRATION_MODES,
-    MAX_EXTENDED_OPTIONS_PER_SLOT,
-    UNIVERSAL_256_DECISION_CODES,
-    DecisionQuestion,
-    LogprobAlignmentError,
-    OpenAILogprobBackend,
-    SchemaContractViolationError,
-    acceptable_set_accuracy,
-    build_extended_255_code_bijection,
-    estimate_saerens_em_prior_logits,
-    evaluate_trigger_guard_utility,
-    fit_trajectory_delegation_threshold,
-    holm_bonferroni_adjust,
-    reasoning_to_readout_distillation_loss,
-    selective_teacher_brier_sft_loss,
-    tango_paired_non_inferiority_test,
-)
+from multimodal_decision_models import HARNESS_DECISION_POINTS, INTEGRATION_MODES, MAX_EXTENDED_OPTIONS_PER_SLOT, UNIVERSAL_256_DECISION_CODES, DecisionQuestion, LogprobAlignmentError, OpenAILogprobBackend, SchemaContractViolationError, acceptable_set_accuracy, build_extended_255_code_bijection, estimate_saerens_em_prior_logits, evaluate_trigger_guard_utility, fit_trajectory_delegation_threshold, holm_bonferroni_adjust, reasoning_to_readout_distillation_loss, selective_teacher_brier_sft_loss, tango_paired_non_inferiority_test  # noqa: E402
 
 
 class TestV060RealPublicBenchmarksAndArxiv2610(unittest.TestCase):
@@ -172,7 +154,7 @@ class TestV060RealPublicBenchmarksAndArxiv2610(unittest.TestCase):
         self.assertEqual(recomputed_exp_b, committed["experiment_b_reasoning_to_readout_distillation"])
         self.assertEqual(recomputed_exp_c, committed["experiment_c_jev_agent_harness_and_agentdecisionbench"])
 
-        # Verify key empirical findings on real data
+        # Verify measured benchmark findings on real data
         ms = recomputed_s1["multislot_joint_conformal_5slot"]
         self.assertLess(ms["uncorrected_independent_coverage"], 0.70)
         self.assertGreaterEqual(ms["joint_max_score_coverage"], 0.90)

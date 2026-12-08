@@ -47,23 +47,7 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from multimodal_decision_models import (  # noqa: E402
-    ModelArmSpec,
-    PRMBranchNode,
-    brier_score_multiclass,
-    calibrate_conformal_quantile,
-    calibrate_correlated_ensemble_weights,
-    calibrate_prm_horizon_discount,
-    conformal_prediction_set,
-    covariance_discounted_logit_pool,
-    evaluate_online_bc_aci_stream,
-    evaluate_pareto_bandit_stream,
-    expected_calibration_error,
-    negative_log_likelihood,
-    normalized_entropy,
-    paired_mcnemar_test,
-    run_calibrated_prm_puct_search,
-)
+from multimodal_decision_models import ModelArmSpec, PRMBranchNode, brier_score_multiclass, calibrate_conformal_quantile, calibrate_correlated_ensemble_weights, calibrate_prm_horizon_discount, conformal_prediction_set, covariance_discounted_logit_pool, evaluate_online_bc_aci_stream, evaluate_pareto_bandit_stream, expected_calibration_error, negative_log_likelihood, normalized_entropy, paired_mcnemar_test, run_calibrated_prm_puct_search  # noqa: E402
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -675,7 +659,7 @@ def run_pillar4_correlated_ensemble_pooling_experiment(typed_rows: Sequence[Mapp
 
 
 def render_markdown_report(results: Mapping[str, Any]) -> str:
-    """Render a comprehensive Markdown report for the v0.7.0 Frontier GenAI Benchmark."""
+    """Render the Markdown report for the v0.7.0 Frontier GenAI Benchmark."""
     p1 = results["pillar1_online_bc_aci"]
     p2 = results["pillar2_primal_dual_pareto_bandit"]
     p3 = results["pillar3_calibrated_prm_puct_search"]

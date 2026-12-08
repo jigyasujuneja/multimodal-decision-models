@@ -44,23 +44,7 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from multimodal_decision_models import (  # noqa: E402
-    adaptive_calibration_error,
-    brier_murphy_decomposition,
-    brier_score_multiclass,
-    calibrate_conformal_quantile,
-    cluster_bootstrap_ci,
-    conformal_prediction_set,
-    expected_calibration_error,
-    fit_temperature_scaling,
-    fit_vector_scaling,
-    macro_f1_score,
-    ndcg_at_k,
-    negative_log_likelihood,
-    normalized_entropy,
-    paired_mcnemar_test,
-    selective_risk_coverage_aurc,
-)
+from multimodal_decision_models import adaptive_calibration_error, brier_murphy_decomposition, brier_score_multiclass, calibrate_conformal_quantile, cluster_bootstrap_ci, conformal_prediction_set, expected_calibration_error, fit_temperature_scaling, fit_vector_scaling, macro_f1_score, ndcg_at_k, negative_log_likelihood, normalized_entropy, paired_mcnemar_test, selective_risk_coverage_aurc  # noqa: E402
 
 CLOSED_SET_ABSTAIN_KEYS: frozenset[str] = frozenset(
     {"none", "none_of_the_above", "none_visible", "oos", "abstain"}
@@ -278,7 +262,7 @@ def evaluate_oof_conformal(
         for i in range(n):
             if (i % num_folds) != fold:
                 continue
-            res = conformal_prediction_set(
+            conformal_result = conformal_prediction_set(
                 probs_list[i],
                 cal.q_hat,
                 method="raps",
@@ -287,10 +271,10 @@ def evaluate_oof_conformal(
                 randomized=False,
                 abstain_keys=CLOSED_SET_ABSTAIN_KEYS,
             )
-            if golds[i] in res.prediction_set:
+            if golds[i] in conformal_result.prediction_set:
                 covered += 1
-            total_size += len(res.prediction_set)
-            if res.singleton:
+            total_size += len(conformal_result.prediction_set)
+            if conformal_result.singleton:
                 singletons += 1
 
     mean_q = (sum(q_hats) / float(len(q_hats))) if q_hats else 1.0
@@ -772,7 +756,7 @@ def render_markdown_report(summary: Mapping[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def verify_artifact_hygiene_and_antislop(json_text: str, md_text: str) -> None:
+def verify_artifact_hygiene(json_text: str, md_text: str) -> None:
     """Self-audit generated JSON and Markdown artifacts for numeric validity and formatting."""
     if "NaN" in json_text or "Infinity" in json_text:
         raise AssertionError("JSON summary contains non-finite float tokens")
@@ -818,7 +802,7 @@ def run_benchmark(data_dir: Path, output_json: Path, output_md: Path) -> dict[st
 
     json_text = json.dumps(results_payload, indent=2, sort_keys=True, allow_nan=False) + "\n"
     md_text = render_markdown_report(results_payload)
-    verify_artifact_hygiene_and_antislop(json_text, md_text)
+    verify_artifact_hygiene(json_text, md_text)
 
     output_json.parent.mkdir(parents=True, exist_ok=True)
     output_md.parent.mkdir(parents=True, exist_ok=True)

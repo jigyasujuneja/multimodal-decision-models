@@ -1,6 +1,6 @@
 # MDM Five-Rung & 2^4 Factorial Ablation Benchmark Report
 
-- **Evidence Bucket (3-Bucket Claim Discipline)**: **Receipt-Grounded Replay** (real empirical model probability/token receipts in `benchmarks/data/*.jsonl` + real decoded PNG/WAV fixtures in `benchmarks/data/fixtures/`, paired with live deterministic execution of MDM calibration, 5-fold OOF Mondrian/RAPS conformal prediction, dual-buffer visual compilation, submodular keyframe selection, untrusted ASR fencing, context knapsack pruning, polynomial alpha-spending, NEVC loop gating, and primal-dual Pareto contextual bandit routing; zero live cloud GPU traffic claimed).
+- **Evaluation Mode**: **Offline Receipt Replay** (saved model probability/token receipts in `benchmarks/data/*.jsonl` + decoded PNG/WAV fixtures in `benchmarks/data/fixtures/`, paired with deterministic execution of MDM calibration, 5-fold OOF Mondrian/RAPS conformal prediction, dual-buffer visual compilation, submodular keyframe selection, untrusted ASR fencing, context knapsack pruning, polynomial alpha-spending, NEVC loop gating, and primal-dual Pareto contextual bandit routing; zero live cloud GPU traffic claimed).
 - **Primary Headline Tier**: `tier2` (`360 D_cal` / `240 D_val` / `600 D_test` episodes = `3600` locked `D_test` turn decisions; manifest SHA-256 `0bcfd508bd737c84...`).
 - **Lockfile Path**: `benchmarks/locks/mdm_episodebench_v1.lock.json`
 

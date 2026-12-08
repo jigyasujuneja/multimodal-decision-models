@@ -223,7 +223,7 @@ class V040ConformalVisualAndMcpTest(unittest.TestCase):
                 with lock:
                     pick = draw_seq[counter["idx"] % len(draw_seq)]
                     counter["idx"] += 1
-                resp = {
+                response_payload = {
                     "choices": [
                         {
                             "message": {
@@ -233,7 +233,7 @@ class V040ConformalVisualAndMcpTest(unittest.TestCase):
                         }
                     ]
                 }
-                body = json.dumps(resp).encode("utf-8")
+                body = json.dumps(response_payload).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
@@ -500,20 +500,20 @@ class V040ConformalVisualAndMcpTest(unittest.TestCase):
                 conformal_method="aps",
                 response_cache=cache,
             )
-            res = orch.evaluate(
+            cascade_result = orch.evaluate(
                 {"id": 7},
                 questions,
                 prior_logits={"variant": {"sku_1": 9.0, "sku_2": 0.0}},
             )
-            self.assertTrue(res.escalated)
-            self.assertTrue(any("conformal_set_size=2" in r for r in res.escalation_reasons))
-            slot = res.slots["variant"]
+            self.assertTrue(cascade_result.escalated)
+            self.assertTrue(any("conformal_set_size=2" in r for r in cascade_result.escalation_reasons))
+            slot = cascade_result.slots["variant"]
             self.assertEqual(slot.predicted, "sku_2")
             self.assertEqual(slot.conformal_set, ["sku_1", "sku_2"])
             self.assertGreater(slot.epistemic_variance, 0.0)
 
             reloaded_cache = mdm.ContentAddressedDecisionCache(persist_path=cache_path)
-            cached_res = reloaded_cache.get(res.cache_key)
+            cached_res = reloaded_cache.get(cascade_result.cache_key)
             self.assertIsNotNone(cached_res)
             assert cached_res is not None
             self.assertTrue(cached_res.cache_hit)
@@ -942,9 +942,9 @@ class V040ConformalVisualAndMcpTest(unittest.TestCase):
             mdm.prune_agent_context_blocks(blocks, slot_probs, token_budget=150)
 
     def test_mcp_stdio_server_end_to_end_subprocess_and_content_length_framing(self) -> None:
-        env = dict(os.environ)
-        existing_pp = env.get("PYTHONPATH", "")
-        env["PYTHONPATH"] = f"{SRC_DIR}{os.pathsep}{existing_pp}" if existing_pp else str(SRC_DIR)
+        process_env = dict(os.environ)
+        existing_pp = process_env.get("PYTHONPATH", "")
+        process_env["PYTHONPATH"] = f"{SRC_DIR}{os.pathsep}{existing_pp}" if existing_pp else str(SRC_DIR)
 
         q_png_b64 = base64.b64encode(mdm.encode_png(_make_solid_buffer(8, 12, (40, 90, 190)))).decode("ascii")
         c1_png_b64 = base64.b64encode(mdm.encode_png(_make_solid_buffer(8, 12, (40, 90, 190)))).decode("ascii")
@@ -1031,7 +1031,7 @@ class V040ConformalVisualAndMcpTest(unittest.TestCase):
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             cwd=str(REPO_ROOT),
-            env=env,
+            env=process_env,
         )
         stdout_bytes, stderr_bytes = proc.communicate(input=stdin_payload, timeout=15)
         self.assertEqual(proc.returncode, 0, msg=stderr_bytes.decode("utf-8", errors="replace"))
@@ -1039,7 +1039,7 @@ class V040ConformalVisualAndMcpTest(unittest.TestCase):
         lines = [ln for ln in stdout_bytes.decode("utf-8").splitlines() if ln.strip()]
         # 7 messages sent, 1 notification without id -> 6 responses
         self.assertEqual(len(lines), 6)
-        by_id = {resp["id"]: resp for resp in (json.loads(ln) for ln in lines)}
+        by_id = {rpc_msg["id"]: rpc_msg for rpc_msg in (json.loads(ln) for ln in lines)}
 
         self.assertEqual(by_id[1]["result"]["serverInfo"]["name"], "dgem-catalog")
         tool_names = [t["name"] for t in by_id[2]["result"]["tools"]]
@@ -1200,20 +1200,20 @@ class TestIter2AdversarialContractsAndRegressions(unittest.TestCase):
         # Stage 1 predicts wrong 12pk on both slots with hesitation triggering escalation;
         # Stage 2 still predicts wrong 12pk on "pack" (must be overridden to 6pk by Layer-5),
         # while Stage 2 already predicts valid b_6 on "brand" (guard_applied must be "none", not leaked).
-        s1 = mdm.MockCallableBackend(
-            "s1_fast",
-            lambda st, qs, imgs: {
+        def _s1_fast(_st: object, _qs: object, _imgs: object) -> dict[str, dict[str, float]]:
+            return {
                 "pack": {"12pk": 0.55, "6pk": 0.45},
                 "brand": {"b_12": 0.55, "b_6": 0.45},
-            },
-        )
-        s2 = mdm.MockCallableBackend(
-            "s2_vlm",
-            lambda st, qs, imgs: {
+            }
+
+        def _s2_vlm(_st: object, _qs: object, _imgs: object) -> dict[str, dict[str, float]]:
+            return {
                 "pack": {"12pk": 0.88, "6pk": 0.12},
                 "brand": {"b_6": 0.91, "b_12": 0.09},
-            },
-        )
+            }
+
+        s1 = mdm.MockCallableBackend("s1_fast", _s1_fast)
+        s2 = mdm.MockCallableBackend("s2_vlm", _s2_vlm)
         orch = mdm.CascadeDecisionOrchestrator(
             stage1_backend=s1,
             stage2_backend=s2,
@@ -1223,16 +1223,16 @@ class TestIter2AdversarialContractsAndRegressions(unittest.TestCase):
                 "brand": {"candidate_pack_sizes": {"b_6": 6, "b_12": 12}, "decoded_pack_size": 6},
             },
         )
-        res = orch.evaluate({"item": "case_layer5"}, questions)
-        self.assertTrue(res.escalated)
-        self.assertEqual(res.terminal_state, mdm.DecisionTerminalState.GUARD_OVERRIDDEN)
+        guarded_result = orch.evaluate({"item": "case_layer5"}, questions)
+        self.assertTrue(guarded_result.escalated)
+        self.assertEqual(guarded_result.terminal_state, mdm.DecisionTerminalState.GUARD_OVERRIDDEN)
 
-        pack_slot = res.slots["pack"]
+        pack_slot = guarded_result.slots["pack"]
         self.assertEqual(pack_slot.predicted, "6pk")
         self.assertEqual(pack_slot.guard_applied, "layer5_pack_size_sister_switch")
         self.assertEqual(pack_slot.terminal_state, mdm.DecisionTerminalState.GUARD_OVERRIDDEN)
 
-        brand_slot = res.slots["brand"]
+        brand_slot = guarded_result.slots["brand"]
         self.assertEqual(brand_slot.predicted, "b_6")
         self.assertEqual(brand_slot.guard_applied, "none")
         self.assertEqual(brand_slot.terminal_state, mdm.DecisionTerminalState.STAGE2_VERIFIED)
@@ -1528,13 +1528,13 @@ class TestIter2AdversarialContractsAndRegressions(unittest.TestCase):
         self.assertEqual(r_do.terminal_state, mdm.DecisionTerminalState.STAGE1_RESOLVED)
         self.assertEqual(r_ao.terminal_state, mdm.DecisionTerminalState.ABSTAIN_OOS)
 
-        s1_two = mdm.MockCallableBackend(
-            "s1_two",
-            lambda _st, _qs, _im=None: {
+        def _s1_two(_st: object, _qs: object, _im: object = None) -> dict[str, dict[str, float]]:
+            return {
                 "q1": {"none_of_the_above": 0.90, "sku_b": 0.08, "sku_a": 0.02},
                 "q2": {"none_of_the_above": 0.90, "sku_b": 0.08, "sku_a": 0.02},
-            },
-        )
+            }
+
+        s1_two = mdm.MockCallableBackend("s1_two", _s1_two)
         orch_ctx_a = mdm.CascadeDecisionOrchestrator(
             stage1_backend=s1_two,
             layer5_slot_context={"q2": {"rank1_id": "sku_b", "rank1_visual_similarity": 0.50}},
@@ -1672,9 +1672,9 @@ class TestIter2AdversarialContractsAndRegressions(unittest.TestCase):
             self.assertIsInstance(err_ctx.exception, ValueError)
 
             orch = mdm.CascadeDecisionOrchestrator(stage1_backend=bb, total_contract_mode=True)
-            res = orch.evaluate({"case": idx}, {"slot": q})
-            self.assertEqual(res.terminal_state, mdm.DecisionTerminalState.REJECTED_CONTRACT_VIOLATION)
-            self.assertEqual(res.failure_category, mdm.FailureCategory.SCHEMA_CONTRACT_VIOLATION)
+            rejected_result = orch.evaluate({"case": idx}, {"slot": q})
+            self.assertEqual(rejected_result.terminal_state, mdm.DecisionTerminalState.REJECTED_CONTRACT_VIOLATION)
+            self.assertEqual(rejected_result.failure_category, mdm.FailureCategory.SCHEMA_CONTRACT_VIOLATION)
 
         # Single-slot qid == "A" with flat votes must still route as flat option votes
         bb_qid_a = mdm.BlackBoxSampledBackend(
@@ -1878,11 +1878,11 @@ class TestIter3EmbeddingAndMcpMimeContracts(unittest.TestCase):
                 )
                 with self.assertRaisesRegex(mdm.SchemaContractViolationError, r"unsupported sampler draw type: int", msg=f"payload={payload!r}"):
                     bb.score_questions({"x": idx}, q_schema)
-                env = mdm.CascadeDecisionOrchestrator(
+                decision_envelope = mdm.CascadeDecisionOrchestrator(
                     stage1_backend=bb, total_contract_mode=True
                 ).evaluate({"x": idx}, q_schema)
                 self.assertEqual(
-                    env.terminal_state, mdm.DecisionTerminalState.REJECTED_CONTRACT_VIOLATION
+                    decision_envelope.terminal_state, mdm.DecisionTerminalState.REJECTED_CONTRACT_VIOLATION
                 )
 
         for mixed_seq in (["A", {"A": float("nan")}], ["A", {"A": True}], ["A", "bad"], ["A", {}]):
@@ -1983,11 +1983,11 @@ class TestIter3EmbeddingAndMcpMimeContracts(unittest.TestCase):
                 prior_gate_mode=mode,
                 total_contract_mode=False,
             )
-            res = orch.evaluate({"id": mode}, qs, prior_logits={"slot": {"sku_a": 0.0, "sku_b": 4.0}})
-            self.assertIn(res.slots["slot"].predicted, ("sku_a", "sku_b"))
+            mode_result = orch.evaluate({"id": mode}, qs, prior_logits={"slot": {"sku_a": 0.0, "sku_b": 4.0}})
+            self.assertIn(mode_result.slots["slot"].predicted, ("sku_a", "sku_b"))
             if mode in ("never", "off"):
-                self.assertEqual(res.slots["slot"].predicted, "sku_a")
-                self.assertAlmostEqual(res.slots["slot"].probabilities["sku_a"], 0.52, places=9)
+                self.assertEqual(mode_result.slots["slot"].predicted, "sku_a")
+                self.assertAlmostEqual(mode_result.slots["slot"].probabilities["sku_a"], 0.52, places=9)
 
             rpc_resp = mdm.handle_jsonrpc_message(
                 {

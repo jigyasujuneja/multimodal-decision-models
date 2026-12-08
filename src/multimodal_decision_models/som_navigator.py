@@ -168,6 +168,16 @@ def filter_marks_by_grid_cell(
     marks: Sequence[CandidateMark],
     include_adjacent: bool = False,
 ) -> list[CandidateMark]:
+    """Return candidate marks whose center falls in ``cell`` (or an adjacent cell).
+
+    Args:
+        cell: Named 3x3 grid cell such as ``"top_left"`` or ``"center_center"``.
+        marks: Candidate UI marks to filter.
+        include_adjacent: When True, include orthogonally adjacent grid cells.
+
+    Returns:
+        List of matching ``CandidateMark`` entries (empty if ``cell`` is unknown).
+    """
     rc = _cell_rc(cell)
     if rc is None:
         return []

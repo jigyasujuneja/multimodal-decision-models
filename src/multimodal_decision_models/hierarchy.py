@@ -69,7 +69,7 @@ def packed_bracket_pass_count(
 
 @dataclass(frozen=True)
 class WideRoutingRecommendation:
-    """Empirically validated wide-option routing recommendation for a catalog of size ``K``."""
+    """Benchmarked wide-option routing recommendation for a catalog of size ``K``."""
 
     num_options: int
     strategy: str
@@ -87,7 +87,7 @@ def recommend_wide_routing_strategy(
     has_embeddings: bool = False,
     supports_multi_slot_canvas: bool = True,
 ) -> WideRoutingRecommendation:
-    """Select the empirically optimal wide-option readout strategy for ``num_options`` candidates.
+    """Select the measured best wide-option readout strategy for ``num_options`` candidates.
 
     Codifies the benchmarked routing ladder across ``dgem`` and ``MDM-Bench``:
       1. ``2 <= K <= 26``: ``direct_az`` (single-token ``[A-Z]`` readout, 1 pass).
@@ -1107,7 +1107,7 @@ def decode_constrained_joint_tuple(
 def estimate_slot_mutual_information_matrix(
     calib_slot_labels: Sequence[Mapping[str, str]],
 ) -> dict[tuple[str, str], float]:
-    """Estimate pairwise empirical Mutual Information `I(Y_a; Y_b)` (bits) across multi-slot labels.
+    """Estimate pairwise observed Mutual Information `I(Y_a; Y_b)` (bits) across multi-slot labels.
 
     Args:
         calib_slot_labels: Non-empty sequence of calibration multi-slot label dicts.
@@ -1175,7 +1175,7 @@ def demask_coupled_slots(
     """Execute dependency-guided 2-step coupled slot unmasking (DEMASK / arXiv:2610.15864).
 
     Scores all slots in parallel in Pass 1. Identifies coupled `(anchor, child)` slot pairs whose
-    empirical mutual information exceeds `mi_coupling_threshold_bits`. When an anchor slot exhibits
+    observed mutual information exceeds `mi_coupling_threshold_bits`. When an anchor slot exhibits
     hesitation (`normalized_entropy >= anchor_hesitation_threshold`) or child ambiguity, executes a
     single consolidated Pass-2 RPC conditioning child slot instructions on committed anchor choices,
     followed by optional `valid_tuples` MAP projection.

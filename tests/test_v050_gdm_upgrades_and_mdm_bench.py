@@ -31,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestV050GdmUpgradesAndMdmBench(unittest.TestCase):
-    """Comprehensive verification of Mondrian/Weighted/Joint Conformal, PriDe, LTT, Submodular MCKP, Polytope Projection, and MDM-Bench."""
+    """Verification of Mondrian/Weighted/Joint Conformal, PriDe, LTT, Submodular MCKP, Polytope Projection, and MDM-Bench."""
 
     def test_mondrian_and_weighted_conformal_restore_rare_tail_coverage(self) -> None:
         calib_probs = []
