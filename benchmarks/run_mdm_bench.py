@@ -706,7 +706,7 @@ def render_mdm_bench_markdown(results: Mapping[str, Any]) -> str:
     lines: list[str] = [
         "# MDM-Bench 8-Track Practical Multimodal & System-1 Decision Benchmark (`v0.5.0`)",
         "",
-        "Deterministic evaluation of **5 standalone model paradigms** and the **LTT + RAPS Calibrated Cascade** across **$N = 400$ decision items** ($50$ items per track across 8 practical tracks covering agent routing, vision, coding, relational, judge, plus safety decisions), alongside out-of-fold ablations for the **6 Multimodal Calibration & Routing Upgrades**.",
+        "Deterministic evaluation of **5 standalone model paradigms** and the **LTT + RAPS Calibrated Cascade** across **$N = 400$ decision items** ($50$ items per track across 8 practical tracks covering agent routing, vision, coding, relational, judge, and safety decisions), alongside out-of-fold ablations for the **6 Multimodal Calibration & Routing Upgrades**.",
         "",
         "## 1. Aggregate Cross-Model Leaderboard ($N = 400$ Items across 8 Tracks)",
         "",
