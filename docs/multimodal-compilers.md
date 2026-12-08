@@ -1,4 +1,4 @@
-# Multimodal compilers for vision, UI grounding, plus audio/video
+# Multimodal compilers for vision, UI grounding, and audio/video
 
 Raw multimodal prompting wastes tokens and loses fine-grained signal: downsampling a retail shelf crop destroys `330ml` vs. `500ml` pack typography, regressing raw UI pixel coordinates hits only `11.6%` of targets on `ScreenSpot`, and sending full 10-chunk video streams burns `2.4x` more inference compute than necessary. `multimodal-decision-models` ships pure-stdlib compilers in Python and Go that transform raw pixels, UI bounding boxes, and 16-bit PCM audio into compact, information-dense decision inputs.
 
