@@ -1006,10 +1006,10 @@ cset = conformal_prediction_set(probs, q_hat=q_hat)          # conformal.py:L457
   <text x="776" y="210" font-size="11" font-weight="500" fill="#444746" text-anchor="middle">static + 2-slot gate</text>
   <text x="50" y="270" font-size="12.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Decisions API</text>
   <rect x="224" y="252" width="176" height="28" rx="14.0" fill="#E8F0FE" stroke="#1967D2" stroke-width="1.1"/>
-  <text x="312.0" y="269.2" font-size="9.2" font-weight="600" fill="#0B57D0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">POST /v1beta/decisions</text>
+  <text x="312.0" y="269.2" font-size="9.2" font-weight="600" fill="#0B57D0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">gemini-decision-2 / 1</text>
   <rect x="464" y="252" width="168" height="28" rx="14.0" fill="#E4F7FB" stroke="#007B83" stroke-width="1.1"/>
   <text x="548.0" y="269.4" font-size="9.8" font-weight="600" fill="#006064" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">server-side logits</text>
-  <text x="776" y="270" font-size="11" font-weight="500" fill="#444746" text-anchor="middle">schema validation</text>
+  <text x="776" y="270" font-size="11" font-weight="500" fill="#444746" text-anchor="middle">ordinal conf + schema</text>
   <path d="M 29 297 L 891 297 L 891 344 Q 891 355 880 355 L 40 355 Q 29 355 29 344 Z" fill="#E6F4EA" fill-opacity="0.55"/>
   <text x="50" y="330" font-size="12.5" font-weight="700" fill="#137333" text-anchor="start">mdm (this repo)</text>
   <rect x="224" y="312" width="176" height="28" rx="14.0" fill="#E6F4EA" stroke="#146C2E" stroke-width="1.1"/>
@@ -1028,7 +1028,7 @@ cset = conformal_prediction_set(probs, q_hat=q_hat)          # conformal.py:L457
           <tbody>
             <tr><td><strong>Raw LLM prompt</strong></td><td>Quick prototypes and open-ended generation</td><td>No calibration, slow (~4.2 s verbalized), exposed to prompt injection</td></tr>
             <tr><td><strong>dgem</strong></td><td>Self-hosted local or Cloud Run single-pass serving</td><td>Requires hosting weights; no joint conformal tuples or MCKP pruner</td></tr>
-            <tr><td><strong>Managed Decisions API</strong></td><td>Turnkey hosted /v1beta/decisions without GPU ops</td><td>Managed endpoint only; client-side cascades and fencing stay in mdm</td></tr>
+            <tr><td><strong>Managed Decisions API</strong></td><td>Turnkey hosted /v1beta/decisions (gemini-decision-2 and gemini-decision-1) without GPU ops</td><td>Managed endpoint only; Decision 2 drops include_none_of_above (use explicit fallback or mdm cascades)</td></tr>
             <tr><td><strong>mdm (this repo)</strong></td><td>Production routing with bounded risk across Py, Go, TS, MCP</td><td>Needs a labeled calibration split to fit T and conformal q_hat</td></tr>
           </tbody>
         </table>

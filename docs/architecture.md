@@ -16,7 +16,7 @@ Single-pass logprob engines, masked diffusion deciders, and black-box sampled mo
 `DecisionBackend` standardizes multi-slot probability readouts across five execution surfaces:
 
 - **`DgemSystemOneBackend`**: Scores up to 8 slots $\times$ 26 options in one forward pass against `/v1/systemone`.
-- **`GeminiDecisionsBackend`**: Scores binary `noul`, categorical `choice` (`K <= 255` with automatic wide-catalog shortlist bridging), and ordered rubric `score` (`L <= 255`) on `POST /v1beta/decisions`.
+- **`GeminiDecisionsBackend`**: Scores binary `noul` (unclamped `(0, 1)` on `models/gemini-decision-2`), categorical `choice` (`K <= 255` with automatic wide-catalog shortlist bridging; explicit fallback option on Decision 2 or `include_none_of_above` on Decision 1), and ordered rubric `score` (`L <= 255` with spread-aware ordinal confidence on Decision 2) on `POST /v1beta/decisions`.
 - **`OpenAILogprobBackend`**: Maps option identifiers onto single-token uppercase letters (`A..Z`) and verifies `top_logprobs` alignment on `/v1/chat/completions`.
 - **`VertexGeminiBackend`**: Enforces `propertyOrdering` with `evidence_read` decoded ahead of `[A-Z]` slot enums so lower-triangular causal attention conditions choices on explicit visual or numeric observations.
 - **`BlackBoxSampledBackend`**: Aggregates $M$ sampled completions or verbalized vote counts $c_k$ without requiring token logprobs. Under a symmetric Dirichlet prior $\alpha_0 > 0$ (default $\alpha_0 = 0.5$ Jeffreys prior) with $A_0 = \sum_{j=1}^K (c_j + \alpha_0)$, posterior predictive probabilities and per-option epistemic variances are:

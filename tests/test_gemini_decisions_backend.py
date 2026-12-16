@@ -27,7 +27,7 @@ from typing import Any
 import unittest
 from unittest import mock
 
-from multimodal_decision_models import CascadeDecisionOrchestrator, DecisionQuestion, DecisionTerminalState, FailureCategory, GA_VERTEX_GEMINI_MODEL_PRESETS, GA_VERTEX_GEMINI_MODELS, GeminiDecisionsBackend, LogprobAlignmentError, MockCallableBackend, SchemaContractViolationError, UpstreamTransientError, VertexGeminiBackend
+from multimodal_decision_models import CascadeDecisionOrchestrator, DecisionQuestion, DecisionTerminalState, FailureCategory, GA_GEMINI_DECISION_MODELS, GA_VERTEX_GEMINI_MODEL_PRESETS, GA_VERTEX_GEMINI_MODELS, GEMINI_DECISION_V1_MODEL, GEMINI_DECISION_V2_MODEL, GeminiDecisionsBackend, LogprobAlignmentError, MockCallableBackend, SchemaContractViolationError, UpstreamTransientError, VertexGeminiBackend, is_gemini_decision_v2_model, ordinal_score_agreement_confidence
 
 
 class _LocalDecisionsServer:
@@ -462,6 +462,177 @@ class GeminiDecisionsBackendTests(unittest.TestCase):
                 )
                 with self.assertRaisesRegex(expected_exc, r"choice\['route'\] log_likelihoods length 2 does not|choice\['route'\] missing or malformed|non-finite JSON constant 'NaN' in sampler output|non-retryable upstream HTTP 400"):
                     backend.score_questions("state", {"route": question})
+
+    def test_gemini_decision_2_contract_noul_choice_score_and_abstention_guard(self) -> None:
+        """Verify Gemini Decision 2 validation, unclamped noul, public probabilities, and ordinal confidence."""
+        self.assertEqual(
+            GA_GEMINI_DECISION_MODELS,
+            (GEMINI_DECISION_V1_MODEL, GEMINI_DECISION_V2_MODEL),
+        )
+        self.assertTrue(is_gemini_decision_v2_model("models/gemini-decision-2"))
+        self.assertTrue(is_gemini_decision_v2_model("gemini-decision-2"))
+        self.assertFalse(is_gemini_decision_v2_model("models/gemini-decision-1"))
+
+        with self.assertRaisesRegex(SchemaContractViolationError, r"include_none_of_above=True is only supported on models/gemini-decision-1"):
+            GeminiDecisionsBackend(
+                api_key="test-key",
+                model="gemini-decision-2",
+                include_none_of_above=True,
+            )
+
+        self.assertAlmostEqual(
+            ordinal_score_agreement_confidence([0.0, 0.0, 1.0, 0.0, 0.0]), 1.0, places=6
+        )
+        self.assertAlmostEqual(
+            ordinal_score_agreement_confidence([0.0, 0.0, 0.5, 0.5, 0.0]), 0.75, places=6
+        )
+        self.assertAlmostEqual(
+            ordinal_score_agreement_confidence([0.2, 0.2, 0.2, 0.2, 0.2]), 0.40, places=6
+        )
+        self.assertAlmostEqual(
+            ordinal_score_agreement_confidence([0.5, 0.0, 0.0, 0.0, 0.5]), 0.0, places=6
+        )
+
+        def respond_v2(
+            request_body: dict[str, Any],
+            _headers: dict[str, str],
+            _path: str,
+        ) -> tuple[int, dict[str, Any]]:
+            self.assertEqual(request_body["model"], "models/gemini-decision-2")
+            choice_wire = request_body["questions"][1]["choice"]
+            self.assertNotIn("include_none_of_above", choice_wire)
+            return 200, {
+                "model_version": "gemini-decision-2-2026-12",
+                "usage_metadata": {"total_input_tokens": 355},
+                "answers": {
+                    "eligible": {
+                        "confidence": 0.9993,
+                        "noul": {"noul": 0.9993},
+                    },
+                    "route_queue": {
+                        "confidence": 0.88,
+                        "choice": {
+                            "probabilities": {
+                                "auto_approve": 0.88,
+                                "manual_audit": 0.10,
+                                "fallback_other": 0.02,
+                            },
+                        },
+                    },
+                    "severity": {
+                        "score": {
+                            "score": 2.0,
+                            "probabilities": {
+                                "0": 0.2,
+                                "1": 0.2,
+                                "2": 0.2,
+                                "3": 0.2,
+                                "4": 0.2,
+                            },
+                        },
+                    },
+                },
+            }
+
+        questions = {
+            "eligible": DecisionQuestion(
+                type="noul",
+                instructions="Does the order qualify for automated approval?",
+                criteria={"Yes": "Qualifies", "No": "Does not qualify"},
+                order=["Yes", "No"],
+            ),
+            "route_queue": DecisionQuestion(
+                type="choice",
+                instructions="Select the handling queue or fallback.",
+                criteria={
+                    "auto_approve": "Fast path",
+                    "manual_audit": "Human audit",
+                    "fallback_other": "Explicit fallback option",
+                },
+            ),
+            "severity": DecisionQuestion(
+                type="score",
+                instructions="Rate severity 0..4.",
+                criteria={"0": "None", "1": "Low", "2": "Moderate", "3": "High", "4": "Critical"},
+                levels=["0", "1", "2", "3", "4"],
+            ),
+        }
+
+        with _LocalDecisionsServer(respond_v2) as server_v2:
+            backend_v2 = GeminiDecisionsBackend(
+                api_key="local-v2-key",
+                model="gemini-decision-2",
+                base_url=server_v2.base_url,
+                max_retries=0,
+            )
+            self.assertTrue(backend_v2.is_decision_v2)
+            v2_result = backend_v2.decide(
+                state={"order_id": "ORD-2026", "amount_usd": 42.0},
+                questions=questions,
+            )
+
+        self.assertEqual(v2_result.terminal_state, DecisionTerminalState.STAGE1_RESOLVED)
+        self.assertAlmostEqual(
+            v2_result.slots["eligible"].probabilities["Yes"], 0.9993, places=6
+        )
+        self.assertAlmostEqual(
+            v2_result.slots["eligible"].probabilities["No"], 0.0007, places=6
+        )
+        self.assertEqual(v2_result.slots["route_queue"].predicted, "auto_approve")
+        score_meta = v2_result.raw_metadata["slots"]["severity"]
+        self.assertAlmostEqual(score_meta["ordinal_confidence"], 0.40, places=6)
+        self.assertAlmostEqual(score_meta["confidence"], 0.40, places=6)
+
+        # Verify true_log_likelihood / false_log_likelihood on noul and fail-closed invalid noul.
+        def respond_v2_true_false_ll(
+            _body: dict[str, Any],
+            _headers: dict[str, str],
+            _path: str,
+        ) -> tuple[int, dict[str, Any]]:
+            return 200, {
+                "model_version": "gemini-decision-2-2026-12",
+                "answers": {
+                    "eligible": {
+                        "noul": {
+                            "true_log_likelihood": -0.05,
+                            "false_log_likelihood": -3.05,
+                        },
+                    },
+                },
+            }
+
+        with _LocalDecisionsServer(respond_v2_true_false_ll) as server_ll:
+            ll_backend = GeminiDecisionsBackend(
+                api_key="local-v2-key",
+                model="models/gemini-decision-2",
+                base_url=server_ll.base_url,
+                max_retries=0,
+            )
+            ll_res = ll_backend.decide(
+                state={"order_id": "ORD-2027"},
+                questions={"eligible": questions["eligible"]},
+            )
+        expected_p = 1.0 / (1.0 + math.exp(-3.0))
+        self.assertAlmostEqual(ll_res.slots["eligible"].probabilities["Yes"], expected_p, places=6)
+
+        def respond_bad_noul(
+            _body: dict[str, Any],
+            _headers: dict[str, str],
+            _path: str,
+        ) -> tuple[int, dict[str, Any]]:
+            return 200, {
+                "answers": {"eligible": {"noul": {"noul": 1.25}}},
+            }
+
+        with _LocalDecisionsServer(respond_bad_noul) as server_bad_noul:
+            bad_backend = GeminiDecisionsBackend(
+                api_key="local-v2-key",
+                model="models/gemini-decision-2",
+                base_url=server_bad_noul.base_url,
+                max_retries=0,
+            )
+            with self.assertRaisesRegex(LogprobAlignmentError, r"must be finite in \[0, 1\]"):
+                bad_backend.score_questions("state", {"eligible": questions["eligible"]})
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@
 | :--- | :--- | :--- |
 | `multimodal-decision-models` | Calibration, conformal sets, media compilers, context pruning, and cascade orchestration. | Finite-sample coverage bounds, catalogs above 26 options, or one policy across backends. |
 | `dgem` (`/v1/systemone`) | Self-hosted parallel diffusion engine scoring up to 8 slots in one pass. | Dedicated GPUs or Vertex AI endpoints needing low-latency Stage-1 scoring. |
-| Managed `/v1beta/decisions` | Hosted single-pass API (`models/gemini-decision-1`) via `GeminiDecisionsBackend`. | Turnkey scoring up to 255 options with zero GPU hosting overhead. |
+| Managed `/v1beta/decisions` | Hosted single-pass API (`models/gemini-decision-2` and `models/gemini-decision-1`) via `GeminiDecisionsBackend`. | Turnkey scoring up to 255 options with zero GPU hosting overhead. |
 
 ![Four-step multimodal decision flow](docs/assets/mdm-request-flow.svg)
 
@@ -79,7 +79,7 @@ Evaluation ladder:
 Every backend implements the same `DecisionQuestion` contract with zero uniform fallback:
 
 * **Parallel masked diffusion (`DgemSystemOneBackend`):** co-denoises up to 8 slots by 26 options per pass over `POST /v1/systemone` or Vertex `:rawPredict`.
-* **Managed decision API (`GeminiDecisionsBackend`):** scores binary `noul`, categorical `choice` (up to 255 options; uses `shortlist_wide_question` above 255 and `include_none_of_above`), and ordinal `score` (up to 255 levels) on `POST /v1beta/decisions`.
+* **Managed decision API (`GeminiDecisionsBackend`):** supports `models/gemini-decision-2` (unclamped `(0, 1)` binary `noul`, spread-aware ordinal `score` confidence, explicit fallback option in `criteria`) and `models/gemini-decision-1` (optional `include_none_of_above`) across binary `noul`, categorical `choice` (up to 255 options with `shortlist_wide_question` above 255), and ordinal `score` (up to 255 levels) on `POST /v1beta/decisions`.
 * **Autoregressive logprobs (`OpenAILogprobBackend`):** reads restricted-vocabulary `top_logprobs` from `vLLM`, `SGLang`, `TGI`, `Gemma 4`, `Qwen-VL`, `Llama-Vision`, and OpenAI `/v1/chat/completions`.
 * **Frontier multimodal verifiers (`VertexGeminiBackend.from_ga_preset`):** calls `gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, and `gemini-3.5-pro` with `[A-Z]` enums and evidence-first schemas (`evidence_read` emitted first).
 * **Sampled models (`BlackBoxSampledBackend`):** aggregates discrete draws under a symmetric Dirichlet prior (`alpha_0 = 0.5`) for finite log-likelihood and analytic epistemic variance.

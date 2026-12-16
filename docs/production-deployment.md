@@ -28,7 +28,7 @@ When `total_contract_mode=True` (the default on `CascadeDecisionOrchestrator`), 
 
 For deployments that pair managed Google AI Studio or Vertex AI endpoints with `CascadeDecisionOrchestrator`, [`backends.py`](../src/multimodal_decision_models/backends.py) provides `GeminiDecisionsBackend` and `VertexGeminiBackend.from_ga_preset`:
 
-- **`GeminiDecisionsBackend` (`POST /v1beta/decisions` on `models/gemini-decision-1`)**: Encodes structured state inside `<untrusted_data>` and scores binary `noul` (`yes_log_likelihood` and `no_log_likelihood`), categorical `choice` (`K <= 255`, or `K <= 254` explicit options when `include_none_of_above=True`), and ordered rubric `score` buckets (`L <= 255`, recording `expected_score` and `variance` in `raw_metadata`). When a `choice` slot exceeds the `255`-option wire limit, `build_decisions_payload` automatically bridges the catalog through `shortlist_wide_question` (`shortlist_top_k=200` default) before dispatching the request.
+- **`GeminiDecisionsBackend` (`POST /v1beta/decisions` on `models/gemini-decision-2` and `models/gemini-decision-1`)**: Encodes structured state inside `<untrusted_data>` and scores binary `noul` (unclamped `(0, 1)` `noul` probabilities or `true_log_likelihood`/`false_log_likelihood` on Decision 2; `yes_log_likelihood`/`no_log_likelihood` on Decision 1), categorical `choice` (`K <= 255`, or `K <= 254` explicit options when `include_none_of_above=True` on Decision 1), and ordered rubric `score` buckets (`L <= 255`, recording `expected_score`, `variance`, and Decision 2 spread-aware `ordinal_confidence` `1 - 2 * E[|Y - score|] / (K - 1)` in `raw_metadata`). Setting `include_none_of_above=True` on `models/gemini-decision-2` raises `SchemaContractViolationError` locally before an RPC fires (add an explicit fallback option in `criteria` or threshold on `confidence` instead). When a `choice` slot exceeds the `255`-option wire limit, `build_decisions_payload` automatically bridges the catalog through `shortlist_wide_question` (`shortlist_top_k=200` default) before dispatching the request.
 - **Zero-trust credential and fail-closed transport invariants**: `GeminiDecisionsBackend` requires `HTTPS` for remote hosts (`http://` is permitted exclusively on `127.0.0.1` and `localhost` test servers), sends credentials only in the `x-goog-api-key` HTTP header (`api_key` parameter or `GEMINI_API_KEY` environment variable), rejects query-string secret parameters (`?key=`, `?api_key=`, `?access_token=`) and CR/LF control characters with `SchemaContractViolationError`, normalizes option log-likelihoods in log-space without uniform fallbacks, and maps `HTTP 429`, `502`, `503`, and `504` responses to `UpstreamTransientError` so `CascadeDecisionOrchestrator` emits `RETRY_PENDING`.
 - **Approved GA Vertex Gemini presets (`VertexGeminiBackend.from_ga_preset`)**: Configures `VertexGeminiBackend` for the four public GA models in `GA_VERTEX_GEMINI_MODELS`: `gemini-3.5-flash-lite` (`30.0 s` fast readout), `gemini-3.5-flash` (`45.0 s` balanced), `gemini-3.8-flash` (`60.0 s` Stage-2 flash verifier), and `gemini-3.5-pro` (`90.0 s` Stage-2 pro verifier).
 
@@ -42,8 +42,7 @@ from multimodal_decision_models import (
 
 decisions_backend = GeminiDecisionsBackend(
     api_key="example-header-only-api-key",
-    model="models/gemini-decision-1",
-    include_none_of_above=True,
+    model="models/gemini-decision-2",
     shortlist_top_k=120,
 )
 
@@ -72,7 +71,7 @@ wire_payload, slot_plans = decisions_backend.build_decisions_payload(
 )
 assert slot_plans["policy_ok"]["kind"] == "noul"
 assert slot_plans["matched_sku"]["shortlist_bridged"] is True
-assert len(slot_plans["matched_sku"]["explicit_keys"]) == 120
+assert len(slot_plans["matched_sku"]["explicit_keys"]) == 121
 assert slot_plans["condition_grade"]["kind"] == "score"
 
 assert GA_VERTEX_GEMINI_MODELS == (
@@ -128,6 +127,6 @@ terraform plan
 | Capability | Scope tier | Source of truth |
 | :--- | :--- | :--- |
 | Cloud Run `v2` orchestrator (`us-central1` default), least-privilege service accounts, versioned calibration GCS bucket, Artifact Registry, Secret Manager env binding, 6 Cloud Logging funnel counters + dashboard, optional Vertex AI Model and Endpoint | **Live in Terraform** | [`deploy/terraform/*.tf`](../deploy/terraform/) |
-| `CascadeDecisionOrchestrator`, `DgemSystemOneBackend`, `GeminiDecisionsBackend` (`POST /v1beta/decisions` on `models/gemini-decision-1`), `OpenAILogprobBackend`, `VertexGeminiBackend.from_ga_preset` (`gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, `gemini-3.5-pro`), `BlackBoxSampledBackend`, stateless `HMAC-SHA256` conformal sets, `PrimalDualParetoBanditRouter`, `ContentAddressedDecisionCache`, `dgem-catalog` MCP server, and ADK / LangGraph / Genkit guards | **In-Process (`mdm` SDKs)** | [`src/multimodal_decision_models/`](../src/multimodal_decision_models/), [`pkg/mdm/`](../pkg/mdm/), [`sdk/ts/`](../sdk/ts/) |
+| `CascadeDecisionOrchestrator`, `DgemSystemOneBackend`, `GeminiDecisionsBackend` (`POST /v1beta/decisions` on `models/gemini-decision-2` and `models/gemini-decision-1`), `OpenAILogprobBackend`, `VertexGeminiBackend.from_ga_preset` (`gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, `gemini-3.5-pro`), `BlackBoxSampledBackend`, stateless `HMAC-SHA256` conformal sets, `PrimalDualParetoBanditRouter`, `ContentAddressedDecisionCache`, `dgem-catalog` MCP server, and ADK / LangGraph / Genkit guards | **In-Process (`mdm` SDKs)** | [`src/multimodal_decision_models/`](../src/multimodal_decision_models/), [`pkg/mdm/`](../pkg/mdm/), [`sdk/ts/`](../sdk/ts/) |
 | `MDM-EpisodeBench` `Tier-2` five-rung and $2^4 = 16$ factorial ablation evaluation (`1,200` episodes, `360 D_cal / 240 D_val / 600 D_test` = `3,600` locked `D_test` turns, `SHA-256: 0bcfd508bd737c84...`) | **Offline replay** | [`benchmarks/locks/mdm_episodebench_v1.lock.json`](../benchmarks/locks/mdm_episodebench_v1.lock.json), [`benchmarks/results/mdm_factorial_ablation_report.md`](../benchmarks/results/mdm_factorial_ablation_report.md) |
 | Multi-region Global Load Balancer failover, Cloud Armor WAF policies, and automated canary traffic splitting across Vertex `DeployedModel` revisions | **Planned / Consumer-Composed** | Compose upstream of `orchestrator_service_uri` in organization networking Terraform |

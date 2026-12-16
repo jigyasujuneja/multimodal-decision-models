@@ -139,7 +139,7 @@ and trade-off table below summarize where each layer fits:
 | :--- | :--- | :--- |
 | **Raw LLM prompt** | Quick prototypes and open-ended generation | No calibration, slow (~4.2 s verbalized), exposed to prompt injection |
 | **dgem** | Self-hosted local or Cloud Run single-pass serving | Requires hosting weights; no joint conformal tuples or MCKP pruner |
-| **Managed Decisions API** | Turnkey hosted /v1beta/decisions without GPU ops | Managed endpoint only; client-side cascades and fencing stay in mdm |
+| **Managed Decisions API** | Turnkey hosted /v1beta/decisions (gemini-decision-2 and gemini-decision-1) without GPU ops | Managed endpoint only; Decision 2 drops include_none_of_above (use explicit fallback or mdm cascades) |
 | **mdm (this repo)** | Production routing with bounded risk across Py, Go, TS, MCP | Needs a labeled calibration split to fit T and conformal q_hat |
 
 ## 7. System anatomy
