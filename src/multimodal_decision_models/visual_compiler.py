@@ -1120,7 +1120,7 @@ def compute_visual_evidence_gain(
     When a multimodal decision model predicts a high-confidence option (`p_max >= high_confidence_floor`)
     on a clean crop yet emits a nearly identical posterior on its blurred degraded twin
     (`KL(p_clean || p_degraded) < min_kl_nats`), the prediction is driven by text/brand priors
-    rather than visual evidence (`veto_fast_exit=True`).
+    instead of visual evidence (`veto_fast_exit=True`).
 
     Args:
         clean_probabilities: Decision distribution evaluated on the clean visual crop.

@@ -1954,12 +1954,87 @@ _SENSITIVE_QUERY_PARAM_NAMES: frozenset[str] = frozenset(
 )
 _SAFE_MODEL_RESOURCE_RE = re.compile(r"^(?:models/)?[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
+GEMINI_DECISION_V1_MODEL: str = "models/gemini-decision-1"
+GEMINI_DECISION_V2_MODEL: str = "models/gemini-decision-2"
+GA_GEMINI_DECISION_MODELS: tuple[str, ...] = (
+    GEMINI_DECISION_V1_MODEL,
+    GEMINI_DECISION_V2_MODEL,
+)
+
+
+def is_gemini_decision_v2_model(model: str) -> bool:
+    """Return True when ``model`` identifies Gemini Decision 2.
+
+    Args:
+        model: Decision API model resource name (with or without ``models/``).
+
+    Returns:
+        True for ``gemini-decision-2`` (and suffixed variants), False otherwise.
+    """
+    if not isinstance(model, str):
+        return False
+    normalized = model.strip().lower()
+    if normalized.startswith("models/"):
+        normalized = normalized[len("models/") :]
+    base_name = normalized.split("?", 1)[0].split("@", 1)[0]
+    return base_name.startswith("gemini-decision-2")
+
+
+def ordinal_score_agreement_confidence(probabilities: Sequence[float]) -> float:
+    """Compute Decision 2 spread-aware ordinal confidence over ordered levels.
+
+    Implements ``1 - 2 * E[|Y - E[Y]|] / (K - 1)`` over ``K >= 2`` ordered
+    levels ``0..K-1`` (``1.0`` for a spike, ``0.40`` for uniform ``K=5``,
+    ``0.0`` for a 50/50 split on opposite endpoints).
+
+    Args:
+        probabilities: Non-negative probability sequence over ordered levels.
+
+    Returns:
+        Ordinal agreement confidence bounded in ``[0.0, 1.0]``.
+
+    Raises:
+        LogprobAlignmentError: If fewer than 2 levels are provided or values are
+            non-finite, negative, or sum to zero.
+    """
+    level_count = len(probabilities)
+    if level_count < 2:
+        raise LogprobAlignmentError(
+            f"ordinal_score_agreement_confidence requires >= 2 levels, got {level_count}"
+        )
+    cleaned: list[float] = []
+    for raw_prob in probabilities:
+        if isinstance(raw_prob, bool) or not isinstance(raw_prob, (int, float)):
+            raise LogprobAlignmentError(
+                f"ordinal_score_agreement_confidence requires numeric probabilities, got {raw_prob!r}"
+            )
+        prob_val = float(raw_prob)
+        if not math.isfinite(prob_val) or prob_val < 0.0:
+            raise LogprobAlignmentError(
+                f"ordinal_score_agreement_confidence received invalid probability {prob_val!r}"
+            )
+        cleaned.append(prob_val)
+    total_mass = sum(cleaned)
+    if total_mass <= 0.0 or not math.isfinite(total_mass):
+        raise LogprobAlignmentError(
+            "ordinal_score_agreement_confidence requires positive probability mass"
+        )
+    normalized = [prob / total_mass for prob in cleaned]
+    expected_index = sum(idx * prob for idx, prob in enumerate(normalized))
+    mean_abs_deviation = sum(
+        prob * abs(float(idx) - expected_index) for idx, prob in enumerate(normalized)
+    )
+    confidence = 1.0 - (2.0 * mean_abs_deviation) / float(level_count - 1)
+    return max(0.0, min(1.0, confidence))
+
 
 class GeminiDecisionsBackend:
     """Adapter for the Google AI Studio ``/v1beta/decisions`` CreateDecision REST API."""
 
     DEFAULT_BASE_URL: str = "https://generativelanguage.googleapis.com/v1beta/decisions"
-    DEFAULT_MODEL: str = "models/gemini-decision-1"
+    DEFAULT_MODEL: str = GEMINI_DECISION_V1_MODEL
+    DEFAULT_V2_MODEL: str = GEMINI_DECISION_V2_MODEL
+    SUPPORTED_MODELS: tuple[str, ...] = GA_GEMINI_DECISION_MODELS
     MAX_DECISION_OPTIONS: int = 255
     MAX_QUESTIONS_PER_REQUEST: int = 1000
     ALLOWED_EXECUTION_MODES: frozenset[str] = frozenset(
@@ -2029,6 +2104,12 @@ class GeminiDecisionsBackend:
             )
         if not isinstance(include_none_of_above, bool):
             raise SchemaContractViolationError("include_none_of_above must be a boolean")
+        if include_none_of_above and is_gemini_decision_v2_model(clean_model):
+            raise SchemaContractViolationError(
+                "include_none_of_above=True is only supported on models/gemini-decision-1; "
+                f"{clean_model!r} rejects it with INVALID_ARGUMENT. Add an explicit fallback "
+                "option in criteria or threshold on confidence instead."
+            )
         if not isinstance(score_mode, bool):
             raise SchemaContractViolationError("score_mode must be a boolean")
         if api_key is not None:
@@ -2041,6 +2122,7 @@ class GeminiDecisionsBackend:
 
         self._api_key = api_key.strip() if isinstance(api_key, str) and api_key.strip() else None
         self.model = clean_model
+        self.is_decision_v2 = is_gemini_decision_v2_model(clean_model)
         self.base_url = clean_base_url
         self.execution_mode = execution_mode
         self.temperature = _require_positive_finite_number(temperature, "temperature")
@@ -2331,8 +2413,9 @@ class GeminiDecisionsBackend:
                         }
                         for option_key in explicit_keys
                     ],
-                    "include_none_of_above": self.include_none_of_above,
                 }
+                if self.include_none_of_above:
+                    choice_block["include_none_of_above"] = True
                 wire_questions.append({"id": slot_id, "choice": choice_block})
                 slot_plans[slot_id] = {
                     "kind": "choice",
@@ -2423,6 +2506,58 @@ class GeminiDecisionsBackend:
             }
         raise LogprobAlignmentError(f"{label} missing or malformed log_likelihoods: {raw_lls!r}")
 
+    @staticmethod
+    def _coerce_probability_unit(raw_value: Any, label: str) -> float:
+        """Validate a calibrated probability or confidence value in ``[0.0, 1.0]``."""
+        if isinstance(raw_value, bool) or not isinstance(raw_value, (int, float)):
+            raise LogprobAlignmentError(f"{label} must be a finite probability in [0, 1], got {raw_value!r}")
+        value = float(raw_value)
+        if not math.isfinite(value) or value < 0.0 or value > 1.0:
+            raise LogprobAlignmentError(f"{label} must be finite in [0, 1], got {value!r}")
+        return value
+
+    @classmethod
+    def _extract_aligned_probability_map(
+        cls,
+        raw_probs: Any,
+        expected_keys: Sequence[str],
+        label: str,
+        *,
+        allow_zero_based_index_keys: bool = False,
+    ) -> dict[str, float]:
+        """Align and normalize dict- or list-formatted ``probabilities`` onto ``expected_keys``."""
+        raw_map: dict[str, float] = {}
+        if isinstance(raw_probs, Mapping):
+            if all(key in raw_probs for key in expected_keys) and len(raw_probs) == len(expected_keys):
+                for key in expected_keys:
+                    raw_map[key] = cls._coerce_probability_unit(raw_probs[key], f"{label}[{key!r}]")
+            elif allow_zero_based_index_keys and len(raw_probs) == len(expected_keys):
+                for idx, key in enumerate(expected_keys):
+                    index_val = raw_probs.get(str(idx), raw_probs.get(idx))
+                    if index_val is None:
+                        raise LogprobAlignmentError(
+                            f"{label} probabilities missing index {idx} for key {key!r}"
+                        )
+                    raw_map[key] = cls._coerce_probability_unit(index_val, f"{label}[{idx}]")
+            else:
+                raise LogprobAlignmentError(
+                    f"{label} probabilities keys {list(raw_probs.keys())} do not match expected {list(expected_keys)}"
+                )
+        elif isinstance(raw_probs, Sequence) and not isinstance(raw_probs, (str, bytes, bytearray)):
+            if len(raw_probs) != len(expected_keys):
+                raise LogprobAlignmentError(
+                    f"{label} probabilities length {len(raw_probs)} does not match expected {len(expected_keys)}"
+                )
+            for idx, (key, raw_val) in enumerate(zip(expected_keys, raw_probs)):
+                raw_map[key] = cls._coerce_probability_unit(raw_val, f"{label}[{idx}]")
+        else:
+            raise LogprobAlignmentError(f"{label} missing or malformed probabilities: {raw_probs!r}")
+
+        total_mass = sum(raw_map.values())
+        if total_mass <= 0.0 or not math.isfinite(total_mass):
+            raise LogprobAlignmentError(f"{label} probabilities have zero total mass")
+        return {key: val / total_mass for key, val in raw_map.items()}
+
     def parse_decisions_response(
         self,
         response_data: Mapping[str, Any],
@@ -2499,6 +2634,7 @@ class GeminiDecisionsBackend:
                     if "log_likelihoods" in sub_obj
                     else sub_obj.get("logLikelihoods")
                 )
+                aligned_logs: dict[str, float] | None = None
                 if raw_lls is not None:
                     if isinstance(raw_lls, Mapping):
                         lowered_map = {str(k).strip().lower(): v for k, v in raw_lls.items()}
@@ -2529,17 +2665,55 @@ class GeminiDecisionsBackend:
                         neg_key: self._coerce_log_likelihood(raw_neg, f"noul[{slot_id!r}].no"),
                         pos_key: self._coerce_log_likelihood(raw_pos, f"noul[{slot_id!r}].yes"),
                     }
-                else:
-                    raise LogprobAlignmentError(f"noul slot {slot_id!r} omitted log_likelihoods")
+                elif (
+                    "false_log_likelihood" in sub_obj or "falseLogLikelihood" in sub_obj
+                ) and (
+                    "true_log_likelihood" in sub_obj or "trueLogLikelihood" in sub_obj
+                ):
+                    raw_neg = sub_obj.get("false_log_likelihood", sub_obj.get("falseLogLikelihood"))
+                    raw_pos = sub_obj.get("true_log_likelihood", sub_obj.get("trueLogLikelihood"))
+                    aligned_logs = {
+                        neg_key: self._coerce_log_likelihood(raw_neg, f"noul[{slot_id!r}].false"),
+                        pos_key: self._coerce_log_likelihood(raw_pos, f"noul[{slot_id!r}].true"),
+                    }
 
-                distributions[slot_id] = self._normalize_log_likelihood_map(
-                    aligned_logs, f"noul[{slot_id!r}]"
+                if aligned_logs is not None:
+                    norm_probs = self._normalize_log_likelihood_map(
+                        aligned_logs, f"noul[{slot_id!r}]"
+                    )
+                else:
+                    raw_noul_prob = sub_obj.get(
+                        "noul",
+                        sub_obj.get(
+                            "true_probability",
+                            sub_obj.get("trueProbability"),
+                        ),
+                    )
+                    if raw_noul_prob is None:
+                        raise LogprobAlignmentError(f"noul slot {slot_id!r} omitted log_likelihoods")
+                    positive_prob = self._coerce_probability_unit(
+                        raw_noul_prob, f"noul[{slot_id!r}].noul"
+                    )
+                    norm_probs = {
+                        neg_key: max(0.0, 1.0 - positive_prob),
+                        pos_key: positive_prob,
+                    }
+
+                distributions[slot_id] = norm_probs
+                raw_conf = entry.get("confidence", sub_obj.get("confidence"))
+                noul_confidence = (
+                    self._coerce_probability_unit(raw_conf, f"noul[{slot_id!r}].confidence")
+                    if raw_conf is not None
+                    else max(norm_probs.values())
                 )
-                slots_meta[slot_id] = {
+                noul_meta: dict[str, Any] = {
                     "question_kind": "noul",
-                    "log_likelihoods": dict(aligned_logs),
+                    "confidence": noul_confidence,
                     "shortlist_bridged": False,
                 }
+                if aligned_logs is not None:
+                    noul_meta["log_likelihoods"] = dict(aligned_logs)
+                slots_meta[slot_id] = noul_meta
 
             elif kind == "score":
                 sub_obj = entry.get("score") if isinstance(entry.get("score"), Mapping) else entry
@@ -2552,13 +2726,34 @@ class GeminiDecisionsBackend:
                     if "log_likelihoods" in sub_obj
                     else sub_obj.get("logLikelihoods")
                 )
-                aligned_logs = self._extract_aligned_log_map(
-                    raw_lls, bucket_keys, f"score[{slot_id!r}]"
-                )
-                norm_probs = self._normalize_log_likelihood_map(aligned_logs, f"score[{slot_id!r}]")
+                aligned_logs_score: dict[str, float] | None = None
+                if raw_lls is not None:
+                    aligned_logs_score = self._extract_aligned_log_map(
+                        raw_lls, bucket_keys, f"score[{slot_id!r}]"
+                    )
+                    norm_probs = self._normalize_log_likelihood_map(
+                        aligned_logs_score, f"score[{slot_id!r}]"
+                    )
+                elif "probabilities" in sub_obj:
+                    norm_probs = self._extract_aligned_probability_map(
+                        sub_obj["probabilities"],
+                        bucket_keys,
+                        f"score[{slot_id!r}]",
+                        allow_zero_based_index_keys=True,
+                    )
+                else:
+                    aligned_logs_score = self._extract_aligned_log_map(
+                        raw_lls, bucket_keys, f"score[{slot_id!r}]"
+                    )
+                    norm_probs = self._normalize_log_likelihood_map(
+                        aligned_logs_score, f"score[{slot_id!r}]"
+                    )
                 distributions[slot_id] = norm_probs
 
-                raw_expected = sub_obj.get("expected_score", sub_obj.get("expectedScore"))
+                raw_expected = sub_obj.get(
+                    "expected_score",
+                    sub_obj.get("expectedScore", sub_obj.get("score")),
+                )
                 if raw_expected is not None:
                     expected_score = self._coerce_finite_score_metric(
                         raw_expected, f"score[{slot_id!r}].expected_score"
@@ -2583,13 +2778,30 @@ class GeminiDecisionsBackend:
                         for b_key, b_val in zip(bucket_keys, bucket_scores)
                     )
 
-                slots_meta[slot_id] = {
+                ordinal_conf = ordinal_score_agreement_confidence(
+                    [norm_probs[b_key] for b_key in bucket_keys]
+                )
+                raw_score_conf = entry.get("confidence", sub_obj.get("confidence"))
+                if raw_score_conf is not None:
+                    resolved_score_conf = self._coerce_probability_unit(
+                        raw_score_conf, f"score[{slot_id!r}].confidence"
+                    )
+                elif self.is_decision_v2:
+                    resolved_score_conf = ordinal_conf
+                else:
+                    resolved_score_conf = max(norm_probs.values())
+
+                score_meta: dict[str, Any] = {
                     "question_kind": "score",
                     "expected_score": expected_score,
                     "variance": variance_val,
-                    "log_likelihoods": dict(aligned_logs),
+                    "confidence": resolved_score_conf,
+                    "ordinal_confidence": ordinal_conf,
                     "shortlist_bridged": False,
                 }
+                if aligned_logs_score is not None:
+                    score_meta["log_likelihoods"] = dict(aligned_logs_score)
+                slots_meta[slot_id] = score_meta
 
             else:
                 sub_obj = entry.get("choice") if isinstance(entry.get("choice"), Mapping) else entry
@@ -2601,44 +2813,62 @@ class GeminiDecisionsBackend:
                     if "log_likelihoods" in sub_obj
                     else sub_obj.get("logLikelihoods")
                 )
-                aligned_logs = self._extract_aligned_log_map(
-                    raw_lls, explicit_keys, f"choice[{slot_id!r}]"
-                )
+                aligned_logs_choice: dict[str, float] | None = None
+                if raw_lls is not None:
+                    aligned_logs_choice = self._extract_aligned_log_map(
+                        raw_lls, explicit_keys, f"choice[{slot_id!r}]"
+                    )
+                elif "probabilities" in sub_obj and not bool(plan["include_none_of_above"]):
+                    norm_probs = self._extract_aligned_probability_map(
+                        sub_obj["probabilities"], explicit_keys, f"choice[{slot_id!r}]"
+                    )
+                else:
+                    aligned_logs_choice = self._extract_aligned_log_map(
+                        raw_lls, explicit_keys, f"choice[{slot_id!r}]"
+                    )
+
                 slot_meta_entry: dict[str, Any] = {
                     "question_kind": "choice",
-                    "log_likelihoods": dict(aligned_logs),
                     "shortlist_bridged": bool(plan["shortlist_bridged"]),
                     "original_option_count": int(plan["original_option_count"]),
                     "bridged_option_count": len(explicit_keys),
                 }
-                if bool(plan["include_none_of_above"]):
-                    raw_abstain_ll = sub_obj.get(
-                        "abstention_log_likelihood",
-                        sub_obj.get(
-                            "abstentionLogLikelihood",
-                            sub_obj.get("none_of_above_log_likelihood", sub_obj.get("noneOfAboveLogLikelihood")),
-                        ),
-                    )
-                    if raw_abstain_ll is None:
-                        raise LogprobAlignmentError(
-                            f"choice[{slot_id!r}] requested include_none_of_above=True but response omitted abstention_log_likelihood"
+                if aligned_logs_choice is not None:
+                    slot_meta_entry["log_likelihoods"] = dict(aligned_logs_choice)
+                    if bool(plan["include_none_of_above"]):
+                        raw_abstain_ll = sub_obj.get(
+                            "abstention_log_likelihood",
+                            sub_obj.get(
+                                "abstentionLogLikelihood",
+                                sub_obj.get("none_of_above_log_likelihood", sub_obj.get("noneOfAboveLogLikelihood")),
+                            ),
                         )
-                    abstain_ll = self._coerce_log_likelihood(
-                        raw_abstain_ll, f"choice[{slot_id!r}].abstention_log_likelihood"
-                    )
-                    abstention_key = str(plan["abstention_key"])
-                    combined_logs = dict(aligned_logs)
-                    combined_logs[abstention_key] = abstain_ll
-                    norm_probs = self._normalize_log_likelihood_map(
-                        combined_logs, f"choice[{slot_id!r}]"
-                    )
-                    abstention_lls[slot_id] = abstain_ll
-                    slot_meta_entry["abstention_log_likelihood"] = abstain_ll
-                    slot_meta_entry["abstention_probability"] = norm_probs[abstention_key]
-                else:
-                    norm_probs = self._normalize_log_likelihood_map(
-                        aligned_logs, f"choice[{slot_id!r}]"
-                    )
+                        if raw_abstain_ll is None:
+                            raise LogprobAlignmentError(
+                                f"choice[{slot_id!r}] requested include_none_of_above=True but response omitted abstention_log_likelihood"
+                            )
+                        abstain_ll = self._coerce_log_likelihood(
+                            raw_abstain_ll, f"choice[{slot_id!r}].abstention_log_likelihood"
+                        )
+                        abstention_key = str(plan["abstention_key"])
+                        combined_logs = dict(aligned_logs_choice)
+                        combined_logs[abstention_key] = abstain_ll
+                        norm_probs = self._normalize_log_likelihood_map(
+                            combined_logs, f"choice[{slot_id!r}]"
+                        )
+                        abstention_lls[slot_id] = abstain_ll
+                        slot_meta_entry["abstention_log_likelihood"] = abstain_ll
+                        slot_meta_entry["abstention_probability"] = norm_probs[abstention_key]
+                    else:
+                        norm_probs = self._normalize_log_likelihood_map(
+                            aligned_logs_choice, f"choice[{slot_id!r}]"
+                        )
+                raw_choice_conf = entry.get("confidence", sub_obj.get("confidence"))
+                slot_meta_entry["confidence"] = (
+                    self._coerce_probability_unit(raw_choice_conf, f"choice[{slot_id!r}].confidence")
+                    if raw_choice_conf is not None
+                    else max(norm_probs.values())
+                )
                 distributions[slot_id] = norm_probs
                 slots_meta[slot_id] = slot_meta_entry
 

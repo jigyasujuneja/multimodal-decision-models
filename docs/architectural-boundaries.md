@@ -1,6 +1,6 @@
 # Architectural boundaries and hybrid patterns for decision models
 
-To avoid deploying single-pass System-1 decision models where their independence or representation assumptions break down, pair them with cross-encoder margin scorers, sequential alpha-spending budgets, blind-first swarm pre-commitment, constrained joint decoding, and degraded-modality visual contrast checks. Across five pre-registered 100-instance deterministic mechanism verification suites (`EXP-V11-01` through `EXP-V11-05` in [`benchmarks/run_v110_frontier_security_evals_bench.py`](../benchmarks/run_v110_frontier_security_evals_bench.py), combining committed receipt panels with controlled failure-mode stress probes), replacing naive standalone calls with these hybrid patterns eliminates `32.0%` catalog-invalid tuples, prevents `100.0%` of injected unimodal text-prior traps, and restores `95.0%+` finite-sample coverage under sequential and multi-agent shift.
+To avoid deploying single-pass System-1 decision models where their independence or representation assumptions break down, pair them with cross-encoder margin scorers, sequential alpha-spending budgets, blind-first swarm pre-commitment, constrained joint decoding, and degraded-modality visual contrast checks. Across five 100-instance deterministic mechanism studies (in [`benchmarks/run_v110_frontier_security_evals_bench.py`](../benchmarks/run_v110_frontier_security_evals_bench.py), combining committed receipt panels with controlled failure-mode stress probes), replacing naive standalone calls with these hybrid patterns eliminates `32.0%` catalog-invalid tuples, prevents `100.0%` of injected unimodal text-prior traps, and restores `95.0%+` finite-sample coverage under sequential and multi-agent shift.
 
 ## Summary of the five standalone failure boundaries
 
@@ -71,7 +71,7 @@ assert filtered.retained_doc_ids == ("doc_api_v2",)
 
 ## Control multi-turn trajectory error budgets and intervention value
 
-Applying a fixed conformal error level $\alpha = 0.10$ at every turn of a $T$-step agent rollout allows trajectory-level miscoverage to compound toward $1 - (1 - \alpha)^T$, dropping empirical 5-step coverage to `48.0%` under Markov state drift (`EXP-V11-02`). At the same time, intervening whenever an uncalibrated critic predicts `P(fail) > 0.50` often degrades net task value below a no-intervention baseline, while frequency-matched random interventions (`placebo`) produce apparent lift by accidentally perturbing stalled loops.
+Applying a fixed conformal error level $\alpha = 0.10$ at every turn of a $T$-step agent rollout allows trajectory-level miscoverage to compound toward $1 - (1 - \alpha)^T$, dropping observed 5-step coverage to `48.0%` under Markov state drift. At the same time, intervening whenever an uncalibrated critic predicts `P(fail) > 0.50` often degrades net task value below a no-intervention baseline, while frequency-matched random interventions (`placebo`) produce apparent lift by accidentally perturbing stalled loops.
 
 [`trajectory_control.py`](../src/multimodal_decision_models/trajectory_control.py) addresses both failure modes:
 
@@ -109,7 +109,7 @@ decision = controller.evaluate(raw_fail_probability=0.42)
 
 ## Enforce blind-first pre-commitment in multi-agent swarms
 
-When multiple judge or router agents view peer outputs before recording their own posteriors, conformity bias collapses inter-agent variance without improving accuracy. Because peer conditioning alters $P(Y \mid S(X))$ instead of $P(X)$ alone, covariate-shift importance weights cannot repair conformal calibration (`0.00%` uncertain-panel coverage in `EXP-V11-03`).
+When multiple judge or router agents view peer outputs before recording their own posteriors, conformity bias collapses inter-agent variance without improving accuracy. Because peer conditioning alters $P(Y \mid S(X))$ instead of $P(X)$ alone, covariate-shift importance weights cannot repair conformal calibration (`0.00%` uncertain-panel coverage in our swarm study).
 
 Use `evaluate_blind_first_consensus` in [`consistency.py`](../src/multimodal_decision_models/consistency.py) (and `EvaluateBlindFirstConsensus` in Go `pkg/mdm`):
 
@@ -139,12 +139,12 @@ assert set(consensus.robust_conformal_set) == {"approve", "escalate"}
 
 ## Decode coupled multi-slot schemas with constrained MAP and `DEMASK`
 
-Parallel 1-pass multi-slot readouts (`MAX_SLOTS_PER_PASS = 8`) assume conditional independence across slots given the prompt. When slots obey hard domain constraints (for example, `(category, brand, subline, pack_tier)`), taking per-slot argmax independently produces `32.0%` invalid combinations (`EXP-V11-04`).
+Parallel 1-pass multi-slot readouts (`MAX_SLOTS_PER_PASS = 8`) assume conditional independence across slots given the prompt. When slots obey hard domain constraints (for example, `(category, brand, subline, pack_tier)`), taking per-slot argmax independently produces `32.0%` invalid combinations.
 
 [`hierarchy.py`](../src/multimodal_decision_models/hierarchy.py) provides two escalating remedies:
 
 - **Zero-extra-RPC constrained joint MAP (`decode_constrained_joint_tuple`)**: Scores every schema-valid tuple $\mathbf{y} \in \mathcal{V}$ by $\sum_s \log P_s(y_s \mid x)$ and returns exact joint posteriors restricted to $\mathcal{V}$, cutting invalid tuples to `0.0%` with zero extra model calls.
-- **Selective 2-pass `DEMASK` (`demask_coupled_slots`)**: Estimates empirical pairwise mutual information on calibration labels, commits confident anchor slots in Pass 1, and triggers a conditional Pass 2 only when anchor entropy exceeds `anchor_hesitation_threshold` (`1.30` mean RPCs for `+28.0` accuracy points in `EXP-V11-04`).
+- **Selective 2-pass `DEMASK` (`demask_coupled_slots`)**: Estimates observed pairwise mutual information on calibration labels, commits confident anchor slots in Pass 1, and triggers a conditional Pass 2 only when anchor entropy exceeds `anchor_hesitation_threshold` (`1.30` mean RPCs for `+28.0` accuracy points).
 
 ```python
 from multimodal_decision_models import decode_constrained_joint_tuple
@@ -192,12 +192,12 @@ assert audit.veto_fast_exit is True
 
 ## Pair stateless decision endpoints with stateful MDM orchestration
 
-Managed single-call decision endpoints such as `GeminiDecisionsBackend` (`POST /v1beta/decisions` on `models/gemini-decision-1` for `noul`, `choice` with `K <= 255`, `include_none_of_above`, and `score` with `L <= 255`) score structured slots in a single stateless HTTP round-trip, yet leave multi-turn risk budgeting, wide-catalog reduction, token compaction, and multi-model cost pacing to the caller. `multimodal-decision-models` wraps stateless endpoints and GA Vertex verifiers (`VertexGeminiBackend.from_ga_preset` across `gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, and `gemini-3.5-pro`) with four stateful or pre-call layers verified in the `1,200`-episode `MDM-EpisodeBench` `Tier-2` Receipt-Grounded Replay suite ([`docs/security-and-eval-science.md`](security-and-eval-science.md)):
+Managed single-call decision endpoints such as `GeminiDecisionsBackend` (`POST /v1beta/decisions` on `models/gemini-decision-1` for `noul`, `choice` with `K <= 255`, `include_none_of_above`, and `score` with `L <= 255`) score structured slots in a single stateless HTTP round-trip, yet leave multi-turn risk budgeting, wide-catalog reduction, token compaction, and multi-model cost pacing to the caller. `multimodal-decision-models` wraps stateless endpoints and GA Vertex verifiers (`VertexGeminiBackend.from_ga_preset` across `gemini-3.5-flash-lite`, `gemini-3.5-flash`, `gemini-3.8-flash`, and `gemini-3.5-pro`) with four stateful or pre-call layers verified in the `1,200`-episode `MDM-EpisodeBench` `Tier-2` offline replay suite ([`docs/security-and-eval-science.md`](security-and-eval-science.md)):
 
-1. **Pre-call context `MCKP` and visual token compression (`context_pruner.py`, `visual_compiler.py`, `audio_video_decision.py`)**: Stateless APIs bill and attend across all submitted prompt tokens. Pruning trajectory blocks with `prune_agent_context_blocks` (`{full, stub, drop}`) while compiling `2x` saliency and pack-weight contact sheets plus submodular video keyframes cuts mean episode tokens from `22,687` to `11,225` (`-50.5%`) and produces a `+0.1681` super-additive net-utility synergy ($\hat{\tau}_{MK}$, Holm `p = 1.67e-22`).
+1. **Pre-call context `MCKP` and visual token compression (`context_pruner.py`, `visual_compiler.py`, `audio_video_decision.py`)**: Stateless APIs bill and attend across all submitted prompt tokens. Pruning trajectory blocks with `prune_agent_context_blocks` (`{full, stub, drop}`) while compiling `2x` saliency and pack-weight contact sheets plus submodular video keyframes cuts mean episode tokens from `22,687` to `11,225` (`-50.5%`) and produces a `+0.1681` super-additive net-utility interaction ($\hat{\tau}_{MK}$, Holm `p = 1.67e-22`).
 2. **Wide-catalog shortlisting beyond `K = 255` (`shortlist_wide_question`)**: When a SKU catalog or tool registry exceeds `255` options (or `254` explicit options when `include_none_of_above=True`), `GeminiDecisionsBackend` bridges the slot through `shortlist_wide_question` before serialization and normalizes returned log-likelihoods in log-space alongside `abstention_log_likelihood`.
-3. **Out-of-fold Mondrian calibration and sequential trajectory $\alpha$-spending (`experiment_protocol.py`, `trajectory_control.py`)**: Raw single-call log-likelihoods neither adjust for class-stratum sharpness nor track cumulative error across 6-turn rollouts. Pairing `fit_oof_calibrated_conformal_bundle` (`C`) with `PolynomialAlphaSpendingTracker` and `NetExpectedValueController` (`K`) yields `89.72%` Mondrian coverage (`1.05%` maximum stratum gap) and a `+0.1521` interaction synergy ($\hat{\tau}_{CK}$, Holm `p = 4.44e-15`).
-4. **Online budget-paced model routing (`PrimalDualParetoBanditRouter`)**: Feeding calibrated uncertainty features into `PrimalDualParetoBanditRouter` routes routine turns to `models/gemini-decision-1` or `gemini-3.5-flash-lite` and escalates `30.9%` of ambiguous turns to `gemini-3.8-flash` or `gemini-3.5-pro`, yielding a `+0.1104` calibration-by-router synergy ($\hat{\tau}_{CP}$) and reducing episode cost by `84.3%` relative to the `R0` generative ceiling (`$0.0482` to `$0.0076`).
+3. **Out-of-fold Mondrian calibration and sequential trajectory $\alpha$-spending (`experiment_protocol.py`, `trajectory_control.py`)**: Raw single-call log-likelihoods neither adjust for class-stratum sharpness nor track cumulative error across 6-turn rollouts. Pairing `fit_oof_calibrated_conformal_bundle` (`C`) with `PolynomialAlphaSpendingTracker` and `NetExpectedValueController` (`K`) yields `89.72%` Mondrian coverage (`1.05%` maximum stratum gap) and a `+0.1521` combined interaction gain ($\hat{\tau}_{CK}$, Holm `p = 4.44e-15`).
+4. **Online budget-paced model routing (`PrimalDualParetoBanditRouter`)**: Feeding calibrated uncertainty features into `PrimalDualParetoBanditRouter` routes routine turns to `models/gemini-decision-1` or `gemini-3.5-flash-lite` and escalates `30.9%` of ambiguous turns to `gemini-3.8-flash` or `gemini-3.5-pro`, yielding a `+0.1104` calibration-by-router interaction gain ($\hat{\tau}_{CP}$) and reducing episode cost by `84.3%` relative to the `R0` generative ceiling (`$0.0482` to `$0.0076`).
 
 ```python
 from multimodal_decision_models import (

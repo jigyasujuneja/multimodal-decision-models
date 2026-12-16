@@ -15,10 +15,10 @@
 
 """Five-Rung & 2^4 Factorial Ablation Benchmark Runner for Multimodal Decision Models.
 
-Evidence Mode (3-Bucket Claim Discipline):
-  - Receipt-Grounded Replay: Evaluates real empirical model probability, token, and latency
-    receipts committed under ``benchmarks/data/*.jsonl`` paired with real decoded PNG and WAV
-    fixtures in ``benchmarks/data/fixtures/``, executing live deterministic MDM calibration,
+Evaluation Mode:
+  - Offline Receipt Replay: Evaluates saved model probability, token, and latency
+    receipts committed under ``benchmarks/data/*.jsonl`` paired with decoded PNG and WAV
+    fixtures in ``benchmarks/data/fixtures/``, executing deterministic MDM calibration,
     5-fold OOF Mondrian/RAPS conformal prediction, dual-buffer visual compilation, submodular
     spatiotemporal keyframe selection, untrusted ASR transcript fencing, submodular context
     knapsack pruning, polynomial trajectory alpha-spending, Platt-calibrated NEVC loop gating,
@@ -53,7 +53,7 @@ DEFAULT_LOCK_PATH = BENCH_DIR / "locks" / "mdm_episodebench_v1.lock.json"
 DEFAULT_RESULTS_JSON = BENCH_DIR / "results" / "mdm_factorial_ablation_results.json"
 DEFAULT_REPORT_MD = BENCH_DIR / "results" / "mdm_factorial_ablation_report.md"
 
-EVIDENCE_BUCKET_LABEL = "Receipt-Grounded Replay"
+EVALUATION_MODE_LABEL = "Offline Receipt Replay"
 TURNS_PER_EPISODE = 6
 EPISODES_PER_CLUSTER = 4
 TARGET_ALPHA = 0.10
@@ -2090,7 +2090,7 @@ def run_tier_ablation(
 
     return {
         "tier": tier,
-        "evidence_mode": EVIDENCE_BUCKET_LABEL,
+        "evidence_mode": EVALUATION_MODE_LABEL,
         "elapsed_sec": round(elapsed_sec, 3),
         "split_manifest": {
             "benchmark_id": active_lock.benchmark_id,
@@ -2170,7 +2170,7 @@ def run_tier_ablation(
 
 
 def _render_markdown_report(all_results: Mapping[str, Any]) -> str:
-    """Render comprehensive GitHub-flavored Markdown report for Tier-2 and Tier-1 runs."""
+    """Render GitHub-flavored Markdown report for Tier-2 and Tier-1 runs."""
     tiers_map = all_results["tiers"]
     primary_key = "tier2" if "tier2" in tiers_map else next(iter(tiers_map.keys()))
     primary = tiers_map[primary_key]
@@ -2183,9 +2183,9 @@ def _render_markdown_report(all_results: Mapping[str, Any]) -> str:
     lines: list[str] = [
         "# MDM Five-Rung & 2^4 Factorial Ablation Benchmark Report",
         "",
-        f"- **Evidence Bucket (3-Bucket Claim Discipline)**: **{EVIDENCE_BUCKET_LABEL}** "
-        "(real empirical model probability/token receipts in `benchmarks/data/*.jsonl` + real decoded "
-        "PNG/WAV fixtures in `benchmarks/data/fixtures/`, paired with live deterministic execution of "
+        f"- **Evaluation Mode**: **{EVALUATION_MODE_LABEL}** "
+        "(saved model probability/token receipts in `benchmarks/data/*.jsonl` + decoded "
+        "PNG/WAV fixtures in `benchmarks/data/fixtures/`, paired with deterministic execution of "
         "MDM calibration, 5-fold OOF Mondrian/RAPS conformal prediction, dual-buffer visual compilation, "
         "submodular keyframe selection, untrusted ASR fencing, context knapsack pruning, polynomial "
         "alpha-spending, NEVC loop gating, and primal-dual Pareto contextual bandit routing; zero live "
@@ -2476,7 +2476,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     combined_payload = {
         "benchmark_suite": "MDM-EpisodeBench-Factorial-Ablation",
         "version": "1.0.0",
-        "evidence_mode": EVIDENCE_BUCKET_LABEL,
+        "evidence_mode": EVALUATION_MODE_LABEL,
         "factors": list(FACTOR_NAMES),
         "tiers": existing_tiers,
     }

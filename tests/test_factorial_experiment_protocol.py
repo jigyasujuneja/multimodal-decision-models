@@ -396,7 +396,7 @@ class FactorialProtocolAndShapleyTests(unittest.TestCase):
         )
 
     def test_committed_episodebench_tier2_lockfile_integrity(self) -> None:
-        """Verify committed benchmarks/locks/mdm_episodebench_v1.lock.json passes G03/G13 gates."""
+        """Verify committed benchmarks/locks/mdm_episodebench_v1.lock.json passes SHA-256 dedup and cluster-disjoint checks."""
         repo_root = Path(__file__).resolve().parents[1]
         lock_path = repo_root / "benchmarks" / "locks" / "mdm_episodebench_v1.lock.json"
         self.assertTrue(lock_path.is_file(), f"Missing lockfile at {lock_path}")

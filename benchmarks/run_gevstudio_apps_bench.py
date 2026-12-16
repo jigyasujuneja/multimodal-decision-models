@@ -105,8 +105,8 @@ def _call_gevstudio_raw(
         t0 = time.perf_counter()
         out = ""
         try:
-            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-                out = resp.read().decode("utf-8").strip()
+            with urllib.request.urlopen(req, timeout=timeout_sec) as http_response:
+                out = http_response.read().decode("utf-8").strip()
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last_error = str(exc)
         dt_ms = (time.perf_counter() - t0) * 1000.0
@@ -273,8 +273,8 @@ def run_vision_arena_benchmark(golden: Mapping[str, Any]) -> dict[str, Any]:
             "media": [scene_media[sid]],
             "questions": q_map,
         }
-        resp, dt_ms = _call_gevstudio_raw(payload, target=target_id, timeout_sec=30)
-        return target_id, sid, resp, dt_ms
+        response_payload, dt_ms = _call_gevstudio_raw(payload, target=target_id, timeout_sec=30)
+        return target_id, sid, response_payload, dt_ms
 
     with cf.ThreadPoolExecutor(max_workers=4) as pool:
         futs = [
@@ -283,8 +283,8 @@ def run_vision_arena_benchmark(golden: Mapping[str, Any]) -> dict[str, Any]:
             for scene in scenes
         ]
         for f in cf.as_completed(futs):
-            tid, sid, resp, dt_ms = f.result()
-            raw_cache[(tid, sid)] = (resp, dt_ms)
+            target_key, sid, response_payload, dt_ms = f.result()
+            raw_cache[(target_key, sid)] = (response_payload, dt_ms)
 
     for label, target_id in targets:
         scene_evals = []
@@ -295,8 +295,8 @@ def run_vision_arena_benchmark(golden: Mapping[str, Any]) -> dict[str, Any]:
 
         for scene in scenes:
             sid = scene["id"]
-            resp, dt_ms = raw_cache[(target_id, sid)]
-            ev = _score_vision_scene_response(scene, resp, dt_ms)
+            response_payload, dt_ms = raw_cache[(target_id, sid)]
+            ev = _score_vision_scene_response(scene, response_payload, dt_ms)
             scene_evals.append(ev)
             all_probs.extend(ev["brier_probs"])
             all_targets.extend(ev["brier_targets"])
@@ -544,15 +544,15 @@ def run_triage_arena_benchmark(golden: Mapping[str, Any]) -> dict[str, Any]:
     def _eval_one(target_id: str, case: Mapping[str, Any]) -> tuple[str, str, dict[str, Any], float]:
         q_map = {q["key"]: q["spec"] for q in case["questions"]}
         payload = {"state": case["state"], "questions": q_map}
-        resp, dt = _call_gevstudio_raw(payload, target=target_id, timeout_sec=25)
-        return target_id, case["id"], resp, dt
+        response_payload, dt = _call_gevstudio_raw(payload, target=target_id, timeout_sec=25)
+        return target_id, case["id"], response_payload, dt
 
     def _eval_target_cases(target_id: str) -> None:
         with cf.ThreadPoolExecutor(max_workers=2) as sub_pool:
             futs = [sub_pool.submit(_eval_one, target_id, c) for c in cases]
             for f in cf.as_completed(futs):
-                tid, cid, resp, dt = f.result()
-                raw_case_outputs[tid][cid] = (resp, dt)
+                target_key, cid, response_payload, dt = f.result()
+                raw_case_outputs[target_key][cid] = (response_payload, dt)
 
     with cf.ThreadPoolExecutor(max_workers=len(targets)) as pool:
         t_futs = [pool.submit(_eval_target_cases, target_id) for _, target_id in targets]
@@ -575,9 +575,9 @@ def run_triage_arena_benchmark(golden: Mapping[str, Any]) -> dict[str, Any]:
 
         for c in cases:
             sid = c["suiteId"]
-            resp, dt_ms = case_lookup(c)
+            response_payload, dt_ms = case_lookup(c)
             latencies.append(dt_ms)
-            answers = resp.get("answers") or {}
+            answers = response_payload.get("answers") or {}
             case_matched = 0
             for q in c["questions"]:
                 qkey = q["key"]
@@ -771,7 +771,7 @@ def run_triage_arena_benchmark(golden: Mapping[str, Any]) -> dict[str, Any]:
 
 
 # ============================================================================
-# 3. GitHub `multimodal-decision-models` (v0.4.0–v0.8.0) Live Suites on Gev Studio
+# 3. GitHub `multimodal-decision-models` (v0.4.0-v0.8.0) Live Suites on Gev Studio
 # ============================================================================
 
 
@@ -968,8 +968,8 @@ def run_mdm_multimodal_suites_on_gevstudio() -> dict[str, Any]:
             },
             "questions": som_wire_questions,
         }
-        resp, _ = _call_gevstudio_raw(payload, target="gemini-decision-1")
-        ans_mark = ((resp.get("answers") or {}).get("next_target_mark") or {})
+        response_payload, _ = _call_gevstudio_raw(payload, target="gemini-decision-1")
+        ans_mark = ((response_payload.get("answers") or {}).get("next_target_mark") or {})
         mark_probs = {m.id: float((ans_mark.get("probabilities") or {}).get(m.id, 1e-6)) for m in som_marks}
         tot_m = sum(mark_probs.values())
         mark_probs = {k: v / tot_m for k, v in mark_probs.items()}
@@ -1201,7 +1201,7 @@ def main() -> None:
             f"Brier={m_stat['brier']:.4f}, p50={m_stat['p50_latency_ms']}ms"
         )
 
-    print("[3/4] Running GitHub multimodal-decision-models (v0.4.0–v0.8.0) Suites on Gev Studio...")
+    print("[3/4] Running GitHub multimodal-decision-models (v0.4.0-v0.8.0) Suites on Gev Studio...")
     mdm_suites_res = run_mdm_multimodal_suites_on_gevstudio()
     for s_name, s_stat in mdm_suites_res.items():
         print(

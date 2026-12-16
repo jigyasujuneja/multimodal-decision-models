@@ -215,8 +215,7 @@
   <text x="460" y="532" font-size="10.2" font-weight="400" fill="#5F6368" text-anchor="middle">Latency: n=50 Multi-Task Calibration (measured). Escalation split: n=3,600 MDM-EpisodeBench turns (replay).</text>
 </svg>
       </figure>
-      <p>All 12 diagrams share one tonal palette: cobalt blue for model backends, teal for calibration, indigo for conformal prediction sets, amber for state and pruning, crimson for risk and quarantine, and green for verified bounds.</p>
-      <p>All metrics and file pointers are pinned to v1.3.1 (docs/metrics.yaml) and labeled by evidence bucket: Measured (live endpoint receipts), Replay (deterministic offline execution over locked receipts), or Modeled (controlled zero-RNG simulation).</p>
+      <p>Metrics and file pointers match v1.3.1 (docs/metrics.yaml). Each figure notes whether its numbers come from live endpoint runs (Measured), offline replay on saved model outputs (Replay), or synthetic simulation (Modeled).</p>
     </section>
     <section class="chapter" id="what-is-harness">
       <h2>Decision harness</h2>
@@ -251,7 +250,7 @@
   <rect x="0.75" y="0.75" width="918.5" height="296.5" rx="14" fill="#F8FAFD" stroke="#DADCE0" stroke-width="1.5"/>
   <rect x="1.5" y="1.5" width="917" height="295" rx="13.5" fill="url(#fig02-grid)"/>
   <text x="24" y="32" font-size="15.5" font-weight="700" fill="#1F1F1F">Figure 2. Where the model ends and the decision harness begins</text>
-  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">Weights stay stateless and swappable; risk control, calibration, and fencing live outside</text>
+  <text x="24" y="50" font-size="11.2" font-weight="400" fill="#5F6368">Weights stay stateless and swappable; risk control, calibration, and fencing stay outside</text>
   <rect x="796.4" y="16" width="101.6" height="22" rx="11" fill="#F0F4F9" stroke="#DADCE0" stroke-width="1"/>
   <text x="847.2" y="30.5" font-size="10" font-weight="600" fill="#444746" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">Architecture</text>
   <line x1="24" y1="62" x2="896" y2="62" stroke="#DADCE0" stroke-width="1"/>
@@ -287,10 +286,10 @@
   <text x="772.0" y="217.4" font-size="9.8" font-weight="600" fill="#3730A3" text-anchor="middle">Gate</text>
   <rect x="810.6666666666666" y="200" width="65.33333333333333" height="28" rx="14.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.1"/>
   <text x="843.3" y="217.4" font-size="9.8" font-weight="600" fill="#B3261E" text-anchor="middle">Guard</text>
-  <text x="460" y="278" font-size="11.5" font-weight="500" fill="#444746" text-anchor="middle">Separating weights from policy lets one calibration and risk contract span five inference paradigms.</text>
+  <text x="460" y="278" font-size="11.5" font-weight="500" fill="#444746" text-anchor="middle">Separating weights from policy lets one calibration and risk contract span five model backends.</text>
 </svg>
       </figure>
-      <p>The model weights score candidate options. The decision harness wraps those scores in three orthogonal layers: Calibrate (align probabilities), Gate (abstain or escalate on ambiguity), and Guard (fence untrusted input and log deterministic receipts).</p>
+      <p>The model weights score candidate options. The decision harness wraps those scores in three layers: Calibrate (align probabilities), Gate (abstain or escalate on ambiguity), and Guard (fence untrusted input and log audit receipts).</p>
       <p>Teams rarely turn on all five layers on day one. Each step in the ladder below addresses one specific failure mode:</p>
       <figure class="diagram">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 304" width="920" height="304" font-family="'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif" role="img" aria-labelledby="fig03-title fig03-desc" class="mdm-svg">
@@ -1007,10 +1006,10 @@ cset = conformal_prediction_set(probs, q_hat=q_hat)          # conformal.py:L457
   <text x="776" y="210" font-size="11" font-weight="500" fill="#444746" text-anchor="middle">static + 2-slot gate</text>
   <text x="50" y="270" font-size="12.5" font-weight="700" fill="#1F1F1F" text-anchor="start">Decisions API</text>
   <rect x="224" y="252" width="176" height="28" rx="14.0" fill="#E8F0FE" stroke="#1967D2" stroke-width="1.1"/>
-  <text x="312.0" y="269.2" font-size="9.2" font-weight="600" fill="#0B57D0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">POST /v1beta/decisions</text>
+  <text x="312.0" y="269.2" font-size="9.2" font-weight="600" fill="#0B57D0" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">gemini-decision-2 / 1</text>
   <rect x="464" y="252" width="168" height="28" rx="14.0" fill="#E4F7FB" stroke="#007B83" stroke-width="1.1"/>
   <text x="548.0" y="269.4" font-size="9.8" font-weight="600" fill="#006064" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">server-side logits</text>
-  <text x="776" y="270" font-size="11" font-weight="500" fill="#444746" text-anchor="middle">schema validation</text>
+  <text x="776" y="270" font-size="11" font-weight="500" fill="#444746" text-anchor="middle">ordinal conf + schema</text>
   <path d="M 29 297 L 891 297 L 891 344 Q 891 355 880 355 L 40 355 Q 29 355 29 344 Z" fill="#E6F4EA" fill-opacity="0.55"/>
   <text x="50" y="330" font-size="12.5" font-weight="700" fill="#137333" text-anchor="start">mdm (this repo)</text>
   <rect x="224" y="312" width="176" height="28" rx="14.0" fill="#E6F4EA" stroke="#146C2E" stroke-width="1.1"/>
@@ -1029,7 +1028,7 @@ cset = conformal_prediction_set(probs, q_hat=q_hat)          # conformal.py:L457
           <tbody>
             <tr><td><strong>Raw LLM prompt</strong></td><td>Quick prototypes and open-ended generation</td><td>No calibration, slow (~4.2 s verbalized), exposed to prompt injection</td></tr>
             <tr><td><strong>dgem</strong></td><td>Self-hosted local or Cloud Run single-pass serving</td><td>Requires hosting weights; no joint conformal tuples or MCKP pruner</td></tr>
-            <tr><td><strong>Managed Decisions API</strong></td><td>Turnkey hosted /v1beta/decisions without GPU ops</td><td>Managed endpoint only; client-side cascades and fencing live in mdm</td></tr>
+            <tr><td><strong>Managed Decisions API</strong></td><td>Turnkey hosted /v1beta/decisions (gemini-decision-2 and gemini-decision-1) without GPU ops</td><td>Managed endpoint only; Decision 2 drops include_none_of_above (use explicit fallback or mdm cascades)</td></tr>
             <tr><td><strong>mdm (this repo)</strong></td><td>Production routing with bounded risk across Py, Go, TS, MCP</td><td>Needs a labeled calibration split to fit T and conformal q_hat</td></tr>
           </tbody>
         </table>
@@ -1181,11 +1180,11 @@ cset = conformal_prediction_set(probs, q_hat=q_hat)          # conformal.py:L457
   <text x="758" y="514" font-size="9.4" font-weight="500" fill="#5F6368" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace">O(N) escape, canary, HMAC</text>
 </svg>
       </figure>
-      <p>Limitations: the n=50 multi-task latency benchmark spans 11 clusters, so small-sample confidence intervals are wide; EpisodeBench and typed-decisions numbers are offline replays over locked receipts, not live traffic; and the v1.1.0 security suite (10/10 studies, n=1,000) is a zero-RNG modeled evaluation. Recalibrate thresholds on your own labeled split before enabling auto-execution.</p>
+      <p>Limitations: the n=50 multi-task latency benchmark spans 11 clusters, so small-sample confidence intervals are wide. EpisodeBench and typed-decisions numbers come from offline replay on saved model outputs, not live traffic, and the v1.1.0 security suite (10/10 studies, n=1,000) is a deterministic synthetic evaluation. Recalibrate thresholds on your own labeled split before enabling auto-execution.</p>
     </section>
     <aside class="quickstart-card" id="quickstart">
       <h2>Run it locally (USD 0 offline)</h2>
-      <p>Install the Python package and run the deterministic unit test suite without live credentials or GPUs:</p>
+      <p>Install the Python package and run the offline unit test suite without credentials or GPUs:</p>
       <pre><code>git clone https://github.com/jigyasujuneja/multimodal-decision-models.git
 cd multimodal-decision-models
 pip install -e .

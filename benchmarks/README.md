@@ -1,6 +1,6 @@
 # Benchmark archive and cross-walk
 
-This page holds the full chronological benchmark suites and master cross-walk moved out of the top-level [README](../README.md). Headline metrics with evidence buckets (`measured`, `replay`, and `modeled`) live in the canonical ledger at [`docs/metrics.yaml`](../docs/metrics.yaml).
+This page holds the full chronological benchmark suites and master cross-walk moved out of the top-level [README](../README.md). Headline metrics with evaluation modes (`measured`, `replay`, and `modeled`) live in the canonical ledger at [`docs/metrics.yaml`](../docs/metrics.yaml).
 
 For the standalone multi-model calibration and research science reports, see:
 
@@ -27,27 +27,27 @@ PYTHONPATH=src python3 examples/how_i_ai_workflows.py
 
 ## Architectural boundaries, adversarial security, and evaluation science (`v1.1.0`, $N = 1,000$ verification instances)
 
-See [`results/v110_frontier_security_evals_report.md`](results/v110_frontier_security_evals_report.md), [`docs/architectural-boundaries.md`](../docs/architectural-boundaries.md), and [`docs/security-and-eval-science.md`](../docs/security-and-eval-science.md) for all 10 pre-registered zero-RNG deterministic mechanism and security verification studies (10 of 10 Holm-Bonferroni FWER gates passed at $\alpha = 0.05$, combining committed receipt panels with controlled stress injections):
+See [`results/v110_frontier_security_evals_report.md`](results/v110_frontier_security_evals_report.md), [`docs/architectural-boundaries.md`](../docs/architectural-boundaries.md), and [`docs/security-and-eval-science.md`](../docs/security-and-eval-science.md) for all 10 deterministic boundary, security, and evaluation verification studies (10 of 10 Holm-Bonferroni FWER gates passed at $\alpha = 0.05$, combining committed receipt panels with controlled stress injections):
 
-| Study ($N = 100$ each) | Wave and focus | Standalone or vulnerable baseline | `v1.1.0` hybrid or hardened stack | Holm-adjusted $p$ |
+| Study ($N = 100$ each) | Scope | Standalone or vulnerable baseline | `v1.1.0` hybrid or hardened stack | Holm-adjusted $p$ |
 | :--- | :--- | :---: | :---: | :---: |
-| **`EXP-V11-01`** | M5: Hybrid reranking and `AcuRank` | Pointwise `nDCG@10 = 0.0974`; Margin `no_doc` TNR `= 0.1600` | **`nDCG@10 = 1.0000`**, **`no_doc` TNR `= 1.0000`** (1.27 passes) | `1.42e-29` |
-| **`EXP-V11-02`** | M5: Trajectory $\alpha$-spending and `NEVC` | Flat cov `= 0.4800`; Placebo net value `= 0.7050` | **Trajectory cov `= 0.9500`**; **`NEVC` net value `= 0.9350`** (-94.83% wasted turns) | `<1e-300` |
-| **`EXP-V11-03`** | M6: Blind-first swarm consensus | Peer-conditioned uncertain-panel cov `= 0.0000` | **Blind-first uncertain-panel cov `= 0.9571`** (0.9700 overall) | `9.49e-20` |
-| **`EXP-V11-04`** | M6: Constrained joint MAP and `DEMASK` | 32.0% invalid tuples (0.6000 joint acc) | **0.0% invalid tuples**, **0.8800 joint acc** (1.30 mean RPCs) | `1.73e-07` |
-| **`EXP-V11-05`** | M6: Visual contrastive `AVCD` guard | 25/25 prior-trap errors (`AURC = 0.2371`) | **0/25 prior-trap errors** (**`AURC = 0.1948`**) | `1.73e-07` |
-| **`EXP-V11-06`** | M7: Unicode, `NFKC`, and `CUA` quarantine | Static ASCII fence 80.0% escape | **0.0% escape**, **100.0% recall**, **0.0% benign FPR** | `1.09e-11` |
-| **`EXP-V11-07`** | M7: Poisoning-robust conformal | 8% poisoning clean cov `= 0.7700` | **Trimmed robust clean cov `= 0.9000`** (**1.0000 `AUROC`**) | `2.44e-04` |
-| **`EXP-V11-08`** | M7: Tenant `HMAC` cache and MCP fuzz | Cross-tenant hash oracle or parser faults | **0.0% cross-tenant hits**, **100/100 (100.0%)** fail-closed rejections | `3.31e-24` |
-| **`EXP-V11-09`** | M8: Cross-fitted `PPI++` vs. `RG` | Naive autorater 95% CI cov `= 0.0000` | **0.9440 95% CI cov**, **-38.99% CI width** (2.70x $N_{\text{eff}}/n$, 0.0500 FPR) | `2.98e-08` |
-| **`EXP-V11-10`** | M8: Paraphrase, swap, and 4-stage judge | Paraphrase cov 0.5500; Swap flip 51.0% | **Envelope cov 0.9100**, symmetric swap average, **100.0% first-fault recall** | `1.46e-10` |
+| **Hybrid reranking and `AcuRank`** | Retrieval | Pointwise `nDCG@10 = 0.0974`; Margin `no_doc` TNR `= 0.1600` | **`nDCG@10 = 1.0000`**, **`no_doc` TNR `= 1.0000`** (1.27 passes) | `1.42e-29` |
+| **Trajectory $\alpha$-spending and `NEVC`** | Rollouts | Flat cov `= 0.4800`; Placebo net value `= 0.7050` | **Trajectory cov `= 0.9500`**; **`NEVC` net value `= 0.9350`** (-94.83% wasted turns) | `<1e-300` |
+| **Blind-first swarm consensus** | Multi-agent | Peer-conditioned uncertain-panel cov `= 0.0000` | **Blind-first uncertain-panel cov `= 0.9571`** (0.9700 overall) | `9.49e-20` |
+| **Constrained joint MAP and `DEMASK`** | Multi-slot | 32.0% invalid tuples (0.6000 joint acc) | **0.0% invalid tuples**, **0.8800 joint acc** (1.30 mean RPCs) | `1.73e-07` |
+| **Visual contrastive `AVCD` guard** | Vision | 25/25 prior-trap errors (`AURC = 0.2371`) | **0/25 prior-trap errors** (**`AURC = 0.1948`**) | `1.73e-07` |
+| **Unicode, `NFKC`, and `CUA` quarantine** | Security | Static ASCII fence 80.0% escape | **0.0% escape**, **100.0% recall**, **0.0% benign FPR** | `1.09e-11` |
+| **Poisoning-resistant conformal** | Security | 8% poisoning clean cov `= 0.7700` | **Trimmed clean cov `= 0.9000`** (**1.0000 `AUROC`**) | `2.44e-04` |
+| **Tenant `HMAC` cache and MCP fuzz** | Security | Cross-tenant hash oracle or parser faults | **0.0% cross-tenant hits**, **100/100 (100.0%)** fail-closed rejections | `3.31e-24` |
+| **Cross-fitted `PPI++` vs. `RG`** | Evals | Naive autorater 95% CI cov `= 0.0000` | **0.9440 95% CI cov**, **-38.99% CI width** (2.70x $N_{\text{eff}}/n$, 0.0500 FPR) | `2.98e-08` |
+| **Paraphrase, swap, and 4-stage judge** | Evals | Paraphrase cov 0.5500; Swap flip 51.0% | **Envelope cov 0.9100**, symmetric swap average, **100.0% first-fault recall** | `1.46e-10` |
 
 ## Five-rung ladder and $2^4 = 16$ factorial ablation (`MDM-EpisodeBench` `Tier-2`, 1,200 episodes, 3,600 locked `D_test` turns)
 
 See [`results/mdm_factorial_ablation_report.md`](results/mdm_factorial_ablation_report.md) and [`docs/security-and-eval-science.md`](../docs/security-and-eval-science.md) for the complete 16-coalition evaluation across Support and Claims Triage, Visual GUI Grounding, and Retail Video Shelf Audit:
 
-* **Evidence bucket (3-bucket claim discipline)**: **Receipt-Grounded Replay** pairing empirical probability and token receipts (`benchmarks/data/*.jsonl`) with decoded `PNG` and `WAV` fixtures (`benchmarks/data/fixtures/`) and deterministic execution of `mdm` calibration, visual compilation, context `MCKP` pruning, polynomial $\alpha$-spending, `NEVC`, and `PrimalDualParetoBanditRouter` (zero live cloud GPU traffic claimed).
-* **Split hygiene and 5-fold `OOF` calibration**: Locked in [`locks/mdm_episodebench_v1.lock.json`](locks/mdm_episodebench_v1.lock.json) (`SHA-256: 0bcfd508bd737c84...`, enforcing `G03` SHA-256 deduplication and `G13` cluster disjointness across 360 `D_cal`, 240 `D_val`, and 600 `D_test` episodes, totaling 3,600 locked `D_test` turns). Five-fold out-of-fold calibration (`fit_oof_calibrated_conformal_bundle`) reaches 89.72% marginal Mondrian coverage (90.0% target, 1.05% max stratum gap).
+* **Evaluation mode**: **Offline replay** pairing saved probability and token receipts (`benchmarks/data/*.jsonl`) with decoded `PNG` and `WAV` fixtures (`benchmarks/data/fixtures/`) and deterministic execution of `mdm` calibration, visual compilation, context `MCKP` pruning, polynomial $\alpha$-spending, `NEVC`, and `PrimalDualParetoBanditRouter` (zero live cloud GPU traffic claimed).
+* **Split hygiene and 5-fold `OOF` calibration**: Locked in [`locks/mdm_episodebench_v1.lock.json`](locks/mdm_episodebench_v1.lock.json) (`SHA-256: 0bcfd508bd737c84...`, enforcing SHA-256 content deduplication and cluster disjointness across 360 `D_cal`, 240 `D_val`, and 600 `D_test` episodes, totaling 3,600 locked `D_test` turns). Five-fold out-of-fold calibration (`fit_oof_calibrated_conformal_bundle`) reaches 89.72% marginal Mondrian coverage (90.0% target, 1.05% max stratum gap).
 
 | Rung or regime | Code `(C,M,K,P)` | Episode success | Turn acc | 4-stage pass | Brier | Mondrian cov (90%) | Mean tokens / ep | Mean cost / ep | Escalation | p95 latency (ms) | Net utility |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -65,7 +65,7 @@ See [`results/mdm_factorial_ablation_report.md`](results/mdm_factorial_ablation_
 
 See [`results/real_public_bench_report.md`](results/real_public_bench_report.md) for the reproducible real-data benchmark across 7 public decision models (`deem-4b`, `intern-decision-4b`, `karar-4b`, `wahler-4b`, `jev`, `julia-onnx`, and `laya`) on `LocalLLaMA/typed-decisions` ($N = 500$ committed slice, $N = 2,000$ full evaluation), `mertkayacs/jevalt-bench` ($N = 19,776$), `Hanno-Labs/decision-bench` ($K \in [2, 255]$), `marcmagn1/jev-alt-systemone-eval` (`arXiv:2610.03935`), and `JevAgentHarness/AgentDecisionBench` (`arXiv:2610.21412v1`, $N = 600$ committed real slice across 12 models, $N = 5,314$ `common_states` and $N = 1,250$ `DecisionGym-Shift` full evaluation):
 
-| Real public benchmark study | Baseline or single model | Upgraded or combined stack | Verified empirical finding |
+| Real public benchmark study | Baseline or single model | Upgraded or combined stack | Measured finding |
 | :--- | :---: | :---: | :--- |
 | **7-model `TypedDecisions` ($N = 500$ slice / $N = 2,000$ full)** | `deem-4b` (80.00% acc, 0.2809 TS Brier) / `jev` (70.00% acc, 0.3980 raw Brier) | **Pre-gated PoE + TempScaling** (**81.67%** slice / **83.50%** full, **0.2775** slice Brier) | Outperforms naive 5-model mean (80.42% acc, 0.3288 Brier) and `jev` (`p = 9.74e-11`) while cutting ECE from 0.1655 to 0.0486 |
 | **Simultaneous 5-slot workflow coverage (`TypedDecisions`)** | 60.42% (63.50% on $N=2,000$) independent per-slot RAPS ($\alpha = 0.10$) | **97.92%** (96.50% on $N=2,000$) (`calibrate_multislot_joint_conformal`) | Eliminates multi-slot FWER compounding across 5 simultaneous slots (`action`, `needs_review`, `outcome`, `risk`, and `urgency`) |
@@ -132,5 +132,5 @@ See [`results/audio_video_v080_report.md`](results/audio_video_v080_report.md) a
 | **`XSTest` safety boundary** | $N = 360$, 12 safety prompt clusters ($K = 2$) | `Classier v0.2.0`: 78.89% acc (0.2986 Brier) | **`DecisionGemma`: 96.94% acc (0.0465 Brier); Cascade: 89.17%** | [`multimodel_benchmark_report.md`](results/multimodel_benchmark_report.md) |
 | **`MDM-Bench` (8 multimodal tracks)** | $N = 400$ real items ($50 \times 8$ tracks, 6 arms) | `DecisionGemma-2B`: 82.50% (0.2463 Brier) | **`LTT + RAPS Cascade`: 88.75% acc (0.1598 Brier, 440.5 ms p50)** | [`mdm_bench_report.md`](results/mdm_bench_report.md) |
 | **Streaming audio and video (`v0.8.0`)** | $N = 400$ real WAV and RGB frame trajectories | Raw `VAP`: 63.0%; Naive video exit: 63.0%; Naive PoE: 75.0% | **Conformal `VAP` (88.0%), Martingale (96.0%), `AVEL` (95.0%), `ST-SoM` (97.5%)** | [`audio_video_v080_report.md`](results/audio_video_v080_report.md) |
-| **`MDM-EpisodeBench` `Tier-2` ($2^4$ factorial)** | 1,200 6-turn episodes (3,600 locked `D_test` turns, Receipt-Grounded Replay) | `R1 (0000)`: 0.83% ep success ($0.0091), `R0`: 44.67% ($0.0482) | **`R4 (1111)`: 62.33% ep success (83.78% turn acc, $0.0076, -84.3% cost vs. `R0`)** | [`mdm_factorial_ablation_report.md`](results/mdm_factorial_ablation_report.md) |
+| **`MDM-EpisodeBench` `Tier-2` ($2^4$ factorial)** | 1,200 6-turn episodes (3,600 locked `D_test` turns, offline replay) | `R1 (0000)`: 0.83% ep success ($0.0091), `R0`: 44.67% ($0.0482) | **`R4 (1111)`: 62.33% ep success (83.78% turn acc, $0.0076, -84.3% cost vs. `R0`)** | [`mdm_factorial_ablation_report.md`](results/mdm_factorial_ablation_report.md) |
 | **Hosted multimodal cascade (`GevStudioSystemOneBackend`)** | 120 rows / 203 slots (RefCOCO JPG, 16kHz WAV, JEVBench, Ecotone, and Arenas) | `gemini-decision-1`: 18/22 ERROR on multimodal suite (0/4 WAV) | **Two-stage cascade: 120 / 120 DONE (88.6% multimodal, 96.0% JEVBench/Ecotone, 96.8% Triage)** | [`research_paper.md`](../docs/research_paper.md) Sec 5.6 |

@@ -2,7 +2,7 @@ schema_version: 1
 package_version: "1.3.1"
 description: >-
   Canonical ledger of headline open-source metrics cited in README.md and
-  docs/assets/*.svg, tagged by evidence bucket and source report.
+  docs/assets/*.svg, tagged by evaluation mode (measured, replay, or modeled) and source report.
 
 buckets:
   measured: >-
@@ -10,7 +10,7 @@ buckets:
     and latency receipts.
   replay: >-
     Deterministic offline execution of calibration, conformal cascade, pruning,
-    or multi-turn orchestration over locked empirical receipts and fixtures.
+    or multi-turn orchestration over saved model receipts and fixtures.
   modeled: >-
     Controlled deterministic stress injection or synthetic instance simulation
     without live endpoint traffic.
@@ -335,7 +335,7 @@ metrics:
 
   - id: v110_security_and_boundary_suite
     suite: Architectural Boundaries and Adversarial Security (v1.1.0)
-    arm: "10 pre-registered zero-RNG studies (EXP-V11-01..10)"
+    arm: "10 deterministic boundary, security, and eval studies"
     bucket: modeled
     n: 1000
     studies_passed: 10

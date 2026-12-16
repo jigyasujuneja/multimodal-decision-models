@@ -24,47 +24,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from multimodal_decision_models import (
-    DEFAULT_COSINE_PRIOR_TEMPERATURE,
-    CandidateMark,
-    CascadeDecisionOrchestrator,
-    DecisionQuestion,
-    DecisionTerminalState,
-    DgemSystemOneBackend,
-    HierarchicalDecisionRouter,
-    MockCallableBackend,
-    OpenAILogprobBackend,
-    PairwiseEdge,
-    ShortlistConfig,
-    SwarmAgentProposal,
-    TaxonomyLeaf,
-    TaxonomyTrie,
-    VertexGeminiBackend,
-    apply_layer5_deterministic_guards,
-    arbitrate_swarm_locks,
-    assign_box_to_grid_4x4,
-    assign_box_to_grid_cell,
-    build_contrastive_criteria,
-    build_prefix_taxonomy_trie,
-    build_set_of_marks_questions,
-    check_transitive_triangles,
-    csls_hubness_scores,
-    expected_mark_center_from_probabilities,
-    filter_marks_by_grid_cell,
-    grid_4x4_cell_bounds,
-    normalize_cosine_prior_logits,
-    normalized_entropy,
-    packed_bracket_pass_count,
-    parse_pack_multiplier,
-    point_in_box,
-    pre_gated_bayesian_poe_fusion,
-    score_probabilistic_triangles,
-    select_containing_or_nearest_mark,
-    shortlist_wide_question,
-    stage2a_fast_exit_gate,
-    trie_constrained_joint_decode,
-    validate_pack_quantity_consistency,
-)
+from multimodal_decision_models import DEFAULT_COSINE_PRIOR_TEMPERATURE, CandidateMark, CascadeDecisionOrchestrator, DecisionQuestion, DecisionTerminalState, DgemSystemOneBackend, HierarchicalDecisionRouter, MockCallableBackend, OpenAILogprobBackend, PairwiseEdge, ShortlistConfig, SwarmAgentProposal, TaxonomyLeaf, TaxonomyTrie, VertexGeminiBackend, apply_layer5_deterministic_guards, arbitrate_swarm_locks, assign_box_to_grid_4x4, assign_box_to_grid_cell, build_contrastive_criteria, build_prefix_taxonomy_trie, build_set_of_marks_questions, check_transitive_triangles, csls_hubness_scores, expected_mark_center_from_probabilities, filter_marks_by_grid_cell, grid_4x4_cell_bounds, normalize_cosine_prior_logits, normalized_entropy, packed_bracket_pass_count, parse_pack_multiplier, point_in_box, pre_gated_bayesian_poe_fusion, score_probabilistic_triangles, select_containing_or_nearest_mark, shortlist_wide_question, stage2a_fast_exit_gate, trie_constrained_joint_decode, validate_pack_quantity_consistency
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -399,7 +359,7 @@ class MultimodalDecisionModelsTest(unittest.TestCase):
                 length = int(self.headers.get("Content-Length", "0"))
                 req_json = json.loads(self.rfile.read(length).decode("utf-8"))
                 captured_requests.append(req_json)
-                resp = {
+                response_payload = {
                     "answers": {
                         "match": {
                             "type": "choice",
@@ -417,7 +377,7 @@ class MultimodalDecisionModelsTest(unittest.TestCase):
                     },
                     "evaluation_trace": {"forward_passes": 1},
                 }
-                body = json.dumps(resp).encode("utf-8")
+                body = json.dumps(response_payload).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
@@ -452,12 +412,14 @@ class MultimodalDecisionModelsTest(unittest.TestCase):
             self.assertEqual(dgem.last_trace["forward_passes"], 1)
 
             # Cascade with escalate_on_inferred_evidence=True escalates "match" despite low h_raw!
-            stage2 = MockCallableBackend(
-                "gemini_3_8_flash_stage2",
-                lambda state, qs, imgs: {
-                    qid: {"sku_1": 0.02, "sku_2": 0.96, "none_of_the_above": 0.02} for qid in qs
-                },
-            )
+            def _stage2_scores(
+                _state: object,
+                qs: dict[str, DecisionQuestion],
+                _imgs: object,
+            ) -> dict[str, dict[str, float]]:
+                return {qid: {"sku_1": 0.02, "sku_2": 0.96, "none_of_the_above": 0.02} for qid in qs}
+
+            stage2 = MockCallableBackend("gemini_3_8_flash_stage2", _stage2_scores)
             orchestrator = CascadeDecisionOrchestrator(
                 stage1_backend=dgem,
                 stage2_backend=stage2,
@@ -465,11 +427,11 @@ class MultimodalDecisionModelsTest(unittest.TestCase):
                 prior_weight=0.35,
                 escalate_on_inferred_evidence=True,
             )
-            res = orchestrator.evaluate({"query": "6 pack"}, {"match": q})
-            self.assertTrue(res.escalated)
-            self.assertIn("match:evidence=inferred", res.escalation_reasons)
-            self.assertEqual(res.slots["match"].predicted, "sku_2")
-            self.assertEqual(res.slots["match"].backend_name, "gemini_3_8_flash_stage2")
+            cascade_result = orchestrator.evaluate({"query": "6 pack"}, {"match": q})
+            self.assertTrue(cascade_result.escalated)
+            self.assertIn("match:evidence=inferred", cascade_result.escalation_reasons)
+            self.assertEqual(cascade_result.slots["match"].predicted, "sku_2")
+            self.assertEqual(cascade_result.slots["match"].backend_name, "gemini_3_8_flash_stage2")
         finally:
             server.shutdown()
             server.server_close()

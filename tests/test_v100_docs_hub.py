@@ -78,7 +78,7 @@ class V100DocumentationHubTest(unittest.TestCase):
         self.assertIn("GeminiDecisionsBackend", readme_text)
         self.assertIn("experiment_protocol.py", readme_text)
         self.assertIn("MDM-EpisodeBench", readme_text)
-        self.assertIn("Receipt-Grounded Replay", readme_text)
+        self.assertIn("offline replay", readme_text)
 
         changelog_text = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## [1.1.0]", changelog_text)
@@ -104,7 +104,7 @@ class V100DocumentationHubTest(unittest.TestCase):
         security_eval_text = (REPO_ROOT / "docs" / "security-and-eval-science.md").read_text(
             encoding="utf-8"
         )
-        self.assertIn("Receipt-Grounded Replay", security_eval_text)
+        self.assertIn("offline replay", security_eval_text)
         self.assertIn("fit_oof_calibrated_conformal_bundle", security_eval_text)
         self.assertIn("compute_exact_shapley_values", security_eval_text)
         self.assertIn("compute_factorial_interactions_and_shapley", security_eval_text)

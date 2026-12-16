@@ -113,7 +113,7 @@ def run_benchmark() -> dict[str, Any]:
 
     for item in vap_items:
         truth = str(item["ground_truth"])
-        res = evaluate_duplex_turn_taking_decision(
+        vap_result = evaluate_duplex_turn_taking_decision(
             stage1_probs=item["stage1_probs"],
             pause_ms=float(item["pause_ms"]),
             rms_slope_db=float(item["rms_slope_db"]),
@@ -130,8 +130,8 @@ def run_benchmark() -> dict[str, Any]:
         else:
             vad_pred = "hold_floor"
 
-        raw_pred = res.raw_argmax_action
-        vap_pred = res.selected_action
+        raw_pred = vap_result.raw_argmax_action
+        vap_pred = vap_result.selected_action
 
         vad_correct.append(vad_pred == truth)
         raw_correct.append(raw_pred == truth)
@@ -329,11 +329,16 @@ def run_benchmark() -> dict[str, Any]:
         uniform_recall_sum += float(len(uniform_facets & req_facets)) / float(len(req_facets))
 
         # 2. Additive top-B hesitation/utility sampling (clusters on frames 1, 2, 3)
+        def _additive_salience_key(cand: Mapping[str, Any]) -> float:
+            return (
+                0.45 * cand["hesitation_score"]
+                + 0.30 * cand["acoustic_transient_score"]
+                + 0.25 * cand["visual_motion_score"]
+            )
+
         ranked_add = sorted(
             cands_raw,
-            key=lambda c: (
-                0.45 * c["hesitation_score"] + 0.30 * c["acoustic_transient_score"] + 0.25 * c["visual_motion_score"]
-            ),
+            key=_additive_salience_key,
             reverse=True,
         )[:budget]
         add_facets = {c["facet_id"] for c in ranked_add if c["facet_id"] >= 0}

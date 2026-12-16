@@ -1028,7 +1028,7 @@ describe("Genkit guards and prompt security sanitizers", () => {
     const step = createGenkitDecisionStep(mockClient, {
       disposition: makeChoiceQuestion({ criteria: { allow: "Allow", ask_confirmation: "Ask", deny: "Deny" } }),
     });
-    // Non-JSON-serializable function state must coalesce to "{}" rather than throwing on undefined.
+    // Non-JSON-serializable function state must coalesce to "{}" instead of throwing on undefined.
     const fnResp = await step(() => "ignored");
     assert.equal(fnResp.slots.disposition.predicted, "allow");
   });

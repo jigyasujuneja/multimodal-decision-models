@@ -688,7 +688,7 @@ def calibrate_correlated_ensemble_weights(
     Computes signed error residuals e_{m,i} = 1 - p_{m,i}(y_i^*), estimates the M x M
     residual correlation matrix R with Ledoit-Wolf shrinkage R_reg = (1 - delta) * R + delta * I,
     and solves R_reg * u = s where s_m = (RES_m + 0.01) / (REL_m + 0.05).
-    Consequently, K identical clones share weight 1/K rather than multiplying their log-odds by K.
+    Consequently, K identical clones share weight 1/K instead of multiplying their log-odds by K.
     """
     if not calib_agent_probs:
         raise ValueError("calib_agent_probs must be non-empty")

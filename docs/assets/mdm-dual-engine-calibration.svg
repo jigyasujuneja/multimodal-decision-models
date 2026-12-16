@@ -29,7 +29,7 @@
   <text x="131" y="175" text-anchor="middle" font-size="10.6" font-weight="600" fill="#0B57D0">Shared request</text>
   <text x="131" y="192" text-anchor="middle" font-size="9.4" fill="#444746">Context + media scored</text>
   <text x="131" y="206" text-anchor="middle" font-size="9.4" fill="#444746">in one managed pass</text>
-  <text x="131" y="225" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.6" font-weight="600" fill="#0B57D0">gemini-decision-1</text>
+  <text x="131" y="225" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.4" font-weight="600" fill="#0B57D0">gemini-decision-2 / 1</text>
 
   <path d="M 206 196 L 240 162" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
   <path d="M 206 196 L 240 196" fill="none" stroke="#188038" stroke-width="2.2"/>

@@ -16,7 +16,7 @@
 
 from .adapters import ADKToolGuardDecision, ActionStakesPolicy, create_adk_before_tool_guard, create_langgraph_decision_node, evaluate_adk_tool_guard, neutralize_untrusted_delimiters
 from .audio_video_decision import AV_REGIME_LABELS, TURN_TAKING_ACTIONS, AudioVisualAgreementResult, CompiledSpatioTemporalSheet, ConformalMartingaleStepResult, ConformalMartingaleTracker, SpatioTemporalFrameCandidate, SpatioTemporalSelectionResult, StreamingEarlyExitResult, TurnTakingDecisionResult, VoiceActivityProjectionConfig, WavAcousticSummary, WavAcousticWindowFeatures, compile_spatiotemporal_contact_sheet, compute_vap_prosodic_prior_logits, evaluate_audiovisual_event_agreement, evaluate_duplex_turn_taking_decision, evaluate_streaming_early_exit, extract_wav_acoustic_features, fence_untrusted_audio_transcript, jensen_shannon_divergence_bits, score_audiovisual_triangle_consistency, select_submodular_spatiotemporal_frames, write_pcm16_wav_bytes
-from .backends import GA_VERTEX_GEMINI_MODEL_PRESETS, GA_VERTEX_GEMINI_MODELS, OPENAI_MAX_TOP_LOGPROBS, BlackBoxSampledBackend, CascadeDecisionOrchestrator, DecisionBackend, DgemSystemOneBackend, GeminiDecisionsBackend, GevStudioSystemOneBackend, MockCallableBackend, OpenAILogprobBackend, VertexGeminiBackend, build_extended_255_code_bijection, is_raw_predict_endpoint, parse_url_origin
+from .backends import GA_GEMINI_DECISION_MODELS, GA_VERTEX_GEMINI_MODEL_PRESETS, GA_VERTEX_GEMINI_MODELS, GEMINI_DECISION_V1_MODEL, GEMINI_DECISION_V2_MODEL, OPENAI_MAX_TOP_LOGPROBS, BlackBoxSampledBackend, CascadeDecisionOrchestrator, DecisionBackend, DgemSystemOneBackend, GeminiDecisionsBackend, GevStudioSystemOneBackend, MockCallableBackend, OpenAILogprobBackend, VertexGeminiBackend, build_extended_255_code_bijection, is_gemini_decision_v2_model, is_raw_predict_endpoint, ordinal_score_agreement_confidence, parse_url_origin
 from .bandit_router import BanditRoutingDecision, BanditStreamSummary, ModelArmSpec, PrimalDualParetoBanditRouter, evaluate_pareto_bandit_stream
 from .calibration import DEFAULT_EVIDENCE_CRITERIA, MAX_TEMPERATURE, MIN_TEMPERATURE, VALID_PRIOR_GATE_MODES, DomainCompetenceProfile, LTTFunnelCalibrationResult, LTTGateConfig, ReasoningToReadoutDistillationResult, SaerensEMPriorResult, SelectiveBrierSFTResult, TemperatureScalingModel, TrajectoryDelegationCalibrationResult, TriggerGuardUtilityResult, VectorScalingModel, adapt_sld_label_shift_posteriors, apply_layer5_deterministic_guards, calibrate_ltt_funnel_gates, compute_dawid_skene_poe_weights, debias_null_prior_probabilities, debiased_cyclic_permutation_probs, effective_top_m_entropy, estimate_saerens_em_prior_logits, evaluate_trigger_guard_utility, fit_temperature_scaling, fit_trajectory_delegation_threshold, fit_vector_scaling, inject_evidence_slot, is_uniform_distribution, normalized_entropy, pre_gated_bayesian_poe_fusion, reasoning_to_readout_distillation_loss, selective_teacher_brier_sft_loss, stage2a_fast_exit_gate
 from .conformal import DEFAULT_CONFORMAL_ABSTAIN_KEYS, DEFAULT_CONFORMAL_SEED_KEY, STANDARD_CONFORMAL_ABSTAIN_KEYS, BayesValueOfInformationResult, ConformalCalibrationResult, ConformalRiskCalibrationResult, ConformalRiskDecisionResult, ConformalSetResult, MondrianCalibrationResult, MultiSlotJointConformalResult, OmniscienceActionDecision, OnlineBCACIResult, OnlineBCACITracker, TwoStageCascadeRiskBound, asymmetric_false_allow_loss, calibrate_conformal_quantile, calibrate_conformal_risk_control, calibrate_mondrian_conformal_quantiles, calibrate_multislot_joint_conformal, compute_bayes_value_of_information, conformal_prediction_set, evaluate_conformal_risk_decision, evaluate_online_bc_aci_stream, evaluate_two_stage_cascade_risk_bound, hmac_uint64, hmac_uniform_float64, label_shift_weighted_conformal_prediction_set, mondrian_conformal_prediction_set, multislot_joint_conformal_sets, nonconformity_score, omniscience_abstention_loss, select_omniscience_action, weighted_conformal_prediction_set
@@ -91,8 +91,11 @@ __all__ = [
     "FactorialEffectSummary",
     "FailureCategory",
     "FourStageTrajectoryAudit",
+    "GA_GEMINI_DECISION_MODELS",
     "GA_VERTEX_GEMINI_MODELS",
     "GA_VERTEX_GEMINI_MODEL_PRESETS",
+    "GEMINI_DECISION_V1_MODEL",
+    "GEMINI_DECISION_V2_MODEL",
     "GeminiDecisionsBackend",
     "GevStudioSystemOneBackend",
     "HARNESS_DECISION_POINTS",
@@ -296,6 +299,7 @@ __all__ = [
     "holm_bonferroni_adjust",
     "inject_evidence_slot",
     "inner_crop_cie_lab_similarity",
+    "is_gemini_decision_v2_model",
     "is_raw_predict_endpoint",
     "is_uniform_distribution",
     "jensen_shannon_divergence_bits",
@@ -313,6 +317,7 @@ __all__ = [
     "normalized_entropy",
     "omniscience_abstention_loss",
     "option_permutation_stability",
+    "ordinal_score_agreement_confidence",
     "packed_bracket_pass_count",
     "paired_mcnemar_test",
     "paraphrase_conformal_stability_audit",

@@ -259,7 +259,7 @@ func TestConformalTieSymmetryAndStatefulRandomizedCoverage(t *testing.T) {
 		}
 	}
 
-	// 2. Repeated calls with fixed Seed: 2 advance stateful stream rather than freezing u or tie order
+	// 2. Repeated calls with fixed Seed: 2 advance stateful stream instead of freezing u or tie order
 	calibTie := make([]map[string]float64, 100)
 	labelsTie := make([]string, 100)
 	for i := 0; i < 100; i++ {

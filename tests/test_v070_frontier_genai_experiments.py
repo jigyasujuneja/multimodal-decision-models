@@ -6,24 +6,7 @@ import ast
 from pathlib import Path
 import unittest
 
-from multimodal_decision_models import (
-    BanditRoutingDecision,
-    BanditStreamSummary,
-    CorrelatedEnsembleCalibrationResult,
-    ModelArmSpec,
-    OnlineBCACIResult,
-    OnlineBCACITracker,
-    PRMBranchNode,
-    PRMTreeSearchResult,
-    PrimalDualParetoBanditRouter,
-    calibrate_correlated_ensemble_weights,
-    calibrate_prm_horizon_discount,
-    covariance_discounted_logit_pool,
-    evaluate_online_bc_aci_stream,
-    evaluate_pareto_bandit_stream,
-    run_calibrated_prm_puct_search,
-    score_prm_rubric_distribution,
-)
+from multimodal_decision_models import BanditRoutingDecision, BanditStreamSummary, CorrelatedEnsembleCalibrationResult, ModelArmSpec, OnlineBCACIResult, OnlineBCACITracker, PRMBranchNode, PRMTreeSearchResult, PrimalDualParetoBanditRouter, calibrate_correlated_ensemble_weights, calibrate_prm_horizon_discount, covariance_discounted_logit_pool, evaluate_online_bc_aci_stream, evaluate_pareto_bandit_stream, run_calibrated_prm_puct_search, score_prm_rubric_distribution
 
 
 class TestV070FrontierGenAISuite(unittest.TestCase):
@@ -48,7 +31,7 @@ class TestV070FrontierGenAISuite(unittest.TestCase):
             stream_probs.append(dist)
             stream_labels.append(lbl)
 
-        res = evaluate_online_bc_aci_stream(
+        stream_result = evaluate_online_bc_aci_stream(
             stream_probs,
             stream_labels,
             alpha_target=0.10,
@@ -60,9 +43,9 @@ class TestV070FrontierGenAISuite(unittest.TestCase):
             window_size=35,
             rolling_eval_window=25,
         )
-        self.assertIsInstance(res, OnlineBCACIResult)
-        self.assertGreaterEqual(res.empirical_coverage, 0.80)
-        self.assertEqual(len(res.alpha_trajectory), 80)
+        self.assertIsInstance(stream_result, OnlineBCACIResult)
+        self.assertGreaterEqual(stream_result.empirical_coverage, 0.80)
+        self.assertEqual(len(stream_result.alpha_trajectory), 80)
 
         tracker = OnlineBCACITracker(alpha_target=0.10, gamma=0.05, beta=0.025)
         cset, covered, next_alpha = tracker.observe_and_update(
@@ -148,16 +131,16 @@ class TestV070FrontierGenAISuite(unittest.TestCase):
             PRMBranchNode("r1_l1", "r1", 2, 0.80, {"0": 0.01, "1": 0.04, "2": 0.10, "3": 0.85}, is_terminal=True, ground_truth_correct=True),
             PRMBranchNode("r2_l1", "r2", 2, 0.80, {"0": 0.80, "1": 0.10, "2": 0.05, "3": 0.05}, is_terminal=True, ground_truth_correct=False),
         ]
-        res = run_calibrated_prm_puct_search(
+        search_result = run_calibrated_prm_puct_search(
             nodes,
             conformal_z=1.28155,
             c_puct=0.75,
             horizon_discounts=discounts,
             enable_conformal_pruning=True,
         )
-        self.assertIsInstance(res, PRMTreeSearchResult)
-        self.assertTrue(res.leaf_correct)
-        self.assertLessEqual(res.evaluated_nodes, res.total_nodes)
+        self.assertIsInstance(search_result, PRMTreeSearchResult)
+        self.assertTrue(search_result.leaf_correct)
+        self.assertLessEqual(search_result.evaluated_nodes, search_result.total_nodes)
 
     def test_pillar4_covariance_discounted_logit_pool_discounts_clones(self) -> None:
         calib_labels = ["A" if i % 2 == 0 else "B" for i in range(40)]

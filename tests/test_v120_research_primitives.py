@@ -46,7 +46,7 @@ def _gaussian_source_posterior(
 
 
 class TestV120ResearchPrimitives(unittest.TestCase):
-    """Comprehensive verification for SLD EM, PriDe null debiasing, CRC, and VoI."""
+    """Verification for SLD EM, PriDe null debiasing, CRC, and VoI."""
 
     def test_public_exports_and_sorted_dunder_all(self) -> None:
         """Verify all v1.2.0 functions and dataclasses are exported and sorted in __all__."""

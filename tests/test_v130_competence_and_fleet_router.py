@@ -760,14 +760,14 @@ class V130CompetenceAndFleetRouterTests(unittest.TestCase):
             mixed_s2_qids.append(sorted(qs.keys()))
             return {qid: {"1": 0.15, "2": 0.85} for qid in qs}
 
+        def _s1_mixed(_s: object, _q: object, _i: object) -> dict[str, dict[str, float]]:
+            return {
+                "blocked_choice": {"opt_a": 0.60, "opt_b": 0.40},
+                "rubric_score": {"1": 0.55, "2": 0.45},
+            }
+
         mixed_orch = mdm.CascadeDecisionOrchestrator(
-            stage1_backend=mdm.MockCallableBackend(
-                "s1_mixed",
-                lambda _s, _q, _i: {
-                    "blocked_choice": {"opt_a": 0.60, "opt_b": 0.40},
-                    "rubric_score": {"1": 0.55, "2": 0.45},
-                },
-            ),
+            stage1_backend=mdm.MockCallableBackend("s1_mixed", _s1_mixed),
             stage2_backend=mdm.MockCallableBackend("s2_mixed", _mixed_s2),
             hesitation_threshold=0.16,
             speculative_stage2=True,
@@ -782,17 +782,17 @@ class V130CompetenceAndFleetRouterTests(unittest.TestCase):
         # 3. Uniform Stage-1 abstention (|p_i - 1/K| <= 1e-6) rescues via two-phase (0.0, 1.0)
         # even when is_negative_transfer is tripped and use_dawid_skene_poe_weights=True!
         rescue_calls: list[int] = []
+
+        def _s2_rescue(_s: object, _q: object, _i: object) -> dict[str, dict[str, float]]:
+            rescue_calls.append(1)
+            return {"q1": {"opt_a": 0.15, "opt_b": 0.85}}
+
         rescue_orch = mdm.CascadeDecisionOrchestrator(
             stage1_backend=mdm.MockCallableBackend(
                 "s1_uniform",
                 lambda _s, _q, _i: {"q1": {"opt_a": 0.5000004, "opt_b": 0.4999996}},
             ),
-            stage2_backend=mdm.MockCallableBackend(
-                "s2_rescue",
-                lambda _s, _q, _i: (
-                    rescue_calls.append(1) or {"q1": {"opt_a": 0.15, "opt_b": 0.85}}
-                ),
-            ),
+            stage2_backend=mdm.MockCallableBackend("s2_rescue", _s2_rescue),
             hesitation_threshold=0.16,
             domain_competence=neg_profile,
             use_dawid_skene_poe_weights=True,
@@ -809,17 +809,17 @@ class V130CompetenceAndFleetRouterTests(unittest.TestCase):
 
         # Boundary just outside 1e-6 (|p_i - 0.5| = 2e-6 > 1e-6) stays blocked on neg_profile
         non_uniform_calls: list[int] = []
+
+        def _s2_unused(_s: object, _q: object, _i: object) -> dict[str, dict[str, float]]:
+            non_uniform_calls.append(1)
+            return {"q1": {"opt_a": 0.1, "opt_b": 0.9}}
+
         near_uniform_orch = mdm.CascadeDecisionOrchestrator(
             stage1_backend=mdm.MockCallableBackend(
                 "s1_near_uniform",
                 lambda _s, _q, _i: {"q1": {"opt_a": 0.500002, "opt_b": 0.499998}},
             ),
-            stage2_backend=mdm.MockCallableBackend(
-                "s2_unused",
-                lambda _s, _q, _i: (
-                    non_uniform_calls.append(1) or {"q1": {"opt_a": 0.1, "opt_b": 0.9}}
-                ),
-            ),
+            stage2_backend=mdm.MockCallableBackend("s2_unused", _s2_unused),
             hesitation_threshold=0.16,
             domain_competence=neg_profile,
             speculative_stage2=True,

@@ -13,9 +13,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Pre-Registered v1.1.0 Frontier Boundaries, Adversarial Security & Eval Science Suite.
+"""v1.1.0 Frontier Boundaries, Adversarial Security & Eval Science Suite.
 
-Executes 10 pre-registered, zero-RNG experiments (`EXP-V11-01` through `EXP-V11-10`,
+Executes 10 deterministic studies (`EXP-V11-01` through `EXP-V11-10`,
 1,000 primary evaluation instances total) over committed decision receipts in
 `benchmarks/data/*.jsonl` and PNG fixtures in `benchmarks/data/fixtures/`, applying
 Holm-Bonferroni step-down family-wise error control (alpha = 0.05) across all primary
@@ -1499,12 +1499,10 @@ def run_exp_v11_09_ppi_autorater_inference(
             (f"adb:{idx}", y_true, min(0.99, max(0.01, 0.78 * p_conf + 0.22)))
         )
 
-    disjoint_items.sort(
-        key=lambda item: (
-            hmac_uint64(DEFAULT_CONFORMAL_SEED_KEY, item[0], "disjoint_perm"),
-            item[0],
-        )
-    )
+    def _disjoint_sort_key(item: tuple[str, int, float]) -> tuple[int, str]:
+        return (hmac_uint64(DEFAULT_CONFORMAL_SEED_KEY, item[0], "disjoint_perm"), item[0])
+
+    disjoint_items.sort(key=_disjoint_sort_key)
     cohort_size = 50
     anchor_per_cohort = 10
     n_disjoint_cohorts = len(disjoint_items) // cohort_size
@@ -1750,9 +1748,9 @@ def _fmt_sci_p(value: float) -> str:
 
 
 def build_markdown_report(summary: Mapping[str, object]) -> str:
-    """Render deterministic Markdown report for v1.1.0 pre-registered experiments."""
+    """Render deterministic Markdown report for v1.1.0 verification experiments."""
     lines = [
-        "# MDM `v1.1.0` Pre-Registered Security and Evaluation Verification Report",
+        "# MDM `v1.1.0` Security and Evaluation Verification Report",
         "",
         "This deterministic verification suite combines committed receipt panels with controlled stress injections "
         "(synthetic peer sycophancy, adversarial IPI/CUA payloads, cache isolation probes, and trajectory fault traces) "
@@ -1801,7 +1799,7 @@ def build_markdown_report(summary: Mapping[str, object]) -> str:
 
 
 def run_all_v110_experiments(data_dir: Path = DEFAULT_DATA_DIR) -> dict[str, object]:
-    """Execute all 10 pre-registered v1.1.0 experiments deterministically."""
+    """Execute all 10 v1.1.0 verification experiments deterministically."""
     m8_rows = _load_jsonl_sorted(data_dir / "mdm_bench_8track_receipts.jsonl", "id")
     adb_rows = _load_jsonl_sorted(data_dir / "real_agentdecisionbench_receipts.jsonl", "row_id")
     typed_rows = _load_jsonl_sorted(
@@ -1844,7 +1842,7 @@ def run_all_v110_experiments(data_dir: Path = DEFAULT_DATA_DIR) -> dict[str, obj
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entrypoint for `benchmarks/run_v110_frontier_security_evals_bench.py`."""
     parser = argparse.ArgumentParser(
-        description="Run the 10 pre-registered MDM v1.1.0 frontier, security, and eval experiments."
+        description="Run the 10 deterministic MDM v1.1.0 frontier, security, and eval experiments."
     )
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS_DIR)

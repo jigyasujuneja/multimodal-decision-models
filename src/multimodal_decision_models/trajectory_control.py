@@ -324,7 +324,7 @@ class NEVCInterventionDecision:
 
 @dataclass(frozen=True)
 class PlaceboControllerComparison:
-    """Empirical comparison of NEVC vs. uncalibrated controller and frequency-matched placebo."""
+    """Comparison of NEVC vs. uncalibrated controller and frequency-matched placebo."""
 
     n_items: int
     no_control_accuracy: float

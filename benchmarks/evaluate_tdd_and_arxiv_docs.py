@@ -864,8 +864,8 @@ def call_live_llm_judge(filename: str, archetype: str, excerpt: str) -> dict[str
                 "x-goog-api-key": api_key,
             },
         )
-        with urllib.request.urlopen(req, timeout=15.0) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
+        with urllib.request.urlopen(req, timeout=15.0) as http_response:
+            body = json.loads(http_response.read().decode("utf-8"))
         text_resp = body["candidates"][0]["content"]["parts"][0]["text"]
         parsed = json.loads(text_resp)
         if isinstance(parsed, dict) and "overall_pass" in parsed:

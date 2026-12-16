@@ -44,18 +44,18 @@ class TestTddAndArxivDocEvalJudge(unittest.TestCase):
     def test_all_end_to_end_repo_docs_score_binary_1_across_all_14_gates(self) -> None:
         for doc_path in END_TO_END_REPO_DOCS:
             self.assertTrue(doc_path.is_file(), f"Missing doc: {doc_path}")
-            res = doc_eval.evaluate_document(doc_path, run_llm_judge=False)
+            eval_result = doc_eval.evaluate_document(doc_path, run_llm_judge=False)
             failed = {
                 k: v["details"]
-                for k, v in res["gates"].items()
+                for k, v in eval_result["gates"].items()
                 if v["score"] == 0
             }
             self.assertEqual(
-                res["overall_binary_score"],
+                eval_result["overall_binary_score"],
                 1,
-                f"Document {doc_path.name} failed binary 1/0 bar ({res['gates_passed']}/{res['gates_total']}): {failed}",
+                f"Document {doc_path.name} failed binary 1/0 bar ({eval_result['gates_passed']}/{eval_result['gates_total']}): {failed}",
             )
-            self.assertEqual(res["gates_passed"], 14)
+            self.assertEqual(eval_result["gates_passed"], 14)
 
     def test_negative_cases_trigger_binary_0_across_pillars(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -70,9 +70,9 @@ class TestTddAndArxivDocEvalJudge(unittest.TestCase):
                 "+-------+-------+\n",
                 encoding="utf-8",
             )
-            res = doc_eval.evaluate_document(bad_doc, run_llm_judge=False)
-            self.assertEqual(res["overall_binary_score"], 0)
-            gates = res["gates"]
+            eval_result = doc_eval.evaluate_document(bad_doc, run_llm_judge=False)
+            self.assertEqual(eval_result["overall_binary_score"], 0)
+            gates = eval_result["gates"]
             self.assertEqual(gates["G1_taste_terminology_and_anonymity"]["score"], 0)
             self.assertEqual(gates["G3_writing_zero_llm_tics_and_puffery"]["score"], 0)
             self.assertEqual(gates["G4_writing_punctuation_and_active_voice"]["score"], 0)
